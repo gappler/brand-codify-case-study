@@ -1,0 +1,116 @@
+{
+  "what_it_is": "Yowie makes outdoor gear for people who already know what they're doing. Each piece is designed around its job and sold without a story. If Yowie can't measure it, it doesn't claim it.",
+  "personas": [
+    "The backcountry buyer",
+    "The car-camper",
+    "Who we don't write for"
+  ],
+  "persona_detail": [
+    {
+      "name": "The backcountry buyer",
+      "who": "Five-plus years out there. Distrusts marketing-heavy brands and reads the spec table before the headline.",
+      "assumed_knowledge": "Experienced: five-plus years out there, reads the spec table before the headline, and takes full specs without translation.",
+      "register": "Talk peer-to-peer, full specs, no translation.",
+      "buys": "Packs, tents and bags."
+    },
+    {
+      "name": "The car-camper",
+      "who": "Quality-aware, not gear-obsessed. Buys once and expects it to last.",
+      "assumed_knowledge": "Quality-aware, not gear-obsessed: specs need translating into outcomes.",
+      "register": "Translate specs into outcomes: \"5+ days of ice at 90°F,\" not \"3-inch pressure-injected insulation.\"",
+      "buys": "Coolers and some tents."
+    },
+    {
+      "name": "Who we don't write for",
+      "who": "First-timers looking for a look. We'll sell to them, and our customer service will help them.",
+      "assumed_knowledge": "First-timers.",
+      "register": "We just don't write our copy for them."
+    }
+  ],
+  "premise": "The founding irritation is still the whole premise. Stop paying brand premiums for features that don't matter, and compromises on the ones that do.",
+  "principles": [
+    {
+      "name": "Built for the job, not the brand.",
+      "note": "No features for the spec sheet. No materials for the marketing copy."
+    },
+    {
+      "name": "Overbuild where it matters. Strip weight where it doesn't.",
+      "note": "A basecamp tent that sheds wind doesn't need to be three pounds. A summit daypack does."
+    },
+    {
+      "name": "Minimal branding.",
+      "note": "Small logo, no slogans on the product. Yowie customers don't want to be walking billboards."
+    },
+    {
+      "name": "Sells against marketing.",
+      "note": "Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor."
+    }
+  ],
+  "sells_against": {
+    "competes_on": "Sells against marketing. Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor.",
+    "refuses": [
+      {
+        "refusal": "Not a lifestyle brand. We don't sell a way of life. We sell the pack."
+      },
+      {
+        "refusal": "Not an ultralight brand. Some of our gear is light. None of it is light at the cost of the job."
+      },
+      {
+        "refusal": "Not a discount brand. Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+      },
+      {
+        "refusal": "We won't put a slogan on your pack."
+      },
+      {
+        "refusal": "We won't pay an athlete to say our gear is good."
+      },
+      {
+        "refusal": "We won't tell you a product does something we haven't tested."
+      }
+    ]
+  },
+  "category": "Outdoor gear, in four lines: packs, tents, bags and coolers. We sell direct at yowie.example and through specialty dealers. We do not sell through general retailers or marketplaces.",
+  "differentiators": [
+    {
+      "differentiator": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build.",
+      "claim_refs": []
+    },
+    {
+      "differentiator": "Every number in our copy comes from a test we ran or a certification we hold.",
+      "claim_refs": []
+    },
+    {
+      "differentiator": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there.",
+      "claim_refs": []
+    }
+  ],
+  "competitors": [
+    {
+      "competitor": "premium pack brands",
+      "competes_on": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+    },
+    {
+      "competitor": "the big names",
+      "competes_on": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+    },
+    {
+      "competitor": "most outdoor gear",
+      "competes_on": "Part of what you pay for most outdoor gear goes to the logo: the sponsored athletes, the campaign, the flagship store. We skip that part."
+    }
+  ],
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+      "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

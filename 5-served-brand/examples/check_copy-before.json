@@ -1,0 +1,172 @@
+{
+  "violations": [
+    {
+      "rule_id": "never-say",
+      "severity": "soft",
+      "category": "voice",
+      "match": "Bear-proof",
+      "index": 0,
+      "message": "Never-say word: 'Bear-proof'. Nothing is bear-proof. Instead: IGBC-certified bear-resistant with two padlocks.",
+      "provisional": false,
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf",
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        },
+        "instead": {
+          "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+          "conf": "high",
+          "basis": "verbatim"
+        }
+      }
+    },
+    {
+      "rule_id": "no-exclamation-points",
+      "severity": "hard",
+      "category": "formatting",
+      "match": "!",
+      "index": 10,
+      "message": "No exclamation points.: found '!'.",
+      "provisional": false,
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "field_sources": {
+        "severity": {
+          "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+          "conf": "high",
+          "basis": "verbatim"
+        }
+      }
+    },
+    {
+      "rule_id": "never-say",
+      "severity": "soft",
+      "category": "voice",
+      "match": "best",
+      "index": 16,
+      "message": "Never-say word: 'best'. These are always out. Evidence does not bring them back.",
+      "provisional": false,
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "rule_id": "never-say",
+      "severity": "soft",
+      "category": "voice",
+      "match": "keeps ice five days",
+      "index": 59,
+      "message": "Never-say word: 'keeps ice five days'. Any ice-retention figure states its temperature. Example limit: The examples in this book show how to write a fact. They are not the fact. Instead: 5+ days of ice at 90°F",
+      "provisional": false,
+      "source": "Yowie Brand Book v2.1 PDF, 07 Claims and testing",
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "rule_id": "conditional",
+      "severity": "soft",
+      "category": "voice",
+      "match": "Only a few left",
+      "index": 80,
+      "message": "Conditionally-allowed word 'Only a few left'. Confirm the condition: the stock count is real and shown",
+      "provisional": false,
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      },
+      "rule_path": "rules.conditional_say[only a few left]",
+      "word": "only a few left"
+    },
+    {
+      "rule_id": "conditional",
+      "severity": "soft",
+      "category": "voice",
+      "match": "event",
+      "index": 122,
+      "message": "Conditionally-allowed word 'event'. Confirm the condition: Never as the name for a discount. We don't call a discount a \"gift,\" a \"drop\" or an \"event.\" Instead: discount",
+      "provisional": false,
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      },
+      "rule_path": "rules.conditional_say[#6]",
+      "word": "event"
+    }
+  ],
+  "unresolved": [],
+  "confirmed": [],
+  "invalid_confirmations": [],
+  "provisional": [],
+  "exempted": [],
+  "coverage": {
+    "checked": [
+      {
+        "rule_id": "no-exclamation-points",
+        "detector": "exclamation"
+      }
+    ],
+    "not_checked": [
+      {
+        "rule_id": "numerals",
+        "rule": "Numbers as numerals, always: 4 lbs 2 oz, not four pounds two ounces.",
+        "source": "Yowie Brand Book v2.1 PDF, 04 Voice",
+        "label": "unsupported"
+      },
+      {
+        "rule_id": "units",
+        "rule": "Units: lbs and oz for weight, °F for temperature, L for pack volume, QT for cooler volume, D for denier, mm for waterproof rating.",
+        "source": "Yowie Brand Book v2.1 PDF, 04 Voice",
+        "label": "unsupported"
+      },
+      {
+        "rule_id": "sentence-case-headlines",
+        "rule": "Sentence case for headlines. No title case.",
+        "source": "Yowie Brand Book v2.1 PDF, 04 Voice",
+        "label": "unsupported"
+      },
+      {
+        "rule_id": "product-names-keep-size",
+        "rule": "Product names keep their size or rating: Slab 35QT, Dirtbag 30°F. Never \"the 35.\"",
+        "source": "Yowie Brand Book v2.1 PDF, 04 Voice",
+        "label": "unsupported"
+      }
+    ]
+  },
+  "hard": 1,
+  "soft": 5,
+  "passes": false,
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:6f45ff8dc1597847784a5ff7ff84fbd63132184288c8b269cd08b070c731410d",
+      "review": "sha256:a0a5c3f8ac9c71cc6c97bb085dc84cbcada7c2b36d8dfeb8373d0506bf4aecbd"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

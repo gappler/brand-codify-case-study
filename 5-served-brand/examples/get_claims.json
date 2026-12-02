@@ -1,0 +1,127 @@
+{
+  "items": [
+    {
+      "id": "slab-35qt-bear-resistant",
+      "claim": "IGBC-certified bear-resistant with two padlocks.",
+      "conditions": "Bear-resistant claims name IGBC and say that the certification requires two padlocks.\nThe Slab 35QT is certified bear-resistant by the Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say it is.\nDo not describe the Slab 35QT as bear-proof. Use \"IGBC certiﬁed bear-resistant with two padlocks.\"\nIGBC bear-resistant (with two padlocks, sold separately)\n",
+      "sku": "YC-SL35",
+      "product": "Slab 35QT"
+    }
+  ],
+  "deferred": [
+    {
+      "path": "products.products[YP-BC45].status",
+      "note": "No source states a lifecycle status.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YP-RL22].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YT-LL2P].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YT-BC4P].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YB-DB30].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YB-BR00].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YC-SL35].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YC-FO].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YC-SL35].facts.design_test_repair",
+      "note": "Correctly left off the coolers: Fix It First says coolers are not repaired in the workshop.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YP-BC45].claims[basecamp-45l-real-weight].conditions",
+      "note": "The source states no condition.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.claims[free-shipping-150].conditions",
+      "note": "The claim carries its own scope.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.claims[same-day-shipping].conditions",
+      "note": "The claim carries its own scope.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.claims[fix-it-first-free-return-shipping-2026].conditions",
+      "note": "The claim states its end date (31 December 2026); remove it after that date.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products",
+      "slot": "products.list",
+      "note": "No source states lifecycle status.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    }
+  ],
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+      "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

@@ -1,0 +1,103 @@
+---
+title: Yowie positioning and strategy
+version: 0.1
+last_updated: 2026-11-03
+---
+schema_version: 0.2.0
+
+what_it_is:
+  statement: "Yowie makes outdoor gear for people who already know what they're doing. Each piece is designed around its job and sold without a story. If Yowie can't measure it, it doesn't claim it."
+  premise: "The founding irritation is still the whole premise. Stop paying brand premiums for features that don't matter, and compromises on the ones that do."
+  field_prov:
+    statement: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning", conf: high, basis: verbatim }
+    premise: { src: "Yowie Brand Book v2.1 PDF, 01 Where Yowie comes from", conf: high, basis: verbatim }
+
+category: "Outdoor gear, in four lines: packs, tents, bags and coolers. We sell direct at yowie.example and through specialty dealers. We do not sell through general retailers or marketplaces."
+
+field_prov:
+  category: { src: 'Yowie Brand Book v2.1 PDF, 02 Positioning, Category', conf: high, basis: confirmed }
+  differentiators: { src: human review, conf: high, basis: confirmed }
+
+principles:
+  prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, Four principles", conf: high, basis: verbatim }
+  items:
+    - name: "Built for the job, not the brand."
+      note: "No features for the spec sheet. No materials for the marketing copy."
+    - name: "Overbuild where it matters. Strip weight where it doesn't."
+      note: "A basecamp tent that sheds wind doesn't need to be three pounds. A summit daypack does."
+    - name: "Minimal branding."
+      note: "Small logo, no slogans on the product. Yowie customers don't want to be walking billboards."
+    - name: "Sells against marketing."
+      note: "Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor."
+
+personas:
+  - name: "The backcountry buyer"
+    who: "Five-plus years out there. Distrusts marketing-heavy brands and reads the spec table before the headline."
+    assumed_knowledge: "Experienced: five-plus years out there, reads the spec table before the headline, and takes full specs without translation."
+    register: "Talk peer-to-peer, full specs, no translation."
+    buys: "Packs, tents and bags."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for, The backcountry buyer", conf: high, basis: verbatim }
+    field_prov:
+      assumed_knowledge: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for, The backcountry buyer", conf: high, basis: confirmed }
+      who: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for, The backcountry buyer", conf: high, basis: confirmed }
+  - name: "The car-camper"
+    who: "Quality-aware, not gear-obsessed. Buys once and expects it to last."
+    assumed_knowledge: "Quality-aware, not gear-obsessed: specs need translating into outcomes."
+    register: 'Translate specs into outcomes: "5+ days of ice at 90°F," not "3-inch pressure-injected insulation."'
+    buys: "Coolers and some tents."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for, The car-camper", conf: high, basis: verbatim }
+    field_prov:
+      assumed_knowledge: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for, The car-camper", conf: high, basis: confirmed }
+      register: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+  - name: "Who we don't write for"
+    who: "First-timers looking for a look. We'll sell to them, and our customer service will help them."
+    assumed_knowledge: "First-timers."
+    register: "We just don't write our copy for them."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for, Who we don't write for", conf: high, basis: confirmed }
+    field_prov:
+      assumed_knowledge: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for, Who we don't write for", conf: high, basis: confirmed }
+
+differentiators:
+  - differentiator: "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+    claim_refs: []
+    prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, What Yowie is not", conf: medium, basis: verbatim }
+  - differentiator: "Every number in our copy comes from a test we ran or a certification we hold."
+    claim_refs: []
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: medium, basis: verbatim }
+  - differentiator: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    claim_refs: []
+    prov: { src: "brand-book, Source file: website/about.html", conf: medium, basis: verbatim }
+    field_prov:
+      differentiator: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+
+sells_against:
+  competes_on: "Sells against marketing. Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor."
+  field_prov:
+    competes_on: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, Four principles", conf: high, basis: verbatim }
+  refuses:
+    - refusal: "Not a lifestyle brand. We don't sell a way of life. We sell the pack."
+      prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, What Yowie is not", conf: high, basis: verbatim }
+    - refusal: "Not an ultralight brand. Some of our gear is light. None of it is light at the cost of the job."
+      prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, What Yowie is not", conf: high, basis: verbatim }
+    - refusal: "Not a discount brand. Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+      prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, What Yowie is not", conf: high, basis: verbatim }
+    - refusal: "We won't put a slogan on your pack."
+      prov: { src: "brand-book, Source file: website/about.html", conf: high, basis: verbatim }
+    - refusal: "We won't pay an athlete to say our gear is good."
+      prov: { src: "brand-book, Source file: website/about.html", conf: high, basis: verbatim }
+    - refusal: "We won't tell you a product does something we haven't tested."
+      prov: { src: "brand-book, Source file: website/about.html", conf: high, basis: verbatim }
+
+competitors:
+  - competitor: "premium pack brands"
+    competes_on: "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+    prov: { src: "brand-book, Source file: website/faq.html", conf: high, basis: confirmed }
+    field_prov:
+      competitor: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+      competes_on: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+  - competitor: "the big names"
+    competes_on: "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, What Yowie is not", conf: high, basis: verbatim }
+  - competitor: "most outdoor gear"
+    competes_on: "Part of what you pay for most outdoor gear goes to the logo: the sponsored athletes, the campaign, the flagship store. We skip that part."
+    prov: { src: "brand-book, Source file: website/index.html", conf: high, basis: verbatim }

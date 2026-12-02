@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "skip-the-brand-tax",
+      "stance": "Not a discount brand. Our prices are lower than the big names because we skip the brand tax, not because we cut the build.",
+      "disagrees_with": "gear priced for the logo and built for the photo shoot"
+    },
+    {
+      "id": "stop-paying-brand-premiums",
+      "stance": "Stop paying brand premiums for features that don't matter, and compromises on the ones that do."
+    },
+    {
+      "id": "measure-or-dont-claim",
+      "stance": "If Yowie can't measure it, it doesn't claim it."
+    },
+    {
+      "id": "sells-against-marketing",
+      "stance": "Sells against marketing. Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor."
+    },
+    {
+      "id": "built-for-the-job",
+      "stance": "Built for the job, not the brand. No features for the spec sheet. No materials for the marketing copy."
+    },
+    {
+      "id": "overbuild-where-it-matters",
+      "stance": "Overbuild where it matters. Strip weight where it doesn't."
+    },
+    {
+      "id": "not-ultralight",
+      "stance": "Not an ultralight brand. Some of our gear is light. None of it is light at the cost of the job."
+    },
+    {
+      "id": "minimal-branding",
+      "stance": "Minimal branding. Small logo, no slogans on the product. Yowie customers don't want to be walking billboards."
+    },
+    {
+      "id": "not-a-lifestyle-brand",
+      "stance": "Not a lifestyle brand. We don't sell a way of life. We sell the pack."
+    },
+    {
+      "id": "no-paid-athletes",
+      "stance": "We won't pay an athlete to say our gear is good."
+    },
+    {
+      "id": "no-slogan-on-pack",
+      "stance": "We won't put a slogan on your pack."
+    }
+  ],
+  "deferred": [
+    {
+      "path": "positions.positions",
+      "slot": "positions.perspectives",
+      "note": "The source gives no owner or date for each position.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "positions"
+    }
+  ],
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+      "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

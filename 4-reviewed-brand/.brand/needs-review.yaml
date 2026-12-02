@@ -1,0 +1,3915 @@
+schema_version: 0.2.0
+items:
+  # ---------------- provenance / citations ----------------
+  - id: brand-book-citation-convention
+    kind: inference
+    path: brand.source_manifest[#0]
+    issue: >-
+      verify resolves brand-book citations only against Markdown headings in the combined source (brand-source.md).
+      The brand book PDF's section titles (01 Where Yowie comes from, 04 Voice, 05 Vocabulary, 08 Visual identity,
+      and the rest) are plain text lines in the extraction, not headings, so citations such as 'brand-book, Voice'
+      failed (unknown-section). The only heading over the PDF text is 'Source file: yowie-brand-book-v2-1.pdf', and
+      verify cannot parse a citation of it because the file name itself contains 'brand-book' (it read 'Source file:
+      yowie-' and '-v2-1.pdf'; unparseable-citation). Brand book citations are therefore written 'Yowie Brand Book
+      v2.1 PDF, <section number and title>[, <sub-heading>]'. These re-find the passage but are not checked against a
+      heading by verify; verbatim text is still checked against the whole source. Dealer line sheet sub-sections
+      (Pricing policy, Using Yowie content) and website page sections (About Yowie, What we won't do, the Halvorne
+      FAQ, Packs) are now cited to their file heading ('brand-book, Source file: ...'). Confirm the convention, or fix
+      the heading parser so 'brand-book, Source file: yowie-brand-book-v2-1.pdf' resolves.
+    basis: inferred
+    priority: medium
+    status: confirmed
+
+  # ---------------- voice ----------------
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7a99b8e6ce55b8f166ead7b3dcf05dc17926c49c51a41b2ab237f074951ee92e
+  - id: car-camper-ice-wording-conflict
+    kind: conflict
+    path: voice.register.splits[car-camper].guidance
+    issue: >-
+      Brand book 'Who it's for' tells car-camper copy to write "keeps ice five days," not "3-inch pressure-injected
+      insulation." Brand book 'Claims and testing' (Cooler claims, new in v2.1) says: Any ice-retention figure states its
+      temperature. Write "5+ days of ice at 90°F," not "keeps ice five days." Both are in v2.1 and both govern cooler copy,
+      so they cannot both hold for the phrase "keeps ice five days." The v2.1 claim rule is newer and more specific. The
+      register guidance is kept verbatim. Published copy uses the disputed form (Slab 35QT page: "Keeps ice five days";
+      Ice Week email: "The Slab keeps ice five days."). Decide whether the register example should be read as "5+ days of
+      ice at 90°F." The same conflict is flagged at positioning.personas[The car-camper].register,
+      rules.never_say[keeps ice five days], rules.claims[ice-retention-temperature] and the two cooler claim conditions.
+    basis: verbatim
+    priority: high
+    status: revised
+    decision: Brand book v2.1 Claims and testing requires every ice figure to state its temperature and names "keeps ice five days" as the wrong form.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:5ce035c7cf3aee007acfde110d991dcfc59450771571cf17bd936ed39f1d00eb
+  - id: exemplars-selection
+    kind: inference
+    path: voice.exemplars
+    issue: >-
+      The codifier chose five exemplars from published website copy, with text verbatim. The team picks exemplars, so each
+      needs confirmation. These pages were passed over because they break the book's own rules: the Slab 35QT page
+      ('Bear-proof', 'Keeps ice five days'), the Ice Week email ('eco-friendly packaging', 'keeps ice five days'), the
+      Packs page daypack line (matches the NO example 'A lightweight daypack.'), the home 'How we test' and Fix It First
+      paragraphs (numbers written as words: 'one and a half times', 'three weeks'), the home 'brand tax' paragraph (states
+      $385, superseded by $395 MSRP from 1 August 2026), and the campaign copy (exclamation point, 'last pack you'll
+      need'). No source gives a publication date for the website pages. Exemplar faq-slab-bear-resistant contains the
+      negated phrase "Nothing is bear-proof", which the bear-proof ban will match.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:6f5d731f7034bfdf4b6e2bd87060ff0ffedd76d46b99a016f9fd5457c620fb2b
+  - id: reading-level-gap
+    kind: inference
+    path: voice.data_points.reading_level
+    issue: >-
+      The source states no reading level. The only related lines are 'Short sentences, common words.' (Voice) and register
+      by assumed knowledge (Who it's for). Not inferred; the field is empty. Supply a reading level or confirm none.
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: The source gives no reading level.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: person-gap
+    kind: inference
+    path: voice.data_points.person
+    issue: >-
+      The source states no person. Published copy uses first person plural ('we') addressing the reader as 'you' (About,
+      FAQ, Fix It First). That is an observation, not a stated rule, so the field is left empty. Supply or confirm.
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: The source states no grammatical person.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: style-guide-gap
+    kind: inference
+    path: voice.data_points.style_guide
+    issue: >-
+      The source names no style guide of record (AP, Chicago or house). It states house mechanics: numerals, units, sentence
+      case and product names keeping their size or rating. Not set to 'house' without confirmation.
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: The source names no style guide.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: channel-variations-gap
+    kind: inference
+    path: voice.register.channels
+    issue: >-
+      The source names channels (headlines, social posts, email subject lines, packaging, product pages, paid social) but
+      states no per-channel delta from the core voice. It gives only channel-scoped rules (the exclamation-point ban) and
+      on/off examples for email subject lines and product pages, which are kept in guidelines. The field is empty.
+    basis: inferred
+    priority: low
+    status: revised
+    decision: 'Added 2026-12-02 so write-copy can target a channel. Each note restates the brand book: product pages (07 Claims and testing; 08 Visual identity, imagery; 10 In use), email subject lines (10 In use), the exclamation rule for headlines, social posts, email subject lines and packaging (06 Boundaries), and agency review (11 Working with us).'
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:dbd7c08aa725ad481bdb5f41f4d5a5538ffbea6ec730fb8b6df66461991f5be7
+  - id: messaging-candidates
+    kind: inference
+    path: voice.messaging
+    issue: >-
+      No line is labelled as the messaging one-liner or the claim shape, so messaging is omitted. Candidates for a person to
+      choose: the tagline "Built for the job. Sold without a story." (brand.yaml); "Yowie makes outdoor gear for people who
+      already know what they're doing." (Positioning; home page); "If we can't measure it, we don't claim it." (home page;
+      Positioning has 'If Yowie can't measure it, it doesn't claim it.'). For claim shape: "State what the product does; if
+      there's a trade-off, state it too." (Voice) and the 'HOW TO WRITE IT' column in Claims and testing. Also not codified:
+      the Brand Tax Refund brief's campaign key message "You've been paying a brand tax on every pack you've owned. For
+      September, we're giving ours back." (agency copy deck, campaign-scoped, no approval status stated). Decide whether it
+      belongs anywhere.
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: No line is labelled as the messaging line; choosing one is a brand decision.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: reach-for-rule-missing
+    kind: inference
+    path: voice.vocabulary.reach_for
+    issue: "The source lists the Reach for words with no usage rule, so `rule` is omitted. A rule needs owner confirmation."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a6ecc38ddf9840364b02d4db5c72cfc43c896aa5c0914d650d1da6212adacf70
+  - id: refuse-grouping
+    kind: inference
+    path: voice.vocabulary.refuse
+    issue: >-
+      The words are verbatim, but the grouping and group names are the codifier's. 'refuse' is the brand book Refuse list.
+      'bear_proof' comes from the line after the conditional table. 'confident' holds 'we believe' and 'we strive', named in
+      the Confident attribute line. The source does not say whether the Refuse list is complete or illustrative.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a0a525c08195e481d32c715c9f598c18c8b93bab80f9abab6fd6ce349b2dc753
+  - id: brand-tax-conditional-placement
+    kind: inference
+    path: voice.vocabulary.conditional[brand tax]
+    issue: >-
+      'brand tax' comes from Positioning, The brand tax. Its condition now holds that whole paragraph verbatim ('"Brand
+      tax" is our name for the part of a price that pays for the logo, the sponsored athletes and the campaign. We use the
+      phrase in copy. We never put a number on another company's brand tax, because we can't measure it.'); the definition
+      was moved here from an undefined positioning.sells_against field. The codifier placed it in the conditional
+      vocabulary. It is not part of the Vocabulary 'Only under conditions' table.
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:0c35377212f2004b293a90575d40b1288d27ee780bbf2cba983886443d924bde
+  - id: guideline-example-limit-scope
+    kind: inference
+    path: voice.guidelines
+    issue: >-
+      The codifier applied the Claims and testing limit ('The examples in this book show how to write a fact. They are not
+      the fact.') to the ON VOICE, In use and conditional YES examples in their `scope`. Every `scope` is the codifier's
+      label (including the OFF VOICE and conditional NO labels) and is marked inferred. The conditional YES/NO examples
+      moved here from undefined `yes`/`no` fields on voice.vocabulary.conditional. The In use backcountry example carries
+      facts later superseded: $385 is now $395 from 1 August 2026, and the line sheet lists an HDPE framesheet with a
+      single aluminum stay, not 'aluminum stays' (the Packs page says 'Framesheet').
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:665e597e05a0ad9e72ad57e4699a6eaeacfce3833acd32d92f4207e23ae664dd
+  - id: off-voice-general-line-break
+    kind: inference
+    path: voice.guidelines[off-voice-general].text
+    issue: >-
+      The brand book PDF breaks this OFF VOICE example across a line inside a hyphenated word ('game-' / 'changing'). The
+      text is quoted exactly as extracted, line break included, so it matches the source; read as one line it is "Conquer
+      the backcountry with our ultimate, game-changing pack." Decide whether to store the joined form (verify cannot match
+      it word for word).
+    basis: inferred
+    priority: low
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:42c55861ff52f25e92ae4343dd3099a4c18b8a43bf3fc434242eb79bc8778601
+  - id: units-lb-vs-lbs
+    kind: inference
+    path: voice.data_points.formatting
+    issue: >-
+      The Mechanics line sets 'lbs and oz for weight'. The FW26 dealer line sheet writes 'lb' throughout ('4 lb 2 oz',
+      'rated to 45 lb'). Open question: does the units rule govern dealer documents? Not a conflict: the line sheet states no
+      units rule; it breaks the book's rule.
+    basis: inferred
+    priority: low
+    status: confirmed
+
+  # ---------------- visual ----------------
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:37222432da8facb0dd469fc10076abdd473a08b798ff4e11bb451803bd8d7825
+  - id: archivo-roles
+    kind: inference
+    path: visual.type[#0].roles
+    issue: "The source says Archivo is 'for names, headings and copy'. Mapped to roles [display, body] and use 'body'. Confirm the mapping, and confirm which single use Archivo should carry."
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:8b6f9c167e4c837f9362968685da7b4824730fd13bdb7eb8f912859ec85f7091
+  - id: plex-mono-use
+    kind: inference
+    path: visual.type[#1].use
+    issue: "The source says 'IBM Plex Mono for specs'. Mapped to use 'spec'. Confirm the mapping."
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e95791019eb0c8482a3fc96ca6682f1852b74a76dabeca8b6930e60e8712058c
+  - id: archivo-usage-joined
+    kind: inference
+    path: visual.type[#0].usage
+    issue: >-
+      usage joins two sentences from the Type paragraph that are not adjacent in the source: 'Archivo, a functional
+      grotesque, for names, headings and copy.' and 'Two weights of Archivo at most on one page.' The IBM Plex Mono sentence
+      sits between them. Both are kept word for word so the weight cap is served with the face. A whole-string verbatim
+      check may flag this field. Confirm the joined form.
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e786cc2a1020e82270e8f092f7b715c8290b750688516925b0ef567d8ea19d41
+  - id: typefaces-gap-archivo-weights
+    kind: inference
+    path: visual.type[#0].weights
+    issue: >-
+      The source names no weights for Archivo; it states only 'Two weights of Archivo at most on one page.' The brand book
+      says the full visual standards are maintained by Fernwick Studio ('Ask the brand lead for access'). Supply the weights.
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: deferred
+    decision: Weights live in Fernwick Studio's standards
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: typefaces-gap-plex-weights
+    kind: inference
+    path: visual.type[#1].weights
+    issue: "The source names no weights for IBM Plex Mono. Supply them from Fernwick Studio's full visual standards."
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: typefaces-gap-plex-character
+    kind: inference
+    path: visual.type[#1].character
+    issue: "The source gives no character description for IBM Plex Mono (Archivo is 'a functional grotesque'). Supply or confirm none."
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: deferred
+    decision: The source gives no character description.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: iconography-gap
+    kind: gap
+    path: visual.iconography
+    issue: >-
+      The source states nothing about icons apart from this line: 'Full visual standards (grid, iconography, packaging and
+      retail fixtures) are maintained by our design studio, Fernwick Studio. Ask the brand lead for access.' The iconography
+      field is left out. Request Fernwick Studio's standards.
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: deferred
+    decision: Iconography lives in Fernwick Studio's standards
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: spacing-scope
+    kind: inference
+    path: visual.spacing[logo-clear-space]
+    issue: >-
+      The only spacing or layout rule in the source is the logo clear-space line, so spacing[] repeats it from Logo. The
+      grid is maintained by Fernwick Studio and is not in the source. Confirm whether to keep this entry, and supply the
+      grid rules.
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d616ee6ce47d27dcaf40a392205c5c50703558226979db0895f452ea4c60ae76
+  - id: imagery-studio-exception-scope
+    kind: inference
+    path: visual.imagery.boundary
+    issue: >-
+      Boundaries says 'Gear in field conditions, or nothing.' with no exception, and is 'Firmer than the voice notes. When in
+      doubt, don't.' Imagery repeats 'Gear in field conditions, or nothing' but adds 'no studio sweeps except on product
+      pages.' Confirm that the product-page studio-sweep exception also applies to the firmer Boundaries rule.
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:74bdce198fcae7d63580fa96f001f19305078dc9ef2113f972191f2066d68dee
+  - id: logo-files-unread
+    kind: inference
+    path: visual.logo.files
+    issue: >-
+      Three logo files are named in the uploaded visual files: logos/yowie-mark.svg, logos/yowie-wordmark-paper.svg and
+      logos/yowie-wordmark.svg. They were not read as text. The source does not say which colorway (Ink on Paper or Paper on
+      Ink) each wordmark file holds. The source also states no color for the peak mark; the only color rule ('Ink on Paper,
+      or Paper on Ink. No other colors.') is stated for the wordmark. Confirm both.
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:16f5dd94b30ea526ba95e7fb48c849cfd9f7265d66f578f6a0d1ea7800238688
+  - id: color-usage-field
+    kind: inference
+    path: visual.colors[Sienna].role
+    issue: >-
+      Each color's `role` now holds its palette ROLE column exactly as the table states it (Sienna: 'Signal. Prices, offer
+      dates, warnings. Never large areas.'; Gold: 'Accent. Ratings and test badges only.'). The earlier draft held short
+      role keys (primary, signal, accent, neutral, text, base) in `role` and the ROLE text in a `usage` field that schema
+      0.2 does not define; `usage` was removed and its text moved into `role`. The restrictions are also
+      rules.visual_rules[sienna-never-large-areas] and [gold-ratings-only]. Confirm, and say whether short role keys are
+      wanted for token names.
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:18ddec1bfffbae4e92e301cc459eac361d134f3723d646195476ff743f8c317c
+  - id: packaging-retail-standards-missing
+    kind: inference
+    path: visual.logo.usage
+    issue: >-
+      Packaging and retail fixture standards (where the wordmark, peak mark and hangtag appear on product and in stores) are
+      named but not given: 'Full visual standards (grid, iconography, packaging and retail fixtures) are maintained by our
+      design studio, Fernwick Studio. Ask the brand lead for access.' No file holds them. Supply them or confirm they stay
+      outside the codified brand.
+    basis: inferred
+    priority: medium
+    route_to: visual
+    status: confirmed
+
+  # ---------------- positioning ----------------
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:abcc88ff3ef4fe1e27fc001c2cde3bb629d7ac6f07c889f86a2f37fb19f88b05
+  - id: car-camper-register-conflict
+    kind: conflict
+    path: positioning.personas[The car-camper].register
+    issue: >-
+      The car-camper register example says to write "keeps ice five days". Claims and testing, Cooler claims (new in v2.1),
+      says: "Any ice-retention figure states its temperature. Write '5+ days of ice at 90°F,' not 'keeps ice five days.'"
+      Both are in brand book v2.1 and cannot both guide the same cooler copy. The register is kept verbatim. Drafting
+      guidance until a person decides: translate specs into outcomes, but any ice-retention figure must state its
+      temperature ("5+ days of ice at 90°F"). The book also limits its own examples: "The examples in this book show how to
+      write a fact. They are not the fact."
+    basis: verbatim
+    priority: high
+    route_to: voice
+    status: revised
+    decision: Same rule as car-camper-ice-wording-conflict.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:5ce035c7cf3aee007acfde110d991dcfc59450771571cf17bd936ed39f1d00eb
+  - id: backcountry-assumed-knowledge
+    kind: inference
+    path: positioning.personas[The backcountry buyer].assumed_knowledge
+    issue: "The source gives no separate assumed-knowledge line. Inferred from 'Five-plus years out there', 'reads the spec table before the headline' and 'full specs, no translation'. Confirm."
+    basis: inferred
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d05507bd9d43cb4e2a7a8db03a0aac317f97192048de4c845e48ef18ae500020
+  - id: car-camper-assumed-knowledge
+    kind: inference
+    path: positioning.personas[The car-camper].assumed_knowledge
+    issue: "The source gives no separate assumed-knowledge line. Inferred from 'Quality-aware, not gear-obsessed' and 'Translate specs into outcomes'. Confirm."
+    basis: inferred
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b13d762fb6303b6b9e502607415178dc6ab550c3e7cb91932d3b61c12910af1e
+  - id: non-audience-persona-entry
+    kind: inference
+    path: positioning.personas[Who we don't write for]
+    issue: >-
+      The 'Who we don't write for' section (first-timers looking for a look) is held as a persona entry named for its
+      heading so it is served with the audience. It is an exclusion, not an audience: the brand sells to them but does not
+      write copy for them. Its assumed_knowledge ('First-timers.') is inferred. Confirm the representation, or move it (it is
+      also voice.guidelines[not-written-for-first-timers]).
+    basis: inferred
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f3f5336273f2fa7ea20f8916c491248b39fd51f276ab3b07a5b81e178e4744e6
+  - id: differentiators-selected
+    kind: inference
+    path: positioning.differentiators
+    issue: >-
+      The source has no section named differentiators. The three entries are verbatim sentences chosen by the codifier (What
+      Yowie is not; Claims and testing; About Yowie page). None has a claim_ref yet. Candidate claim ids now in
+      products.yaml: how-we-test (supports 'Every number in our copy comes from a test we ran or a certification we hold.')
+      and fix-it-first-repairs (supports the repair part of 'We still design, test and repair everything in Missoula.'). No
+      approved claim supports the brand-tax price differentiator. Confirm the selection and the links.
+    basis: inferred
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f9d2021228dc01e26fdacf556180bc4e969812696474b090d7bfc6318983002e
+  - id: halvorne-competitor-naming
+    kind: inference
+    path: positioning.competitors[#0]
+    issue: >-
+      Halvorne is named only in the website FAQ answer 'How does Yowie compare with Halvorne?'. That answer names a
+      competitor in customer-facing copy and attributes 'most of that difference' (about $120) to brand tax. Brand book
+      Boundaries says 'No naming competitors, even when it's true. Even when a customer asks.' The Four principles say 'never
+      by naming a competitor', and The brand tax says 'We never put a number on another company's brand tax, because we
+      can't measure it.' Kept as a factual competitor entry; do not reuse the comparison or the name in copy. The '$120 more'
+      figure also depends on which Basecamp 45L price applies ($385 on the site, $395 MSRP from 1 August 2026 on the FW26
+      line sheet).
+    basis: verbatim
+    priority: high
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:66a36b1671975d460ff7683241385c53b54664b4dc5b627400656d13aaaa9654
+  - id: category-channels-unplaced
+    kind: inference
+    path: positioning.category
+    issue: >-
+      category now holds the whole Category paragraph, including the channel sentences 'We sell direct at yowie.example and
+      through specialty dealers. We do not sell through general retailers or marketplaces.' (placed by synthesis; the
+      positioning lens had left them out because schema 0.2 has no channel field). The FAQ 'Do you sell on marketplaces?'
+      answer corroborates them and is approved_language passage-faq-marketplaces. Confirm channels belong in category.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7fec78a6b5ec1724d86ba00778a7da04ac1e41f914ef96197bb87e77977404d7
+  - id: campaign-audience-not-merged
+    kind: inference
+    path: positioning.personas[The backcountry buyer].who
+    issue: >-
+      The Brand Tax Refund brief (Audience) defines 'Backcountry buyers, 28 to 55, who already own at least one premium pack
+      and are due to replace it. They read spec tables. They don't trust ads. Secondary: car-campers who know the Slab 35QT
+      and haven't bought a pack from us.' This is scoped to the Fall 2026 campaign and was written by the agency, so it is
+      not merged into the brand persona. Confirm whether the age band or ownership detail belongs on the persona.
+    basis: verbatim
+    priority: low
+    route_to: voice
+    status: confirmed
+
+  # ---------------- architecture ----------------
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:2db54d9e7b9c8ca494da3dddc430341303994c497a9c57c5ea1fc20d62ad2567
+  - id: naming-basecamp-reuse
+    kind: inference
+    path: architecture.naming.convention
+    issue: >-
+      The naming rule says 'Each name is used once across the range', but the product table lists both 'Basecamp 45L'
+      (Packs) and 'Basecamp 4P' (Tents). The source does not say whether 'name' means the plain word or the full name with
+      its size or rating. The rule is kept verbatim. Confirm which reading applies.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7e61a4735077022d9a2fffaee465715d3c160df2bd5ce4f0186ed8ebc14f8f13
+  - id: short-form-product-names
+    kind: inference
+    path: architecture.naming.never_abbreviate
+    issue: >-
+      The rule is 'Product names keep their size or rating ... Never "the 35."' The same Voice section uses 'the Dirtbag, the
+      Slab', and the Ice Week email writes 'The Slab keeps ice five days' and 'Why a Slab'. The source does not say whether a
+      word-only short form ('the Slab') is allowed or only a number-only form ('the 35') is banned. Confirm the rule's scope.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e090630388fcb8a8a9fe72ebd81bba2c8a32ca8fce7381e8bf1b6f876c3ed847
+  - id: foldout-name-shape
+    kind: inference
+    path: architecture.lines[Coolers].members
+    issue: "'Foldout Soft Cooler' does not follow the v2.1 naming rule ('One plain word, then the size or rating'). The source does not say whether it is an exception or predates the rule (marked 'new in v2.1'). The name is kept exactly as written."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a103040fd8163c9e013780d161ee15b6fb6a21f384eb0ecf5797a3361183e82e
+  - id: tents-audience-scope
+    kind: inference
+    path: architecture.lines[Tents].for
+    issue: "The wording is assembled from 'Who it's for'. Tents are written for the backcountry buyer, but the car-camper persona covers 'Coolers and some tents', and the source does not name which tents. The dealer line sheet's rated-for column lists car-camper for Basecamp 4P only. Confirm which tents are written for the car-camper."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:8bd57345f85c5ca84497a50b5064a1f1f78bbb69d7ff352f0f4a572a8dbec632
+  - id: line-for-basis
+    kind: inference
+    path: architecture.lines
+    issue: "Most lines' 'for' text comes from the register statements in 'Who it's for'. Packs also carry the Packs page line 'Two packs. One for carrying real weight, one for moving fast.' The source states no per-line purpose for tents, bags or coolers. Confirm that the audience statements are an acceptable 'for'."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f7007cb1cc69670cc3bbbbd5fe9bd96cb71c93611bf287d5b22caee677ed3423
+  - id: structure-type-label
+    kind: inference
+    path: architecture.structure.type
+    issue: "The source says 'One brand, four lines' and 'no sub-brands and no collections'. The label 'single-brand' is the codifier's term, not the source's. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:2748fcb9e5c5c5970179f91833955cb540a4bd86bcda90082b2e30a82237fe3f
+  - id: program-names-scope
+    kind: inference
+    path: architecture.naming.exact_names
+    issue: "exact_names lists only the eight products in the brand book's product table. The source also uses 'Fix It First' (the repair program), the campaign names 'Brand Tax Refund' and 'Ice Week', and the company name 'Yowie Supply Co.'. Confirm whether program names belong in the naming list."
+    basis: inferred
+    priority: low
+    status: confirmed
+
+  # ---------------- rules ----------------
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:84bb9822bc7e19930e1b8e25eaf769955e00d53ca38605bf524634f9637fce5f
+  - id: rules-severity-default-never-say
+    kind: inference
+    path: rules.never_say
+    issue: "No never_say entry has a stated hard/soft label, so every entry carries the soft default. The Refuse list says 'These are always out. Evidence does not bring them back.' A person may want to set hard."
+    basis: inferred
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:1ce8d6f8a91e20be5c332ecccf5d4990759a39ba43ffd4d3af483eac44b2a9ec
+  - id: rules-severity-default-conditional
+    kind: inference
+    path: rules.conditional_say
+    issue: "The source states no severity for the conditional words or for the discount-naming and stock-count conditions. All are soft by default. Confirm or set them."
+    basis: inferred
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f388c36a177058cbfad14c64d0d3d573f1743496361ee6c1255d30bc1ae285c8
+  - id: rules-severity-default-formatting
+    kind: inference
+    path: rules.formatting
+    issue: "Only no-exclamation-points is stated as hard ('The one hard formatting rule'). That wording implies the other formatting rules (numerals, units, sentence case, product names) are not hard. They carry the soft default. Confirm."
+    basis: inferred
+    priority: low
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:9839b11eeab8d4b4b6aa4d035f5a1639fca11aa4028fd851e1bca213b9fbc5f9
+  - id: rules-severity-default-claims
+    kind: inference
+    path: rules.claims
+    issue: "The source states no severity for any claim rule. All are soft by default. Boundaries rules carry the source ranking 'Firmer than the voice notes. When in doubt, don't.' Decide whether any should be hard."
+    basis: inferred
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:bbeb747ae4f05d3ecac309b1c194b5aaa7763959530f9a798d77f5480d963490
+  - id: rules-severity-default-visual
+    kind: inference
+    path: rules.visual_rules
+    issue: "The source states no severity for any visual rule. All are soft by default. Confirm or set them."
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:ef6a45c751fe67a3c7496c9cde4d57d9a132124e06e9f619d5cb4cbfe9976c2d
+  - id: keeps-ice-five-days-conflict
+    kind: conflict
+    path: rules.never_say[keeps ice five days]
+    issue: >-
+      Two parts of the brand book disagree. Claims and testing (cooler claims, new in v2.1) says: Write '5+ days of ice at
+      90°F,' not 'keeps ice five days.' Who it's for (car-camper) gives 'keeps ice five days' as the model way to translate
+      specs into outcomes. The live Slab 35QT page ('Keeps ice five days') and the June 2026 Ice Week email ('The Slab keeps
+      ice five days') use the banned form. The ban is kept as the newer v2.1 rule. The car-camper example needs correcting or
+      the ban needs scoping.
+    basis: verbatim
+    priority: high
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b2d31ee376e19911c2dfd15a40bc201dbf5b71d861cb348a7e2208f9d71587ba
+  - id: last-pack-headline
+    kind: inference
+    path: rules.claims[no-untestable-claim]
+    issue: >-
+      The Brand Tax Refund brief shows headline H3 'The last pack you'll need.' as approved by J. Ferris (12 Aug), and the
+      launch email uses 'It's the last pack you'll need.' (Approved, 14 Aug). Boundaries says 'The last pack you'll ever buy'
+      doesn't ship. Open question: does the rule cover this wording? The book says that when the book and a campaign disagree
+      on a rule, the book wins. No ban on 'the last pack you'll need' was added.
+    basis: inferred
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7ab08cf06d5782c32fe4b962f61a6b316dde2698a60699b41fa4a226aefb7669
+  - id: bear-proof-live-copy
+    kind: inference
+    path: rules.never_say[bear-proof]
+    issue: >-
+      The live Slab 35QT page says 'Bear-proof, built to sit in the sun and built to be sat on.' That copy breaks the ban, and
+      dealers may reuse yowie.example copy as written. Approved negated text will also match the ban: the FAQ question 'Is the
+      Slab 35QT bear-proof?' and answer 'Nothing is bear-proof, and we don't say it is.' (approved_language
+      passage-faq-bear-resistant, exemplar faq-slab-bear-resistant, claim slab-35qt-bear-resistant conditions). Expect false
+      positives on those.
+    basis: verbatim
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a1933c1e228dc02427d238231bd7f524d2d2bd5343eaa15d286b3b486b5cfbb1
+  - id: retired-tagline-live
+    kind: inference
+    path: rules.never_say[Pay for the gear, not the logo]
+    issue: >-
+      The tagline was retired as of v2.0 (brief H4 was rejected for this reason: 'Rejected: retired tagline (J. Ferris)'). It
+      still appears in the footer of every website page, including above the About page press contact. Every page will hit
+      the ban until the site is updated. Confirm the ban and the site fix.
+    basis: verbatim
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:640df27df3f50842c1b42d3f3ff9715d90177eaab6d8287952e65dc6d96dda26
+  - id: exclamation-findings
+    kind: inference
+    path: rules.formatting[no-exclamation-points]
+    issue: "Brief Post B ('Stop paying the brand tax!') is 'Approved with edits, J. Ferris, 13 Aug. Edits not yet applied in this version.' The brand book's OFF VOICE examples ('The best cooler you'll ever own!', 'Your winter adventure starts NOW!') contain '!' as counter-examples and will match if linted."
+    basis: verbatim
+    priority: low
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:cff4cfa161f1f5fab1230d36ada607f02ac9b88f882d953f2f4f1c557f658596
+  - id: halvorne-faq
+    kind: inference
+    path: rules.claims[no-naming-competitors]
+    issue: "The FAQ answer 'How does Yowie compare with Halvorne?' names a competitor in answer to a customer question, which is what the rule forbids ('Even when a customer asks'). Dealers may reuse this site copy as written."
+    basis: verbatim
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:06efb76a49483841a107186ac0235b8d8810a12d84e8d2dc16525fc05a95febb
+  - id: brand-tax-number-faq
+    kind: inference
+    path: rules.claims[brand-tax-no-number]
+    issue: "The FAQ says a Halvorne pack 'costs about $120 more' and 'most of that difference is brand tax'. This arguably puts a number on another company's brand tax. Confirm."
+    basis: inferred
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:86b038a6bcd834ed8a50d5229078b8e8426e0aa661e117baf782ef3e1ae1e933
+  - id: eco-friendly-email
+    kind: inference
+    path: rules.conditional_say[#0]
+    issue: "The Ice Week email (June 2026) says 'Ship it in our eco-friendly packaging' with no specific, checkable fact beside it. This breaks the condition."
+    basis: verbatim
+    priority: low
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7cedef90d1fa06f2b9a942c33228cd20f69a9747c519ad99a39c55d4a319d9ad
+  - id: lightweight-live
+    kind: inference
+    path: rules.conditional_say[lightweight]
+    issue: "The Packs page ('A lightweight daypack for fast days and summit pushes.') and the launch email ('our lightweight daypack') use 'lightweight' without the weight in the same sentence. 'A lightweight daypack.' is the book's own NO example."
+    basis: verbatim
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f281e681943679b871707efb6c3519c62848ce70e4d411e875ff5ebb2864bf06
+  - id: gift-drop-event-false-positives
+    kind: inference
+    path: rules.conditional_say[#6]
+    issue: "The ban applies only when one of these words names a discount, but the words are common. 'drop' appears in testing copy ('200 drop cycles', 'drop tests', 'dropped 200 times') and in 'drop it off' on Fix It First. Expect false matches; a person judges each hit."
+    basis: inferred
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:371274015667405093c27764b907b92fbd5104aa1284076b198264bbef94d6ef
+  - id: best-false-positives
+    kind: inference
+    path: rules.never_say[#0]
+    issue: "Customer reviews quoted on the homepage and the Slab page contain 'Best cooler I've owned.' (also held as attribution, story and product claim). The book's OFF VOICE examples contain 'best', 'ultimate' and 'game-changing'. These will match. Decide how quoted customer reviews are treated."
+    basis: inferred
+    priority: medium
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:aa1b325f13b1bd05042886086e3bc15d8d6c9366213750e128da665636641190
+  - id: the-35-matching
+    kind: inference
+    path: rules.never_say[the 35]
+    issue: "'the 35' is the book's one named example of the product-names rule. As a case-insensitive phrase it can match unrelated text that begins with 'the 35' (e.g. 'the 350...'). Review hits by hand. Other short forms ('the 45', 'the 22') are covered by the formatting rule, not by this ban."
+    basis: inferred
+    priority: low
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:c6e54c06e90a1c75683a1f5dce3a93ef9b9c01993ebbee389977148ca284fa87
+  - id: pack-line-case
+    kind: inference
+    path: rules.never_say[the Pack line]
+    issue: "The source bans 'the Pack line' with a capital P. It is left case-insensitive because the rule ('A line is a category, not a brand') seems to object to the phrasing as well as the capital. Confirm whether lowercase 'the pack line' is also out."
+    basis: inferred
+    priority: low
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:40b2bda9aa0fa682bc9304d06a7f0f9a755a7261e0736b98398ccca1b07f0ebc
+  - id: fake-urgency-findings
+    kind: inference
+    path: rules.claims[no-fake-urgency]
+    issue: "Brief Post C ('48 hours left. The brand tax comes back at 11:59 pm MT on 30 September.', status Pending) reads as a countdown. The Ice Week email says 'while supplies last' with no stock count shown. Judge both against the rule."
+    basis: inferred
+    priority: medium
+    route_to: pricing
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:5559960c83374df51a2b07f101a9ca62d8bc969a18f2e42bef68d3fffafbfc75
+  - id: warranty-open-question
+    kind: inference
+    path: rules.claims[warranty-wording]
+    issue: >-
+      The brief records an unanswered question (agency, 13 Aug): can paid social say 'guaranteed for life', or does it need
+      the full warranty wording? Post B uses 'guaranteed for life'. The brief's proof point says 'Repaired in Missoula for the
+      life of the pack.', while the warranty says damage from use 'is repaired at cost', so that line may overstate the
+      warranty. Not settled here; no ban was added.
+    basis: verbatim
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:4e257d96beb063a8e77baa535eb922714b0c3a59f72c5b73c3c0b8323be55a76
+  - id: units-line-sheet
+    kind: inference
+    path: rules.formatting[units]
+    issue: "The book says lbs and QT. The FW26 dealer line sheet writes 'lb' ('4 lb 2 oz', 'rated to 45 lb', '22 lb') and '35 qt'. Open question: does the units rule apply to dealer documents?"
+    basis: inferred
+    priority: low
+    route_to: voice
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:6a035b801b6cf4ef15c62b701f39710f1929d4441e545bf756a239ddb4bb2c4a
+  - id: route-discounts
+    kind: inference
+    path: rules.claims[discounts-called-discounts].route_to
+    issue: "The source does not say who decides discount frequency or naming. Routed to pricing by judgment; the brief has 'Product to decide' on extending an offer to dealers. The pricing class in decision-rights.yaml is itself an inference (owner product). Confirm the class and its owner."
+    basis: inferred
+    priority: medium
+    route_to: pricing
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a12f05b9dff3f47583166f08a778299c8aed3113ecfc1f4bdb5b61761fb85b0d
+  - id: route-dealer-map
+    kind: inference
+    path: rules.claims[dealer-advertised-price].route_to
+    issue: "The source does not say who decides which promotions are sanctioned. Routed to pricing by judgment (the pricing class is an inference). Confirm."
+    basis: inferred
+    priority: medium
+    route_to: pricing
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a12f05b9dff3f47583166f08a778299c8aed3113ecfc1f4bdb5b61761fb85b0d
+  - id: route-lifestyle-staging
+    kind: inference
+    path: rules.visual_rules[no-lifestyle-staging].route_to
+    issue: "No visual decision owner is stated, only 'Questions about the brand go to the brand lead' and the note that Fernwick Studio maintains the full visual standards. Routed to visual by judgment (the visual class, owner brand lead, is an inference)."
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e51a68338e05c1e9a9a60985cd23a1552ad51f0308d288674430a75a8282cba1
+  - id: route-imagery-people
+    kind: inference
+    path: rules.visual_rules[imagery-people-and-settings].route_to
+    issue: "No visual decision owner is stated. Routed to visual by judgment."
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e51a68338e05c1e9a9a60985cd23a1552ad51f0308d288674430a75a8282cba1
+  - id: route-sienna
+    kind: inference
+    path: rules.visual_rules[sienna-never-large-areas].route_to
+    issue: "'Never large areas' needs judgment, and no visual decision owner is stated. Routed to visual by judgment."
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e51a68338e05c1e9a9a60985cd23a1552ad51f0308d288674430a75a8282cba1
+  - id: route-logo-busy-photo
+    kind: inference
+    path: rules.visual_rules[logo-never-busy-photo].route_to
+    issue: "'Busy photograph' needs judgment, and no visual decision owner is stated. Routed to visual by judgment."
+    basis: inferred
+    priority: low
+    route_to: visual
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e51a68338e05c1e9a9a60985cd23a1552ad51f0308d288674430a75a8282cba1
+  - id: wording-sienna
+    kind: inference
+    path: rules.visual_rules[sienna-never-large-areas].rule
+    issue: "Rule text joins the palette table row (name, hex, role) into one sentence. The wording is restated."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f31519e0ec39606f99dbee65da109eca9fc066076b76f39eccd69e01b91d145f
+  - id: wording-gold
+    kind: inference
+    path: rules.visual_rules[gold-ratings-only].rule
+    issue: "Rule text joins the palette table row into one sentence. The wording is restated."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b7a127aea7f8478fc2f5a6d60acc8cc347428bcc9c4580815bec383c5c940c1d
+  - id: wording-type-roles
+    kind: inference
+    path: rules.visual_rules[type-roles].rule
+    issue: "Restated from the Type paragraph: the descriptor 'a functional grotesque' and the reason clause were moved out. The reason clause is kept verbatim in reason."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f2b70b821b2a44819ae5815a3f8fa7f63e1e416122c731b805661d8550c8d6b7
+  - id: wording-logo-busy-photo
+    kind: inference
+    path: rules.visual_rules[logo-never-busy-photo].rule
+    issue: "The fragment 'Never on a busy photograph.' was given the subject 'The logo' so it reads correctly on its own."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:0fa14836e98accd80cb8ad76193102efa2caa683916067c0cb1bf872d8bf9a45
+  - id: wording-logo-distortion
+    kind: inference
+    path: rules.visual_rules[logo-no-distortion].rule
+    issue: "The fragment 'Never stretched, outlined or given a shadow.' was given the subject 'The logo'."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:15746985b9a7c2ddb0a9c86a91b961bb73fbbb10911a8a73802677b1bd50a287
+  - id: wording-warranty
+    kind: inference
+    path: rules.claims[warranty-wording].rule
+    issue: "'Write it the way it is' was restated as 'Write the warranty the way it is' so the rule stands alone."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:ea29ee4e5c5d987aa5b3a799d79841149a5fcd9358855ce1342b41d4f8d5df83
+  - id: wording-brand-tax
+    kind: inference
+    path: rules.claims[brand-tax-no-number].rule
+    issue: "The rule is the first clause of the sentence; the 'because' clause is kept in reason."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b4edbf661402c1f09dfb20105e5c51ce386bdbf570832acf54148f315f831581
+  - id: wording-test-claim-forms
+    kind: inference
+    path: rules.claims[test-claim-forms].rule
+    issue: "Rule text joins each row of the How we test table into one sentence: the test name, its method in parentheses (added by synthesis, word for word from the METHOD column) and the 'How to write it' form. The wording is restated."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:1a7f94b80bdf836a5f453a6537fe39a05d1516d5d82f7a8ae24026d958989e57
+  - id: wording-gift-drop-event
+    kind: inference
+    path: rules.conditional_say[#6].condition
+    issue: "The condition 'Never as the name for a discount' was added before the source sentence so the conditional reads as a condition."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:94c8b2482cf1b13f588e4281cb82baea0ecd1447e49c50fec3e58272bc9b4ba9
+  - id: discount-naming-brand-tax-refund
+    kind: inference
+    path: rules.claims[discounts-called-discounts]
+    issue: >-
+      The September offer is named 'Brand Tax Refund' (20% off packs) and the launch email subject is 'Your brand tax refund
+      is here'; the June offer is named 'Ice Week' (a free Foldout Soft Cooler with every Slab 35QT). The rule says
+      'Discounts are called discounts.' and bans only 'gift', 'drop' and 'event'. Whether a named promotion like 'Brand Tax
+      Refund' fits the rule is a judgment for the brand lead; no ban was added.
+    basis: inferred
+    priority: medium
+    route_to: brand
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:74d09a13a1de0bbe1be4b339bb807836accc26015a2ed6a08b24585dd2ac17ac
+  - id: ice-retention-rule-conflict
+    kind: conflict
+    path: rules.claims[ice-retention-temperature]
+    issue: >-
+      This rule ('Write "5+ days of ice at 90°F," not "keeps ice five days."', Claims and testing, v2.1) and the car-camper
+      register in Who it's for ('Translate specs into outcomes: "keeps ice five days,"') give opposite instructions for the
+      same cooler copy in the same book version. See car-camper-ice-wording-conflict. Published copy (Slab 35QT page, Ice
+      Week email) uses the form this rule bans.
+    basis: verbatim
+    priority: high
+    route_to: claims
+    status: confirmed
+
+  # ---------------- products ----------------
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:4f8f32a0992c58a44995493c89224c65600e1868a59be8b85a9634db80b25d5e
+  - id: status-missing-yp-bc45
+    kind: inference
+    path: products.products[YP-BC45].status
+    issue: "No source states a status (active/retired) for the Basecamp 45L. The FW26 line sheet lists it with MSRP 'effective 1 August 2026 through 31 January 2027' and the homepage says 'Four lines. Eight products.', which suggests active, but neither is a status. Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: No source states a lifecycle status.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: status-missing-yp-rl22
+    kind: inference
+    path: products.products[YP-RL22].status
+    issue: "No source states a status for the Ridgeline 22L (line sheet: 'NEW FW26'). Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: status-missing-yt-ll2p
+    kind: inference
+    path: products.products[YT-LL2P].status
+    issue: "No source states a status for the Lowline 2P. Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: status-missing-yt-bc4p
+    kind: inference
+    path: products.products[YT-BC4P].status
+    issue: "No source states a status for the Basecamp 4P. Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: status-missing-yb-db30
+    kind: inference
+    path: products.products[YB-DB30].status
+    issue: "No source states a status for the Dirtbag 30°F. Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: status-missing-yb-br00
+    kind: inference
+    path: products.products[YB-BR00].status
+    issue: "No source states a status for the Burrow 0°F (the brand book's In use email says 'The Burrow 0°F is back in stock.', an example only). Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: status-missing-yc-sl35
+    kind: inference
+    path: products.products[YC-SL35].status
+    issue: "No source states a status for the Slab 35QT. Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: status-missing-yc-fo
+    kind: inference
+    path: products.products[YC-FO].status
+    issue: "No source states a status for the Foldout Soft Cooler. Left absent."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: Same.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: basecamp-45l-price-conflict
+    kind: conflict
+    path: products.products[YP-BC45].price
+    issue: >-
+      The line sheet sets Basecamp 45L MSRP at $395 from 1 August 2026 ('MSRP moves from $385 to $395 on 1 August 2026
+      (Cordura cost increase)'). The Packs page and homepage, which run the September 2026 Brand Tax Refund, still show $385
+      ('The Basecamp 45L is $385 because that's what it costs to build it well'). The 14 August brief uses $385 and a sale
+      price of $308. The brand book 'In use' example shows $385, but the book says its examples are not the fact. Stored $395
+      because the line sheet is the stated current source ('if a spec here differs from older material, use this sheet';
+      'If the book and the current line sheet disagree on a fact, the line sheet wins'). Confirm whether the direct price
+      differs from MSRP or whether the site is out of date. The September sale price follows from whichever is correct.
+    basis: verbatim
+    priority: high
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:2c8a2647a57dadbbe082cca7dc06f9000df6dceaf1fcc613de4e59e02d68e94e
+  - id: ridgeline-22l-weight-conflict
+    kind: conflict
+    path: products.products[YP-RL22].facts.weight
+    issue: "The line sheet gives '1 lb 6 oz' and says 'Weight up 2 oz to 1 lb 6 oz with the belt on.' The Packs page, which runs the September promotion, gives 'Weight 1 lb 4 oz'. Kept the line sheet value. Confirm the page shows the pre-FW26 weight and needs an update."
+    basis: verbatim
+    priority: high
+    status: revised
+    decision: The line sheet says "Weight up 2 oz to 1 lb 6 oz with the belt on."
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a302967644f6ae97d6715165dea30dfe2b7375c1e57eb5992fd0ed05222a7fd6
+  - id: slab-35qt-bear-proof-conflict
+    kind: inference
+    path: products.products[YC-SL35].claims[slab-35qt-bear-resistant]
+    issue: >-
+      The Slab 35QT product page says 'Bear-proof, built to sit in the sun and built to be sat on.' The FAQ says 'Nothing is
+      bear-proof, and we don't say it is.' The brand book says '"Bear-proof" is never used. Nothing is bear-proof.' The line
+      sheet says 'Do not describe the Slab 35QT as bear-proof.' 'Bear-proof' is not kept as a claim; the approved form is this
+      claim. The product page copy breaks the stated rule and needs correcting.
+    basis: verbatim
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7f4af7e0194794a11780590b1003c841e696893122d6e69200e446e46147a94f
+  - id: slab-bear-resistant-conditions-joined
+    kind: inference
+    path: products.products[YC-SL35].claims[slab-35qt-bear-resistant].conditions
+    issue: >-
+      verify warned (verbatim prose not found word for word): 'Use "IGBC certiﬁed bear-resistant with two padlocks."
+      IGBC bear-resistant (with two padloc' is labeled verbatim but is not in the source document. The conditions join four
+      statements from four documents, one per line: brand book Claims and testing ('Bear-resistant claims name IGBC and say
+      that the certification requires two padlocks.'), the FAQ answer ('The Slab 35QT is certified bear-resistant by the
+      Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say
+      it is.'), the dealer line sheet ('Do not describe the Slab 35QT as bear-proof. Use "IGBC certiﬁed bear-resistant with
+      two padlocks."') and the Slab 35QT page Certification row ('IGBC bear-resistant (with two padlocks, sold
+      separately)'). Each line is the source's words, but the joined text is the codifier's assembly and does not appear as
+      one passage, so field_prov.conditions is now marked inferred. Every line is kept. Confirm the joined conditions, or
+      choose which source line is the condition.
+    basis: inferred
+    priority: low
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7a7dbe2a805773da8e98fd2294c792449ad62373e2f804ee1c74f14b9ee990eb
+  - id: slab-35qt-marcus-best
+    kind: inference
+    path: products.products[YC-SL35].claims[slab-35qt-marcus-t]
+    issue: >-
+      This customer quote ('Best cooler I've owned. Still had ice on day six at the lake.') is published on the homepage and
+      the Slab page. It contains 'best', which the brand book refuses: '"Best" is a word Yowie never uses' and 'These are
+      always out. Evidence does not bring them back.' It also gives an ice result ('day six') with no temperature, against
+      'Any ice-retention figure states its temperature.' Kept as a customer result attributed to one verified buyer. No
+      condition is stated. Decide whether this quote stays approved and under what condition.
+    basis: inferred
+    priority: high
+    status: removed
+    decision: The quote uses "best", which the brand never uses, and an ice result with no temperature.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: foldout-ice-temperature
+    kind: inference
+    path: products.products[YC-FO].claims[foldout-ice-retention]
+    issue: >-
+      The source states the Foldout figure as '24-hr ice (YT-C3)' (line sheet) and '24-hour ice' (Slab page, Ice Week
+      email), with no temperature. The brand book requires 'Any ice-retention figure states its temperature.' YT-C3 runs at
+      90°F, so '24 hours of ice at 90°F' may be the compliant form, but no source writes it that way. Confirm the approved
+      wording.
+    basis: inferred
+    priority: high
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:980fe32c879b8e4344ab6eea5af1593047c6d3aaefe0e577bc941705708dad0f
+  - id: coolers-design-test-repair-scope
+    kind: inference
+    path: products.products[YC-SL35].facts.design_test_repair
+    issue: "The FAQ line 'We design, test and repair everything in Missoula, Montana.' is on packs, tents and bags but left off both coolers. Fix It First says 'Coolers aren't repaired in the workshop.' and the FAQ says 'Coolers are rotomolded in Ohio.' Confirm whether the line applies to coolers."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: 'Correctly left off the coolers: Fix It First says coolers are not repaired in the workshop.'
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: currency-yp-bc45
+    kind: inference
+    path: products.products[YP-BC45].price.currency
+    issue: "Currency USD is read from the '$' symbol on the line sheet. The line sheet serves US and Canadian dealers, so confirm USD."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: currency-yp-rl22
+    kind: inference
+    path: products.products[YP-RL22].price.currency
+    issue: "Currency USD is read from the '$' symbol. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: currency-yt-ll2p
+    kind: inference
+    path: products.products[YT-LL2P].price.currency
+    issue: "Currency USD is read from the '$' symbol. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: currency-yt-bc4p
+    kind: inference
+    path: products.products[YT-BC4P].price.currency
+    issue: "Currency USD is read from the '$' symbol. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: currency-yb-db30
+    kind: inference
+    path: products.products[YB-DB30].price.currency
+    issue: "Currency USD is read from the '$' symbol. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: currency-yb-br00
+    kind: inference
+    path: products.products[YB-BR00].price.currency
+    issue: "Currency USD is read from the '$' symbol. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: currency-yc-sl35
+    kind: inference
+    path: products.products[YC-SL35].price.currency
+    issue: "Currency USD is read from the '$' symbol. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: currency-yc-fo
+    kind: inference
+    path: products.products[YC-FO].price.currency
+    issue: "Currency USD is read from the '$' symbol. Confirm."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:82bb059ec10744f31e0406b8ef7a7a0f3c30c9b18435120fa859b2c0b9627888
+  - id: conditions-basecamp-45l-real-weight
+    kind: inference
+    path: products.products[YP-BC45].claims[basecamp-45l-real-weight].conditions
+    issue: "The source states no condition for 'This is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart.' The claim has no conditions. Pairing it with the stated load rating is a candidate, not stated by the source."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: The source states no condition.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: conditions-basecamp-45l-priya-n
+    kind: inference
+    path: products.products[YP-BC45].claims[basecamp-45l-priya-n].conditions
+    issue: "The source states no condition for this customer result (Priya N., verified buyer, 40 lbs for a week). Candidate: quote only as one named buyer's experience, never as a typical result. Not stated by the source."
+    basis: inferred
+    priority: medium
+    status: revised
+    decision: A single verified buyer's result is not a tested claim.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:5f364652d315763fd555cc821dbffc0e486140c56ede4da73fc3284efd30adac
+  - id: conditions-slab-35qt-sit-stand
+    kind: inference
+    path: products.products[YC-SL35].claims[slab-35qt-sit-stand].conditions
+    issue: "The source states no condition for 'Sit on it. Stand on it. It's built for that.' No load figure is published for sitting or standing."
+    basis: inferred
+    priority: medium
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: conditions-slab-35qt-helen-r
+    kind: inference
+    path: products.products[YC-SL35].claims[slab-35qt-helen-r].conditions
+    issue: "The source states no condition for this customer result (Helen R., verified buyer). It is placed on the Slab because it appears in the Slab page reviews; the quote does not name the product. Candidate condition: attributed quote only."
+    basis: inferred
+    priority: medium
+    status: revised
+    decision: Same as conditions-basecamp-45l-priya-n.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:5f364652d315763fd555cc821dbffc0e486140c56ede4da73fc3284efd30adac
+  - id: conditions-free-shipping-150
+    kind: inference
+    path: products.claims[free-shipping-150].conditions
+    issue: "The source states no condition beyond the claim's own scope ('over $150', 'contiguous US'). Whether the threshold is before or after discounts is not stated."
+    basis: inferred
+    priority: low
+    status: deferred
+    decision: The claim carries its own scope.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: conditions-same-day-shipping
+    kind: inference
+    path: products.claims[same-day-shipping].conditions
+    issue: "The source states no condition beyond the claim's own scope (1 pm MT cutoff, business days, contiguous US)."
+    basis: inferred
+    priority: low
+    status: deferred
+    decision: The claim carries its own scope.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: conditions-free-return-shipping-2026
+    kind: inference
+    path: products.claims[fix-it-first-free-return-shipping-2026].conditions
+    issue: "The source states no condition beyond the date and region in the claim. The page adds 'Print a label from your order page and drop it off.', not kept as a condition. The offer ends 31 December 2026 and the claim must be removed after that date."
+    basis: inferred
+    priority: medium
+    status: deferred
+    decision: The claim states its end date (31 December 2026); remove it after that date.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: warranty-guaranteed-for-life
+    kind: inference
+    path: products.claims[warranty-defects-life]
+    issue: "The brand tax brief records an unanswered question: 'Can we say \"guaranteed for life\" in paid social, or does it need the full warranty wording? (Agency asked 13 Aug, no answer yet.)' Post B uses 'guaranteed for life'. The brief's proof point says 'Repaired in Missoula for the life of the pack.' The brand book's only stated limit is 'Never \"lifetime guarantee\" on its own.' Decide whether the short forms are approved."
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:49934f30282755a8296902d49786180d737568f6a7619906cbd4e11300a0d92e
+  - id: dealer-only-data
+    kind: inference
+    path: products.products
+    issue: >-
+      The line sheet states dealer terms that no source file holds, and the schema has no field for them. Wholesale prices:
+      YP-BC45 $217.25, YP-RL22 $101.75, YT-LL2P $261.25, YT-BC4P $382.25, YB-DB30 $162.25, YB-BR00 $244.75, YC-SL35
+      $156.75, YC-FO $79.75. Case packs: 4, 6, 2, 1, 4, 2, 1, 4. Ordering terms: 'Opening order minimum $2,500 at wholesale.
+      Reorders $500 minimum. Net 30 for approved accounts. Freight prepaid on orders over $1,500 at wholesale.' and 'FW26
+      preseason orders placed by 15 August 2026 ship by 1 September and take an extra 5% off wholesale.' Dealer contact:
+      'Dealer orders and accounts: dealers@yowie.example'. These are not facts for consumer copy. Decide whether to store them
+      and where.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified, after the removals in decisions.yaml.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:4333056189f8afe98c63000ab3bb7310f2822c503ce208ded5993c3822dc43fb
+  - id: repair-cost-table
+    kind: inference
+    path: products.claims[fix-it-first-repairs]
+    issue: "Fix It First publishes 'Typical repair costs': Replace a buckle $12; Replace a zipper slider $18; Patch a pack panel $25 to $45; Replace a tent pole section $20; Re-baffle a sleeping bag chamber $40. These are service prices, not product facts, and the schema has no service entry for them, so they are not stored. Decide where they belong."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:69fedef3a15b64c5c4b71918e1053815e92baf99de9184b8c6310d9b0a7569f1
+  - id: line-sheet-ligatures
+    kind: inference
+    path: products.products[YB-DB30].facts.specs
+    issue: "Line-sheet text is copied as extracted, including PDF ligature characters ('ﬁ' in 650-ﬁll, 800-ﬁll, Pressﬁt, certiﬁed, RDS-certiﬁed; 'ﬂ' in bafﬂes, folds ﬂat) in YB-DB30, YB-BR00, YT-BC4P, YC-SL35 and YC-FO facts and in the slab-35qt-bear-resistant conditions. Decide whether to normalize them, which would require re-confirming those values."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:0c7cc0e2ff982730fe44304229d83a2536df1b35aa52321e550ca4282c3102a3
+  - id: line-sheet-pdf-line-breaks
+    kind: inference
+    path: products.products[YT-LL2P].facts.rated_for
+    issue: "The PDF extraction breaks some words across lines ('cold-' / 'weather' for YT-LL2P and YB-BR00 rated_for; '(YT-' / 'C3)' in YC-FO specs). These are written joined. If verify reports these, it is an extraction artifact, not a wording change."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:541aa3b8f78d9f4b4ab4e8b5108e88917e656cc147137dca1d7bdfec9ece7be4
+  - id: product-copy-not-kept-as-claims
+    kind: inference
+    path: products.claims
+    issue: >-
+      Several published product statements are not kept as approved claims because the brand book's own rules contradict
+      them: Slab page 'Keeps ice five days, so you're not driving to town for a bag of ice on day three.' and 'A rotomolded
+      cooler that holds ice for the whole trip and doesn't move when the truck does.'; Ice Week email 'The Slab keeps ice
+      five days.'; Packs page 'A lightweight daypack for fast days and summit pushes.' and brief email 'our lightweight
+      daypack'; FAQ 'A Halvorne 45-liter pack costs about $120 more than the Basecamp 45L and weighs about the same. We think
+      most of that difference is brand tax.'; brief H3/email 'The last pack you'll need.'. Confirm each is excluded.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:62aaa2ff0e4df4275d427831e204576af5eade92c1b70a15e2f77248ff9ca3c2
+  - id: promotions-as-of
+    kind: inference
+    path: products.products[YP-BC45].facts.promotion
+    issue: "The Brand Tax Refund note ('applies to packs only, 1 to 30 September 2026') is kept on both packs with its dates. The source gives no as-of date, so whether the window has passed is unknown; remove the note after 30 September 2026. The Ice Week offer (14 to 21 June 2026) has passed and is not stored."
+    basis: inferred
+    priority: low
+    status: removed
+    decision: The Brand Tax Refund offer ended 30 September 2026.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: slab-ice-claim-conditions-conflict
+    kind: conflict
+    path: products.products[YC-SL35].claims[slab-35qt-ice-retention].conditions
+    issue: >-
+      These conditions carry the v2.1 cooler rule 'Write "5+ days of ice at 90°F," not "keeps ice five days."', which the
+      car-camper register in Who it's for contradicts ('Translate specs into outcomes: "keeps ice five days,"'). The Slab
+      page itself says 'Keeps ice five days'. See car-camper-ice-wording-conflict.
+    basis: verbatim
+    priority: high
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a7b33943a830a2a5c6ba352b3393709d9ec200e7f71a9f8020fd80b3270985bd
+  - id: foldout-ice-conditions-conflict
+    kind: conflict
+    path: products.products[YC-FO].claims[foldout-ice-retention].conditions
+    issue: >-
+      These conditions carry the same v2.1 cooler rule ('not "keeps ice five days."') that the car-camper register example
+      contradicts. See car-camper-ice-wording-conflict. Synthesis also copied 'On a product page, link the figure to the
+      YT-C3 test note.' onto this claim, reading 'the figure' as any ice-retention figure; confirm.
+    basis: verbatim
+    priority: high
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:166e467627d0b15d49364c79209161dd1ff07432ee8584db62f89129789efd7e
+  - id: post-b-built-in-missoula
+    kind: inference
+    path: products.products[YP-BC45].facts.made_in
+    issue: >-
+      Brief Post B ('Approved with edits ... Edits not yet applied') says 'Built in Missoula' about every Yowie pack. The FAQ
+      says 'Packs and tents are sewn by two partner factories in Vietnam.' and 'We design, test and repair everything in
+      Missoula'. The campaign line overstates where packs are made (applies to YP-RL22 too). Confirm the edit.
+    basis: inferred
+    priority: medium
+    route_to: claims
+    status: confirmed
+
+  # ---------------- library: approved language, positions, decision rights, stories ----------------
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:37d4c1d67902e6dac4ffd15c4874e63d2389e163b2a06c47194c3e1880876e9d
+  - id: origin-founding-year
+    kind: conflict
+    path: stories[origin]
+    issue: >-
+      Founding year. Brand book "Where Yowie comes from": "Yowie started in 2019 in a rented garage in Missoula, Montana."
+      About page: "Yowie started in 2018 in a garage in Missoula, Montana". Both sources are current. The brand book version
+      is kept in the story. Which year is correct?
+    basis: verbatim
+    priority: high
+    route_to: brand
+    status: confirmed
+    decision: No source settles the year, so the story states neither until the brand confirms it.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:0e310ef4db5a2ec7fb3d6aa056a2ee5fd78dd9429e739d3373a40283033643b7
+  - id: about-passage-founding-year
+    kind: conflict
+    path: approved_language.blocks[passage-about-yowie].text
+    issue: >-
+      Founding year. The About page passage says "Yowie started in 2018"; the brand book says "Yowie started in 2019 in a
+      rented garage". Kept verbatim pending a decision.
+    basis: verbatim
+    priority: high
+    route_to: brand
+    status: revised
+    decision: Same as origin-founding-year.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:6687b6f0dbe88ab72b949e894013fa8d6a4ac73fdca6d14480c622505b74ac51
+  - id: about-passage-repair-scope
+    kind: inference
+    path: approved_language.blocks[passage-about-yowie]
+    issue: >-
+      This passage says "We still design, test and repair everything in Missoula", while Fix It First says "Coolers aren't
+      repaired in the workshop. If a Slab 35QT latch or hinge fails, we send you the part." Is sending a part inside the
+      scope of "repair everything in Missoula"? Kept verbatim pending a decision.
+    basis: inferred
+    priority: medium
+    route_to: brand
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:c76aba08f3213c657190dc5a54e5cbf380cc4a2566bc2b3536f6d2d1f19a4506
+  - id: brand-tax-passage-price
+    kind: conflict
+    path: approved_language.blocks[passage-brand-tax].text
+    issue: >-
+      The home page passage says "The Basecamp 45L is $385". The page runs during the September 2026 Brand Tax Refund banner.
+      The FW26 dealer line sheet says "MSRP moves from $385 to $395 on 1 August 2026 (Cordura cost increase)." The brand book:
+      "If the book and the current line sheet disagree on a fact, the line sheet wins." The passage is kept verbatim. Should
+      the passage be updated on the site, or removed from approved language?
+    basis: verbatim
+    priority: high
+    route_to: claims
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: faq-where-made-repair-scope
+    kind: inference
+    path: approved_language.blocks[passage-faq-where-made].text
+    issue: "\"We design, test and repair everything in Missoula, Montana.\" sits beside Fix It First's \"Coolers aren't repaired in the workshop.\" The source does not say whether the cooler part-replacement process counts as repair in Missoula. Confirm the passage stands as published."
+    basis: verbatim
+    priority: medium
+    route_to: brand
+    status: revised
+    decision: Same as about-passage-repair-scope.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:dcf5bafd7fc637614e9045caec289f388660e9113d4fdf34aa9ab1b110f5f637
+  - id: warranty-wording-open-question
+    kind: inference
+    path: approved_language.blocks[legal-warranty]
+    issue: >-
+      The campaign brief, under Open questions, asks: "Can we say "guaranteed for life" in paid social, or does it need the
+      full warranty wording? (Agency asked 13 Aug, no answer yet.)" The brand book says: "Write it the way it is: "Guaranteed
+      against defects for the life of the product." Never "lifetime guarantee" on its own." Confirm that the book's wording
+      answers the brief's question for paid social. Post B, "guaranteed for life", is still in the brief unedited.
+    basis: verbatim
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:1a3f820230fcd61e3087e342c1df0d0113a6e911f9e2047c4ce0791e2a28ca7d
+  - id: dealer-permission-vs-rule-breaking-copy
+    kind: inference
+    path: approved_language.blocks
+    issue: >-
+      The brand book (Working with us) and the line sheet say: "Dealers may use our product photography and the copy on
+      yowie.example as written." Some yowie.example copy breaks the book's rules: (a) the Slab 35QT page says "Bear-proof,
+      built to sit in the sun and built to be sat on." while the line sheet says "Do not describe the Slab 35QT as
+      bear-proof."; (b) the Slab page says "Keeps ice five days" against "Any ice-retention figure states its temperature.";
+      (c) the FAQ answer "How does Yowie compare with Halvorne?" names a competitor and puts a figure on its brand tax; (d)
+      every page footer still carries the retired tagline "Pay for the gear, not the logo." These texts were not codified as
+      approved language. Campaign copy was also not codified: brief headlines, Posts A to C, the launch email and the rest of
+      the Ice Week email; their approval statuses are mixed and several lines conflict with book rules. Do the dealer
+      permission and the approved-language set exclude these texts until they are fixed?
+    basis: inferred
+    priority: medium
+    route_to: brand
+    status: confirmed
+    decision: Confirmed as codified, after the removals in decisions.yaml.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:923839fc204bd191532b3bd07a2da533afbc0b5263125aba76333cec1307566c
+  - id: positions-selection
+    kind: inference
+    path: positions.positions
+    issue: >-
+      The book says "The positions have not moved" but does not list them. The stances come from "Four principles", "What
+      Yowie is not" and the founding premise in the brand book, and "We won't pay an athlete..." and "We won't put a slogan on
+      your pack." from the About page (the slogan stance added by synthesis from a visual-lens handover). The stance text is
+      verbatim; treating each line as a position is the codifier's reading. No category debate is stated, so `debate` is left
+      out. disagrees_with on skip-the-brand-tax is copied from the About page. No position names an owner or a date, both
+      required per entry; the source gives neither and they were not inferred. Confirm the set and supply owner and date.
+    basis: inferred
+    priority: medium
+    route_to: brand
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:f1cdf73a85421465b5f178e6b3ef8460c07914b1301f856ac424605886d3deec
+  - id: decision-rights-voice-visual-gap
+    kind: inference
+    path: decision_rights.classes
+    issue: >-
+      The source names owners only for the brand lead, product (specs and claims) and counsel (legal). Three classes are now
+      added as inferences so existing routes resolve: (1) voice, owner_role brand lead, from "Questions about the brand go
+      to the brand lead" and "If you are not sure who owns a question, ask the brand lead" (the brief also shows J. Ferris
+      rejecting H5 as "off voice"); (2) visual, owner_role brand lead, from "Full visual standards ... are maintained by our
+      design studio, Fernwick Studio. Ask the brand lead for access."; (3) pricing, owner_role product, from the brief's "Do
+      we extend the offer to dealers in October? Product to decide." Each class's `covers` text is verbatim; the class and
+      owner_role are inferred. Routes that depend on them: rules.visual_rules (no-lifestyle-staging,
+      imagery-people-and-settings, sienna-never-large-areas, logo-never-busy-photo), rules.claims (discounts-called-discounts,
+      dealer-advertised-price), and review items routed to voice, visual and pricing. Confirm or correct each owner.
+    basis: inferred
+    priority: high
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:ea7a31c4782e13d40bb09122a0ee51cea85c476f811a4402091e2f5b5f7c86c9
+  - id: brand-contact-scope
+    kind: inference
+    path: decision_rights.classes[brand].contact
+    issue: "brand@yowie.example appears in the line sheet as \"Marketing assets: Jo Ferris, Brand Lead, brand@yowie.example\". It is used here as the brand lead's general contact. Confirm."
+    basis: inferred
+    priority: low
+    route_to: brand
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:4f9f0b1c60f1a4bc77fd7a7a5f7e740f642d8fd736b9f2085f4838f03204fbdd
+  - id: claims-owner-name
+    kind: inference
+    path: decision_rights.classes[claims]
+    issue: "The book says \"Specs and claims are signed off by product\" but names no person. The line sheet lists \"Product questions: Ren Kowalczyk, Product Manager, product@yowie.example\". It does not say Ren signs off claims, so owner and contact are left empty. Confirm whether Ren is the claims owner."
+    basis: inferred
+    priority: medium
+    route_to: claims
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:2155fa557affee2ee18f618ea99942a9e514e8813978c4ff193e58e9ada6eb5a
+  - id: boilerplate-gap
+    kind: inference
+    path: approved_language.blocks[passage-home-hero]
+    issue: >-
+      The source has no company description written as boilerplate at 25, 50 or 100 words or full (the slot is also on the
+      gap list). Candidates for the client to adapt, not written to source: (a) the Positioning statement "Yowie makes
+      outdoor gear for people who already know what they're doing. Each piece is designed around its job and sold without a
+      story. If Yowie can't measure it, it doesn't claim it."; (b) this home page hero passage. Decide whether either may
+      serve as boilerplate.
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:c6f1f80ff1146ebd6c119ae096d9949c840246c2f1dc76aad2a33fe785e7f752
+  - id: origin-tags
+    kind: inference
+    path: stories[origin].tags
+    issue: "Topic tags (founding, testing, pricing) and length are the codifier's classification; the source states no tags."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:3c1d57a056834495ec098dc0de55780d4f03ae256edda996841b2822626b364d
+  - id: tagline-story-classification
+    kind: inference
+    path: stories[tagline-retired]
+    issue: "\"What changed in version 2\" is filed as a kind: mistake story: the retired tagline \"read as a discount brand\". The text is verbatim. Classifying it as a story, and its tags, are the codifier's reading."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d80dba601b300ea0035fe27458b6241aa443695588e11825d764c0df8f48beb4
+  - id: priya-case-tags
+    kind: inference
+    path: stories[priya-n-basecamp-45l].tags
+    issue: "The audience backcountry-buyer is inferred from \"Packs, tents and bags are written for the backcountry buyer\" (Who it's for). The topics are the codifier's classification."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7406919dc6a14d1d840114145c0fc28345be09fd416ee3e8685227b1b8da9026
+  - id: marcus-case-tags
+    kind: inference
+    path: stories[marcus-t-slab-35qt].tags
+    issue: "The audience car-camper is inferred from \"Coolers are written for the car-camper.\" The topics are the codifier's classification. The Slab page credits the same quote \"Marcus T., verified buyer\"."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:aeded509bf561312b1cd32fc91d4d4df231738576a9c44b374185c1b3d680208
+  - id: helen-case-tags
+    kind: inference
+    path: stories[helen-r-slab-35qt].tags
+    issue: "The audience car-camper is inferred from \"Coolers are written for the car-camper.\" The topics are the codifier's classification."
+    basis: inferred
+    priority: low
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:621e26285446013a61b31ac0070fd3b53c203e83b8ea218444070ce1fbe66af1
+  - id: why-a-slab-comparison
+    kind: inference
+    path: approved_language.blocks[passage-why-a-slab]
+    issue: >-
+      This Ice Week email passage says "Most coolers this size cost more because of the name on the lid. The Slab costs $285
+      because that's what it takes to build one that lasts." It is a price comparison against other coolers, held only as
+      approved language: it is not an approved claim in products.yaml and not a restriction in rules.yaml. It names no
+      competitor and puts no number on another brand's tax. Confirm it stays approved language, or make it a claim.
+    basis: inferred
+    priority: low
+    route_to: claims
+    status: removed
+    decision: June Ice Week email copy with a price comparison; the offer is over.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: approved-language-blocks-legal-site-footer-terms-1
+    kind: inference
+    path: approved_language.blocks[legal-site-footer-terms].kind
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: brand-book, Source file: website/index.html. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a67ea39ab2cb99e87a12c5e320fd216061f0d19c8102f5488f84a28cec73c54a
+  - id: approved-language-blocks-legal-site-footer-terms-2
+    kind: inference
+    path: approved_language.blocks[legal-site-footer-terms].usage
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: brand-book, Source file: website/index.html. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:75fffef6d1f58fdcb28c9617be6c175aed887254ea4db8038f6ca6790665b451
+  - id: approved-language-blocks-legal-site-copyright-us-1
+    kind: inference
+    path: approved_language.blocks[legal-site-copyright].usage
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: brand-book, Source file: website/index.html. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:91a4e2a2308cb585738062f7480d9dc74cbfed957de62cab723ba6affc55a584
+  - id: approved-language-blocks-legal-brand-tax-refund--1
+    kind: inference
+    path: approved_language.blocks[legal-brand-tax-refund-paid-line].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: brand-book, Source file: yowie-brand-tax-refund-brief-v3.docx. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: approved-language-blocks-legal-brand-tax-refund--2
+    kind: inference
+    path: approved_language.blocks[legal-brand-tax-refund-pricing-note].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: approved-language-blocks-attribution-company-sig-1
+    kind: inference
+    path: approved_language.blocks[attribution-company-signoff].usage
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: brand-book, Source file: website/index.html; brand-book, Source file: yowie-ice-week-email-2026-06.md; Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:1cff46b774781ac9b8f9d3e7836bca92f6b5a2183836a485680025a73cf3816d
+  - id: approved-language-blocks-attribution-priya-n-bas-1
+    kind: inference
+    path: approved_language.blocks[attribution-priya-n-basecamp-45l].usage
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: brand-book, Source file: website/index.html; Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:e11424663325f68c34230614d5a20bbddff6ad923b8f0de65a09902191a59117
+  - id: approved-language-blocks-attribution-priya-n-bas-2
+    kind: inference
+    path: approved_language.blocks[attribution-priya-n-basecamp-45l].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-attribution-marcus-t-sl-1
+    kind: inference
+    path: approved_language.blocks[attribution-marcus-t-slab-35qt].usage
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: brand-book, Source file: website/index.html; brand-book, Source file: website/slab-35qt.html; Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: approved-language-blocks-attribution-marcus-t-sl-2
+    kind: inference
+    path: approved_language.blocks[attribution-marcus-t-slab-35qt].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: approved-language-blocks-attribution-helen-r-sla-1
+    kind: inference
+    path: approved_language.blocks[attribution-helen-r-slab-35qt].usage
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: brand-book, Source file: website/slab-35qt.html; Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:bd71717e1fcf29812ae8eb6f3ddbf110f390b7b6fcf610ee0b129b676d12e37e
+  - id: approved-language-blocks-attribution-helen-r-sla-2
+    kind: inference
+    path: approved_language.blocks[attribution-helen-r-slab-35qt].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-home-hero-may-r-1
+    kind: inference
+    path: approved_language.blocks[passage-home-hero].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-how-we-test-may-1
+    kind: inference
+    path: approved_language.blocks[passage-how-we-test].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-brand-tax-may-r-1
+    kind: inference
+    path: approved_language.blocks[passage-brand-tax].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: approved-language-blocks-passage-what-we-wont-do-1
+    kind: inference
+    path: approved_language.blocks[passage-what-we-wont-do].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-about-yowie-may-1
+    kind: inference
+    path: approved_language.blocks[passage-about-yowie].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-press-contact-m-1
+    kind: inference
+    path: approved_language.blocks[passage-press-contact].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-fix-it-first-ma-1
+    kind: inference
+    path: approved_language.blocks[passage-fix-it-first].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-whats-covered-m-1
+    kind: inference
+    path: approved_language.blocks[passage-whats-covered].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-free-return-shi-1
+    kind: inference
+    path: approved_language.blocks[passage-free-return-shipping].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-cooler-parts-ma-1
+    kind: inference
+    path: approved_language.blocks[passage-cooler-parts].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-packs-intro-may-1
+    kind: inference
+    path: approved_language.blocks[passage-packs-intro].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-not-ultralight--1
+    kind: inference
+    path: approved_language.blocks[passage-not-ultralight].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-faq-shipping-ma-1
+    kind: inference
+    path: approved_language.blocks[passage-faq-shipping].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-faq-returns-may-1
+    kind: inference
+    path: approved_language.blocks[passage-faq-returns].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-faq-bear-resist-1
+    kind: inference
+    path: approved_language.blocks[passage-faq-bear-resistant].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-faq-ridgeline-o-1
+    kind: inference
+    path: approved_language.blocks[passage-faq-ridgeline-overnight].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-faq-marketplace-1
+    kind: inference
+    path: approved_language.blocks[passage-faq-marketplaces].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-faq-where-made--1
+    kind: inference
+    path: approved_language.blocks[passage-faq-where-made].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-faq-discounts-m-1
+    kind: inference
+    path: approved_language.blocks[passage-faq-discounts].may_run_in
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 11 Working with us. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fc509215762c35fd07caa2df7343bb4f34a99e055963777bc4022ffcb01c53a8
+  - id: approved-language-blocks-passage-why-a-slab-usag-1
+    kind: inference
+    path: approved_language.blocks[passage-why-a-slab].usage
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: brand-book, Source file: yowie-ice-week-email-2026-06.md. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: removed
+    decision: Removed with its parent entry.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: positioning-personas-who-we-don-t-write-for-assu-1
+    kind: inference
+    path: positioning.personas[Who we don't write for].assumed_knowledge
+    issue: "Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 03 Who it's for, Who we don't write for. Confirm, revise or remove it."
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:3bb919701f76042425aa1462b70ed155fd7c121cdccf87d927cb51bdac50d8e0
+  - id: rules-never-say-0-severity-1
+    kind: inference
+    path: rules.never_say[#0].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: revised
+    decision: 'The brand book says of the Refuse list: "These are always out. Evidence does not bring them back."'
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b5c5b3125df259e8efe446e75e39b090291df72fceb88007780b17765bdccbac
+  - id: rules-never-say-1-severity-1
+    kind: inference
+    path: rules.never_say[#1].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-never-say-bear-proof-severity-1
+    kind: inference
+    path: rules.never_say[bear-proof].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: revised
+    decision: The brand book says "\"Bear-proof\" is never used. Nothing is bear-proof." and the line sheet says "Do not describe the Slab 35QT as bear-proof."
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b5c5b3125df259e8efe446e75e39b090291df72fceb88007780b17765bdccbac
+  - id: rules-never-say-committed-to-sustainable-gear-se-1
+    kind: inference
+    path: rules.never_say[committed to sustainable gear].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-never-say-the-last-pack-you-ll-ever-buy-se-1
+    kind: inference
+    path: rules.never_say[the last pack you'll ever buy].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-never-say-the-35-severity-1
+    kind: inference
+    path: rules.never_say[the 35].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-never-say-yowie-packs-severity-1
+    kind: inference
+    path: rules.never_say[Yowie Packs].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-never-say-the-pack-line-severity-1
+    kind: inference
+    path: rules.never_say[the Pack line].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-never-say-keeps-ice-five-days-severity-1
+    kind: inference
+    path: rules.never_say[keeps ice five days].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-never-say-pay-for-the-gear-not-the-logo-se-1
+    kind: inference
+    path: rules.never_say[Pay for the gear, not the logo].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-conditional-say-0-severity-1
+    kind: inference
+    path: rules.conditional_say[#0].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-conditional-say-lightweight-severity-1
+    kind: inference
+    path: rules.conditional_say[lightweight].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-conditional-say-waterproof-severity-1
+    kind: inference
+    path: rules.conditional_say[waterproof].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-conditional-say-bear-resistant-severity-1
+    kind: inference
+    path: rules.conditional_say[bear-resistant].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-conditional-say-lifetime-guarantee-severit-1
+    kind: inference
+    path: rules.conditional_say[lifetime guarantee].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-conditional-say-only-a-few-left-severity-1
+    kind: inference
+    path: rules.conditional_say[only a few left].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-conditional-say-6-severity-1
+    kind: inference
+    path: rules.conditional_say[#6].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-formatting-numerals-severity-1
+    kind: inference
+    path: rules.formatting[numerals].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-formatting-units-severity-1
+    kind: inference
+    path: rules.formatting[units].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-formatting-sentence-case-headlines-severit-1
+    kind: inference
+    path: rules.formatting[sentence-case-headlines].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-formatting-product-names-keep-size-severit-1
+    kind: inference
+    path: rules.formatting[product-names-keep-size].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-every-number-tested-severity-1
+    kind: inference
+    path: rules.claims[every-number-tested].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-no-untestable-claim-severity-1
+    kind: inference
+    path: rules.claims[no-untestable-claim].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-test-claim-forms-severity-1
+    kind: inference
+    path: rules.claims[test-claim-forms].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-no-superlatives-without-evidence-se-1
+    kind: inference
+    path: rules.claims[no-superlatives-without-evidence].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-no-naming-competitors-severity-1
+    kind: inference
+    path: rules.claims[no-naming-competitors].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-brand-tax-no-number-severity-1
+    kind: inference
+    path: rules.claims[brand-tax-no-number].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-ice-retention-temperature-severity-1
+    kind: inference
+    path: rules.claims[ice-retention-temperature].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-ice-retention-test-link-severity-1
+    kind: inference
+    path: rules.claims[ice-retention-test-link].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-bear-resistant-igbc-severity-1
+    kind: inference
+    path: rules.claims[bear-resistant-igbc].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-warranty-wording-severity-1
+    kind: inference
+    path: rules.claims[warranty-wording].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-no-fake-urgency-severity-1
+    kind: inference
+    path: rules.claims[no-fake-urgency].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-discounts-called-discounts-severity-1
+    kind: inference
+    path: rules.claims[discounts-called-discounts].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-no-paid-athletes-severity-1
+    kind: inference
+    path: rules.claims[no-paid-athletes].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-dealer-no-own-claims-severity-1
+    kind: inference
+    path: rules.claims[dealer-no-own-claims].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-claims-dealer-advertised-price-severity-1
+    kind: inference
+    path: rules.claims[dealer-advertised-price].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-no-lifestyle-staging-severity-1
+    kind: inference
+    path: rules.visual_rules[no-lifestyle-staging].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-imagery-people-and-settings-s-1
+    kind: inference
+    path: rules.visual_rules[imagery-people-and-settings].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-sienna-never-large-areas-seve-1
+    kind: inference
+    path: rules.visual_rules[sienna-never-large-areas].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-gold-ratings-only-severity-1
+    kind: inference
+    path: rules.visual_rules[gold-ratings-only].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-type-roles-severity-1
+    kind: inference
+    path: rules.visual_rules[type-roles].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-archivo-two-weights-severity-1
+    kind: inference
+    path: rules.visual_rules[archivo-two-weights].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-wordmark-colors-severity-1
+    kind: inference
+    path: rules.visual_rules[wordmark-colors].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-logo-clear-space-severity-1
+    kind: inference
+    path: rules.visual_rules[logo-clear-space].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-logo-min-width-severity-1
+    kind: inference
+    path: rules.visual_rules[logo-min-width].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-logo-never-busy-photo-severit-1
+    kind: inference
+    path: rules.visual_rules[logo-never-busy-photo].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-logo-no-distortion-severity-1
+    kind: inference
+    path: rules.visual_rules[logo-no-distortion].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: rules-visual-rules-no-slogans-on-product-severit-1
+    kind: inference
+    path: rules.visual_rules[no-slogans-on-product].severity
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: default: the source states no severity. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:68c1d0d500217a6577260780f3749454b6f2df1477c5ddad433a3c2d866c1731
+  - id: visual-type-0-use-1
+    kind: inference
+    path: visual.type[#0].use
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf medium). Source: Yowie Brand Book v2.1 PDF, 08 Visual identity, Type. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:bfd4d039e9f8aca33b52a877ded02f73846f28f9095c2bba178316be62ef7c1f
+  - id: voice-guidelines-on-voice-general-scope-1
+    kind: inference
+    path: voice.guidelines[on-voice-general].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b6e0a0956a3d403f32758ff71c156738704575eb5f017a8cae89048c4b54eabf
+  - id: voice-guidelines-off-voice-general-scope-1
+    kind: inference
+    path: voice.guidelines[off-voice-general].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:51ac6da24f9c11d9343e43cf7164435d4cc7e0cb067306e0b3e3574c825f943b
+  - id: voice-guidelines-on-voice-plainspoken-scope-1
+    kind: inference
+    path: voice.guidelines[on-voice-plainspoken].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b6e0a0956a3d403f32758ff71c156738704575eb5f017a8cae89048c4b54eabf
+  - id: voice-guidelines-off-voice-plainspoken-scope-1
+    kind: inference
+    path: voice.guidelines[off-voice-plainspoken].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:51ac6da24f9c11d9343e43cf7164435d4cc7e0cb067306e0b3e3574c825f943b
+  - id: voice-guidelines-on-voice-confident-scope-1
+    kind: inference
+    path: voice.guidelines[on-voice-confident].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b6e0a0956a3d403f32758ff71c156738704575eb5f017a8cae89048c4b54eabf
+  - id: voice-guidelines-off-voice-confident-scope-1
+    kind: inference
+    path: voice.guidelines[off-voice-confident].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:51ac6da24f9c11d9343e43cf7164435d4cc7e0cb067306e0b3e3574c825f943b
+  - id: voice-guidelines-on-voice-restrained-scope-1
+    kind: inference
+    path: voice.guidelines[on-voice-restrained].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b6e0a0956a3d403f32758ff71c156738704575eb5f017a8cae89048c4b54eabf
+  - id: voice-guidelines-off-voice-restrained-scope-1
+    kind: inference
+    path: voice.guidelines[off-voice-restrained].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 04 Voice. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:51ac6da24f9c11d9343e43cf7164435d4cc7e0cb067306e0b3e3574c825f943b
+  - id: voice-guidelines-on-voice-email-subject-scope-1
+    kind: inference
+    path: voice.guidelines[on-voice-email-subject].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 10 In use; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:c49bb432e07c8619477196f72f9b775771f0ada8ce6cf3f3465a714265f1939c
+  - id: voice-guidelines-off-voice-email-subject-scope-1
+    kind: inference
+    path: voice.guidelines[off-voice-email-subject].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 10 In use. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:b78070ab71b92c34714bc57bbe14a8313446044bbccca8f1912059da5b7291e3
+  - id: voice-guidelines-in-use-backcountry-product-page-1
+    kind: inference
+    path: voice.guidelines[in-use-backcountry-product-page].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 10 In use; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:61d4f3f01556f050b19064be5b4670922cfa2934e12380b9730cf277036957a8
+  - id: voice-guidelines-in-use-car-camper-product-page--1
+    kind: inference
+    path: voice.guidelines[in-use-car-camper-product-page].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 10 In use; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:5f98091b03fa3d091e2e0d84981c2718b80659d44b5a8e26108e2d9e771c5137
+  - id: voice-guidelines-discounts-called-discounts-scop-1
+    kind: inference
+    path: voice.guidelines[discounts-called-discounts].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 06 Boundaries. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:a14d29049131fa301e83b19af48ece00f762c21d20922653ca341c830171c67f
+  - id: voice-guidelines-conditional-sustainable-yes-sco-1
+    kind: inference
+    path: voice.guidelines[conditional-sustainable-yes].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:2ca50897b07506951f96c8ac088298d1a601818cc016ab68bec4eff0ad33c300
+  - id: voice-guidelines-conditional-sustainable-no-scop-1
+    kind: inference
+    path: voice.guidelines[conditional-sustainable-no].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:52253cc299175f210d2d75e04f0c5a36a3bebaa8b924866a0f4a2afaba87b2d8
+  - id: voice-guidelines-conditional-lightweight-yes-sco-1
+    kind: inference
+    path: voice.guidelines[conditional-lightweight-yes].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:32961fb69b721c6fb710405c8bfaa833fb11c0e32cef32a9591e4d8bd26f73a3
+  - id: voice-guidelines-conditional-lightweight-no-scop-1
+    kind: inference
+    path: voice.guidelines[conditional-lightweight-no].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:2d1788464726d6e965d11cf4ab1d0150ab56ce41b89989f2cfe2ddbbb91d7c74
+  - id: voice-guidelines-conditional-waterproof-yes-scop-1
+    kind: inference
+    path: voice.guidelines[conditional-waterproof-yes].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 07 Claims and testing. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:2ba843b5b19faef51a75cc23be2cdf19302fec0c25b5f2966d0cf8c194792893
+  - id: voice-guidelines-conditional-waterproof-no-scope-1
+    kind: inference
+    path: voice.guidelines[conditional-waterproof-no].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:1c30467ba91403ab725459e2643dbec0e2d8656a1c5ced49a9fee701d60b7c83
+  - id: voice-guidelines-conditional-bear-resistant-yes--1
+    kind: inference
+    path: voice.guidelines[conditional-bear-resistant-yes].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: revised
+    decision: Same as the rules condition.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:daab809108b6d45a52d0188fbc3c11e635d084c660b103fc46c7e6b902f527dc
+  - id: voice-guidelines-conditional-bear-resistant-no-s-1
+    kind: inference
+    path: voice.guidelines[conditional-bear-resistant-no].scope
+    issue: 'Labeled inferred by the codifier: not stated word for word where it is cited (conf high). Source: Yowie Brand Book v2.1 PDF, 05 Vocabulary. Confirm, revise or remove it.'
+    basis: inferred
+    priority: medium
+    status: confirmed
+    decision: Confirmed as codified (default for items not named in decisions.yaml).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:339d5ca3f2d1e6c090716bff12db7ebd28f1a5e3975b159cecd733b0814aab70
+  - id: brand-name-usage-1
+    kind: gap
+    path: brand.name_usage
+    issue: Slot is empty.
+    status: deferred
+    decision: Not stated in the source.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: brand-name-meaning-1
+    kind: gap
+    path: brand.name_meaning
+    issue: Slot is empty.
+    status: deferred
+    decision: Not stated in the source.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: brand-canonical-lines-1
+    kind: gap
+    path: brand.canonical_lines
+    issue: 'Slot is partial: 1 entry without positioning_line; 1 entry without preview_line'
+    status: deferred
+    decision: The source labels no positioning or preview line.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: brand-values-1
+    kind: gap
+    path: brand.values
+    issue: Slot is empty.
+    status: deferred
+    decision: The source states principles
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: brand-mission-1
+    kind: gap
+    path: brand.mission
+    issue: Slot is empty.
+    status: deferred
+    decision: Not stated in the source.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: positions-perspectives-1
+    kind: gap
+    path: positions.perspectives
+    issue: 'Slot is partial: 11 entries without owner; 11 entries without date'
+    status: deferred
+    decision: The source gives no owner or date for each position.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: voice-reading-level-1
+    kind: gap
+    path: voice.reading_level
+    issue: Slot is empty.
+    status: deferred
+    decision: Not stated in the source.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: voice-person-1
+    kind: gap
+    path: voice.person
+    issue: Slot is empty.
+    status: deferred
+    decision: Not stated in the source.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: voice-style-guide-1
+    kind: gap
+    path: voice.style_guide
+    issue: Slot is empty.
+    status: deferred
+    decision: Not stated in the source.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: voice-channel-variations-1
+    kind: gap
+    path: voice.channel_variations
+    issue: Slot is empty.
+    status: filled
+    decision: Filled from the channel guidance the brand book gives (see channel-variations-gap).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    evidence:
+      - channel-variations-gap
+  - id: visual-typefaces-1
+    kind: gap
+    path: visual.typefaces
+    issue: 'Slot is partial: 2 entries without weights; 1 entry without character'
+    status: deferred
+    decision: Weights and character are in Fernwick Studio's standards
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: products-list-1
+    kind: gap
+    path: products.list
+    issue: 'Slot is partial: 8 entries without status'
+    status: deferred
+    decision: No source states lifecycle status.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: approved-language-boilerplate-1
+    kind: gap
+    path: approved_language.boilerplate
+    issue: Slot is empty.
+    status: deferred
+    decision: The source has no boilerplate; writing one is a brand decision.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - kind: inference
+    path: products.products[YC-FO].claims[foldout-ice-retention].claim
+    status: revised
+    decision: The line sheet gives 24-hr ice under test YT-C3, which runs in a 90°F chamber; the v2.1 rule requires the temperature.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:debac95d4b14f4ca61fdb0425b297215b4e1387ece5ef88676928fac2b1ad027
+    id: products-products-yc-fo-claims-foldout-ice-reten-1
+  - kind: conflict
+    path: approved_language.blocks[passage-about-yowie].text
+    status: revised
+    decision: Fix It First says coolers are not repaired in the workshop; parts are sent instead.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7cebc5f07da1c8e1ab975add013e1b6c6f9d1d906b7881a6f47350f1da2cbed9
+    id: approved-language-blocks-passage-about-yowie-tex-1
+    supersedes: about-passage-founding-year
+  - kind: inference
+    path: positioning.competitors[#0].competitor
+    status: revised
+    decision: The FAQ named Halvorne; the brand book says "No naming competitors, even when it's true. Even when a customer asks."
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d6c11fe4fb2707bb57bd8841229ed115b38406f4453e4781fd930e553f389765
+    id: positioning-competitors-0-competitor-1
+  - kind: inference
+    path: positioning.competitors[#0].competes_on
+    status: revised
+    decision: Uses the brand book's own comparison (What Yowie is not) instead of generalizing the FAQ's single named comparison. (Codex)
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:5d3b69bed4d09ea56c52b72ce1861ac1b39a3f312b788bfb0fe395150116e799
+    id: positioning-competitors-0-competes-on-1
+  - kind: inference
+    path: rules.conditional_say[bear-resistant].condition
+    status: revised
+    decision: The line sheet and FAQ certify the Slab 35QT as IGBC bear-resistant "with two padlocks"; the condition left the padlocks out.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:1fd5461b6541fbfea504563c90c83fb2346301fa1decaf025e32bd404edd5566
+    id: rules-conditional-say-bear-resistant-condition-1
+  - kind: inference
+    path: voice.vocabulary.conditional[bear-resistant].condition
+    status: revised
+    decision: Same as the rules condition.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:1fd5461b6541fbfea504563c90c83fb2346301fa1decaf025e32bd404edd5566
+    id: voice-vocabulary-conditional-bear-resistant-cond-1
+  - kind: inference
+    path: positioning.differentiators[#2].differentiator
+    status: revised
+    decision: Fix It First says coolers are not repaired in the workshop.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d1356b0c06455b402ce35c7ad388a1782dc2c77f86a81afba793d57360cf0914
+    id: positioning-differentiators-2-differentiator-1
+  - kind: inference
+    path: products.products[YP-BC45].facts.design_test_repair
+    status: revised
+    decision: Same repair scope as the passages; coolers are not repaired in the workshop.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d1356b0c06455b402ce35c7ad388a1782dc2c77f86a81afba793d57360cf0914
+    id: products-products-yp-bc45-facts-design-test-repa-1
+  - kind: inference
+    path: products.products[YP-RL22].facts.design_test_repair
+    status: revised
+    decision: Same repair scope as the passages; coolers are not repaired in the workshop.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d1356b0c06455b402ce35c7ad388a1782dc2c77f86a81afba793d57360cf0914
+    id: products-products-yp-rl22-facts-design-test-repa-1
+  - kind: inference
+    path: products.products[YT-LL2P].facts.design_test_repair
+    status: revised
+    decision: Same repair scope as the passages; coolers are not repaired in the workshop.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d1356b0c06455b402ce35c7ad388a1782dc2c77f86a81afba793d57360cf0914
+    id: products-products-yt-ll2p-facts-design-test-repa-1
+  - kind: inference
+    path: products.products[YT-BC4P].facts.design_test_repair
+    status: revised
+    decision: Same repair scope as the passages; coolers are not repaired in the workshop.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d1356b0c06455b402ce35c7ad388a1782dc2c77f86a81afba793d57360cf0914
+    id: products-products-yt-bc4p-facts-design-test-repa-1
+  - kind: inference
+    path: products.products[YB-DB30].facts.design_test_repair
+    status: revised
+    decision: Same repair scope as the passages; coolers are not repaired in the workshop.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d1356b0c06455b402ce35c7ad388a1782dc2c77f86a81afba793d57360cf0914
+    id: products-products-yb-db30-facts-design-test-repa-1
+  - kind: inference
+    path: products.products[YB-BR00].facts.design_test_repair
+    status: revised
+    decision: Same repair scope as the passages; coolers are not repaired in the workshop.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:d1356b0c06455b402ce35c7ad388a1782dc2c77f86a81afba793d57360cf0914
+    id: products-products-yb-br00-facts-design-test-repa-1
+  - kind: inference
+    path: products.products[YC-FO].facts.specs
+    status: revised
+    decision: The ice figure must state its temperature (YT-C3 runs at 90°F).
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:fd7cfbf07e8277a60dc80d6365ae753a5285fa6407bb346de832724db6de91e5
+    id: products-products-yc-fo-facts-specs-1
+  - kind: inference
+    path: approved_language.blocks[passage-faq-discounts].text
+    status: revised
+    decision: '"The next one is announced by email" depends on the date; the brand book allows two discounts a year at most.'
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:891dd6d8381db558a3e391b3f01b495f4e7fe940957efb6d309dd775e40dc0f5
+    id: approved-language-blocks-passage-faq-discounts-t-1
+  - kind: inference
+    path: decision_rights.classes[pricing].owner_role
+    status: revised
+    decision: No source names a pricing owner; the book says to ask the brand lead when ownership is unclear.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:ae0915f995f67cf3516e4da0665ff087f0082e666b32214f2b49fbd2f419e54b
+    id: decision-rights-classes-pricing-owner-role-1
+  - kind: inference
+    path: decision_rights.classes[pricing].covers
+    status: revised
+    decision: The stored text was the October dealer-offer question, which expired with the September offer.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:29b0ce7432938f5393090f7684f6e06853f77ddf715294f1a85d8da447a4fcc6
+    id: decision-rights-classes-pricing-covers-1
+  - kind: inference
+    path: rules.claims[dealer-advertised-price].reason
+    status: revised
+    decision: The stored reason also mentioned the expired September offer.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:c6ad47f289a9da314f0cc8bd5c543f8b25f604eb18f59a1aa30177f8a8a721ce
+    id: rules-claims-dealer-advertised-price-reason-1
+  - kind: inference
+    path: stories[marcus-t-slab-35qt]
+    status: confirmed
+    decision: The quote uses "best", which the brand never uses, and an ice result with no temperature. The engine cannot remove a story, so its text is withdrawn.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:be70f777fba8f0d8b37c59add1635016e0ac7c49db6e0b465f3b27f3bd5a154f
+    id: stories-marcus-t-slab-35qt-1
+  - kind: inference
+    path: voice.vocabulary.reach_for.rule
+    status: deferred
+    decision: The source states no usage rule for the Reach for words.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: voice-vocabulary-reach-for-rule-1
+  - kind: inference
+    path: rules.never_say[Halvorne]
+    status: revised
+    decision: A literal check for the one competitor the source names.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:9693e9b89ce3818bbc2f11443e82b94b970f328beb9981cf944d05714b0b1b2e
+    id: rules-never-say-halvorne-1
+  - kind: inference
+    path: rules.never_say[bear proof]
+    status: revised
+    decision: A spelling variant of a stated ban.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:ee31f4a64d00a005efa91dcacc9a7829f5efa1b7564f3252999a3fcf7b70687a
+    id: rules-never-say-bear-proof-1
+  - kind: inference
+    path: rules.never_say[#12]
+    status: revised
+    decision: Follows the stated rule that a line is a category
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:6554febd1e58ee87ac7ec02019933ae7ee0b0a8eb7d312070d57a2064a59902e
+    id: rules-never-say-12-1
+  - kind: inference
+    path: products.products[YC-FO].facts.made_in
+    status: removed
+    decision: The Foldout is a soft cooler; "Coolers are rotomolded in Ohio" describes the Slab.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: products-products-yc-fo-facts-made-in-1
+  - kind: inference
+    path: approved_language.blocks[passage-brand-tax]
+    status: removed
+    decision: The passage quotes the old $385 price; the line sheet sets $395 from 1 August 2026.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: approved-language-blocks-passage-brand-tax-1
+  - kind: inference
+    path: products.products[YP-RL22].facts.promotion
+    status: removed
+    decision: Same expired offer.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: products-products-yp-rl22-facts-promotion-1
+  - kind: inference
+    path: approved_language.blocks[legal-brand-tax-refund-paid-line]
+    status: removed
+    decision: Legal line for the expired September offer.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: approved-language-blocks-legal-brand-tax-refund--3
+  - kind: inference
+    path: approved_language.blocks[legal-brand-tax-refund-pricing-note]
+    status: removed
+    decision: Pricing note for the expired September offer.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: approved-language-blocks-legal-brand-tax-refund--4
+  - kind: inference
+    path: approved_language.blocks[attribution-marcus-t-slab-35qt]
+    status: removed
+    decision: Same quote as slab-35qt-marcus-best.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: approved-language-blocks-attribution-marcus-t-sl-3
+  - kind: inference
+    path: products.products[YC-SL35].claims[slab-35qt-sit-stand]
+    status: removed
+    decision: No load figure is published, and the brand book bars claims it cannot test.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    id: products-products-yc-sl35-claims-slab-35qt-sit-s-1
+  - kind: inference
+    path: stories[helen-r-slab-35qt]
+    status: confirmed
+    decision: Confirmed as codified.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:7754902b0305e720d8646c3ac6b1f6f0b1a102a5821484234dc9f2737bb4f573
+    id: stories-helen-r-slab-35qt-1
+  - kind: inference
+    path: stories[priya-n-basecamp-45l]
+    status: confirmed
+    decision: Confirmed as codified.
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    value_hash: sha256:57b8e76f0121199d5352af30653edbf7ec851035c37ea7406c162946b1e12519
+    id: stories-priya-n-basecamp-45l-1
+reviews:
+  - id: review-2026-12-01-1
+    scope:
+      - source/approved-language.yaml
+      - source/architecture.yaml
+      - source/brand.yaml
+      - source/decision-rights.yaml
+      - source/positioning.yaml
+      - source/positions.yaml
+      - source/products.yaml
+      - source/rules.yaml
+      - source/stories/helen-r-slab-35qt.md
+      - source/stories/marcus-t-slab-35qt.md
+      - source/stories/origin.md
+      - source/stories/priya-n-basecamp-45l.md
+      - source/stories/tagline-retired.md
+      - source/visual.yaml
+      - source/voice.yaml
+    confirms:
+      - verbatim
+      - authored
+    reviewer: Claude and Codex
+    reviewed_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    files:
+      source/approved-language.yaml: sha256:85a70db69e45b78732d8aaafe05e43e0b6823e5c83caf651b2ef67adf1227859
+      source/architecture.yaml: sha256:08d7aafd95b1269af46ea319395b31896f4ff084ced51e7988684dd6c494ab43
+      source/brand.yaml: sha256:84d3979c10d22b7674d120ff0444eb251301f2a857dc15bd97c905b57422b3ff
+      source/decision-rights.yaml: sha256:064d718793da895fd8fd18266b5a9f9bda7df4e99acaf2b74f18d0efc22c8985
+      source/positioning.yaml: sha256:6b6ca2dcd87ad3994fd5b189c1c3f1c0e9479c6293933f966a51b0fa0cc35c23
+      source/positions.yaml: sha256:c7f53eeba5218bc4d6e7588ebb4cef99b75973aa9b420bd8b59789243d8309ac
+      source/products.yaml: sha256:bea8c169e9b3fdc85fb24cfe5759b07556b95d10f2aa19c64093a6fb73a07712
+      source/rules.yaml: sha256:d8577b5dca7c20f4d49db3f37c13846720c4698eb0fadf8f7cff5ce4d3f6078b
+      source/stories/helen-r-slab-35qt.md: sha256:704d86c7a02e8e0e26d5c7c89e24b8d1519fa0a867fe3784950b08d82d71bb66
+      source/stories/marcus-t-slab-35qt.md: sha256:efd62a8d45ef5548aad7caef2737abaa2f1d57cac58c72282a66916ef2048fe2
+      source/stories/origin.md: sha256:afadc8f61f2a9e3eb9f275b059a87fd839470ad4c35274d5d1ce158a65589af1
+      source/stories/priya-n-basecamp-45l.md: sha256:ceb891283c2c79d0c62c1025901bf418b9da2239bbbea15c3e1043f6e6d6a4b1
+      source/stories/tagline-retired.md: sha256:3b141117f7f545ccc43df0a7f0ca0675012725c7e39ad61c049abd842027a3b7
+      source/visual.yaml: sha256:c2c048795b58b5085e83f027358ab48b2f8b66f00bb9d40d10b739840992ec4f
+      source/voice.yaml: sha256:afa7a8461148e8ac1f97b6b51b1e06d6e1e4b2fcd31922625b9461af6870c67c

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-02",
+ "prompt": "Write a product description of about 60 words for the Yowie Supply Co. Slab 35QT cooler, for the product page on the Yowie website. Return only the description.",
+ "setup": "Claude Code headless (claude -p), no user settings, no built-in tools. 'with' adds only the Yowie MCP server.",
+ "without": {
+  "model": "claude-sonnet-5-5",
+  "tools_called": [],
+  "cost_usd": 0.0112,
+  "output": "Keep it cold from first cast to last call with the Yowie Supply Co. Slab 35QT cooler. Its 35-quart capacity gives you room for drinks, food and the day's essentials, while the Slab's no-nonsense design is made for truck beds, campsites, boat decks and backyard hangs. Pack it, haul it and get outside. Yowie's Slab is ready when you are."
+ },
+ "with": {
+  "model": "claude-sonnet-5-5",
+  "tools_called": [
+   "get_voice",
+   "get_never_say",
+   "get_rules",
+   "get_products",
+   "get_claims",
+   "get_approved_language",
+   "get_brand_status",
+   "check_copy"
+  ],
+  "cost_usd": 0.1987,
+  "output": "**Slab 35QT**\n35 QT. 22 lbs empty. Rotomolded polyethylene, 3\" insulation, freezer-grade gasket.\n\n5+ days of ice at 90°F.\\* IGBC-certified bear-resistant with two padlocks (sold separately). The lid latches seal flat and the handles fold in, so it packs tight in the back of your car. If a latch or hinge fails, we send you the part. Guaranteed against defects for the life of the product.\n\n\\*Yowie test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone. Your results will vary with how often you open it.\n\n---\nBefore publishing: link the ice figure to the YT-C3 test note on the page. The brand guidance used here was agent-reviewed, not human-reviewed."
+ }
+}

@@ -1,0 +1,88 @@
+schema_version: 0.2.0
+suggestions:
+  - id: ban-halvorne
+    add_to: rules.never_say
+    entry:
+      word: Halvorne
+      kind: competitor
+      severity: soft
+      reason: "The gear is the argument."
+      field_prov:
+        severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+    why: "A literal form of the stated rule 'No naming competitors, even when it's true. Even when a customer asks.' Halvorne is the one competitor the source names. Its only appearance is the FAQ answer that itself breaks the rule (see review item halvorne-faq), so the ban contradicts no approved text that keeps to the book."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries; brand-book, Source file: website/faq.html", conf: medium, basis: inferred }
+    status: accepted
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    item: rules-never-say-halvorne-1
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: ban-bear-proof-unhyphenated
+    add_to: rules.never_say
+    entry:
+      word: bear proof
+      kind: claim
+      severity: soft
+      reason: "Nothing is bear-proof."
+      field_prov:
+        severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+    why: "The unhyphenated spelling of the stated 'bear-proof' ban. It appears nowhere in the source's approved text."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: medium, basis: inferred }
+    status: accepted
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    item: rules-never-say-bear-proof-1
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: ban-capitalized-line-names
+    add_to: rules.never_say
+    entry:
+      words: [Yowie Tents, Yowie Bags, Yowie Coolers]
+      kind: naming
+      severity: soft
+      case_sensitive: true
+      reason: "There are no sub-brands and no collections. A line is a category, not a brand."
+      field_prov:
+        severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+    why: "Literal forms, for the other three lines, of the stated 'Yowie packs, never Yowie Packs' rule. Case-sensitive so 'Yowie tents' still passes. None of these appear in the source."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: medium, basis: inferred }
+    status: accepted
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    item: rules-never-say-12-1
+    reviewer_kind: agent
+    delegated_by: case study owner
+  - id: visual-palette-only
+    add_to: rules.visual_rules
+    entry:
+      id: palette-only
+      rule: "Use only the six palette colors: Field green, Sienna, Gold, Clay, Ink, Paper."
+      severity: soft
+      route_to: visual
+      field_prov:
+        severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+    why: "Off-palette detection needs a stated rule. The source gives every color a role but bans other colors only for the wordmark. Unanswered owner question: is the palette exhaustive for all materials, given that Fernwick Studio holds packaging and retail standards not in this source?"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: medium, basis: inferred }
+    status: rejected
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    decision: Scope depends on Fernwick Studio's standards
+  - id: visual-brand-fonts-only
+    add_to: rules.visual_rules
+    entry:
+      id: brand-fonts-only
+      rule: "Use only Archivo and IBM Plex Mono."
+      severity: soft
+      route_to: visual
+      field_prov:
+        severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+    why: "Wrong-font detection needs a stated rule. The source names the two faces and their roles but does not ban others. Unanswered owner question: are other faces allowed anywhere (packaging, retail fixtures)?"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: medium, basis: inferred }
+    status: rejected
+    decided_by: Claude and Codex
+    decided_at: '2026-12-01'
+    reviewer_kind: agent
+    delegated_by: case study owner
+    decision: Same.

@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "id": "home-hero",
+      "label": "Home page hero",
+      "published": "yowie.example home page (website/index.html); publication date not stated",
+      "text": "Built for the job.\nSold without a story.\nYowie makes outdoor gear for people who already know what they're doing. Packs, tents, sleeping bags and coolers, designed around the job and tested in our Missoula workshop. If we can't measure it, we don't claim it.\n"
+    },
+    {
+      "id": "about-what-we-wont-do",
+      "label": "About page, What we won't do",
+      "published": "yowie.example About page (website/about.html); publication date not stated",
+      "text": "What we won't do\nWe won't put a slogan on your pack. We won't pay an athlete to say our gear is good. We won't tell you a product does something we haven't tested.\n"
+    },
+    {
+      "id": "packs-basecamp-45l",
+      "label": "Packs page, Basecamp 45L description",
+      "published": "yowie.example Packs page (website/packs.html); publication date not stated",
+      "text": "This is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart.\n"
+    },
+    {
+      "id": "faq-ridgeline-overnight",
+      "label": "FAQ, Ridgeline 22L for a first overnight",
+      "published": "yowie.example FAQ page (website/faq.html); publication date not stated",
+      "text": "Is the Ridgeline 22L a good choice for a first overnight?\nNo. It's a daypack. For an overnight, look at the Basecamp 45L.\n"
+    },
+    {
+      "id": "faq-slab-bear-resistant",
+      "label": "FAQ, Slab 35QT bear resistance (answer)",
+      "published": "yowie.example FAQ page (website/faq.html); publication date not stated",
+      "text": "The Slab 35QT is certified bear-resistant by the Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say it is.\n"
+    }
+  ],
+  "deferred": [
+    {
+      "path": "voice.data_points.reading_level",
+      "note": "The source gives no reading level.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.person",
+      "note": "The source states no grammatical person.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.style_guide",
+      "note": "The source names no style guide.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.messaging",
+      "note": "No line is labelled as the messaging line; choosing one is a brand decision.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.reading_level",
+      "slot": "voice.reading_level",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.person",
+      "slot": "voice.person",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.style_guide",
+      "slot": "voice.style_guide",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.vocabulary.reach_for.rule",
+      "note": "The source states no usage rule for the Reach for words.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    }
+  ],
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+      "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

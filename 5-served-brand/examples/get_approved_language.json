@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "id": "legal-warranty",
+      "kind": "legal",
+      "text": "Guaranteed against defects for the life of the product.",
+      "usage": "Write it the way it is: \"Guaranteed against defects for the life of the product.\" Never \"lifetime guarantee\" on its own.",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "legal-site-footer-terms",
+      "kind": "legal",
+      "text": "Free shipping on orders over $150 in the contiguous US. 60-day returns on unused gear. Guaranteed against defects for the life of the product.",
+      "usage": "Footer of every yowie.example page in the source (home, Packs, Slab 35QT, Fix It First, About, FAQ).",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "legal-site-copyright",
+      "kind": "legal",
+      "text": "© 2026 Yowie Supply Co. Yowie is a fictional brand created for a software demonstration; yowie.example is not a real store.",
+      "usage": "Last line of the footer on every yowie.example page in the source.",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "legal-yt-c3-test-note",
+      "kind": "legal",
+      "text": "Yowie test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone. Your results will vary with how often you open it.",
+      "usage": "On a product page, link the figure to the YT-C3 test note.",
+      "may_run_in": [],
+      "remix": false
+    }
+  ],
+  "deferred": [
+    {
+      "path": "approved_language.blocks",
+      "slot": "approved_language.boilerplate",
+      "note": "The source has no boilerplate; writing one is a brand decision.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "approved_language"
+    }
+  ],
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+      "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

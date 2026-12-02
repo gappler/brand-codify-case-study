@@ -1,0 +1,663 @@
+{
+  "never_say": [
+    "revolutionary",
+    "game-changing",
+    "epic",
+    "passionate",
+    "journey",
+    "curated",
+    "best",
+    "ultimate",
+    "perfect",
+    "we believe",
+    "we strive",
+    "bear-proof",
+    "committed to sustainable gear",
+    "the last pack you'll ever buy",
+    "the 35",
+    "Yowie Packs",
+    "the Pack line",
+    "keeps ice five days",
+    "Pay for the gear, not the logo",
+    "Halvorne",
+    "bear proof",
+    "Yowie Tents",
+    "Yowie Bags",
+    "Yowie Coolers"
+  ],
+  "conditional": [
+    {
+      "word": "sustainable",
+      "condition": "paired with a specific, checkable fact",
+      "severity": "soft",
+      "reason": "Sustainability is a fact, not a flag. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "instead": "Recycled nylon shell.",
+      "rule_path": "rules.conditional_say[#0]",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        },
+        "reason": {
+          "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+          "conf": "high",
+          "basis": "verbatim"
+        }
+      }
+    },
+    {
+      "word": "eco-friendly",
+      "condition": "paired with a specific, checkable fact",
+      "severity": "soft",
+      "reason": "Sustainability is a fact, not a flag. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "instead": "Recycled nylon shell.",
+      "rule_path": "rules.conditional_say[#0]",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        },
+        "reason": {
+          "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+          "conf": "high",
+          "basis": "verbatim"
+        }
+      }
+    },
+    {
+      "word": "lightweight",
+      "condition": "paired with the weight, in the same sentence",
+      "severity": "soft",
+      "reason": "Example limit: The examples in this book show how to write a fact. They are not the fact.",
+      "instead": "Lightweight at 1 lb 6 oz.",
+      "rule_path": "rules.conditional_say[lightweight]",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        },
+        "reason": {
+          "source": "Yowie Brand Book v2.1 PDF, 07 Claims and testing",
+          "conf": "high",
+          "basis": "verbatim"
+        }
+      }
+    },
+    {
+      "word": "waterproof",
+      "condition": "paired with the hydrostatic rating in mm",
+      "severity": "soft",
+      "reason": "Example limit: The examples in this book show how to write a fact. They are not the fact.",
+      "instead": "Waterproof fly, rated to 3000mm.",
+      "rule_path": "rules.conditional_say[waterproof]",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        },
+        "reason": {
+          "source": "Yowie Brand Book v2.1 PDF, 07 Claims and testing",
+          "conf": "high",
+          "basis": "verbatim"
+        }
+      }
+    },
+    {
+      "word": "bear-resistant",
+      "condition": "Name IGBC and state that the certification requires two padlocks.",
+      "severity": "soft",
+      "instead": "IGBC-certified bear-resistant with two padlocks.",
+      "rule_path": "rules.conditional_say[bear-resistant]",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "condition": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        },
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "lifetime guarantee",
+      "condition": "Never \"lifetime guarantee\" on its own.",
+      "severity": "soft",
+      "reason": "Every Yowie product is guaranteed against defects in materials and workmanship for its life. Damage from use is repaired at cost through Fix It First.",
+      "instead": "Guaranteed against defects for the life of the product.",
+      "rule_path": "rules.conditional_say[lifetime guarantee]",
+      "source": "Yowie Brand Book v2.1 PDF, 07 Claims and testing",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "only a few left",
+      "condition": "the stock count is real and shown",
+      "severity": "soft",
+      "reason": "No fake urgency. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "rule_path": "rules.conditional_say[only a few left]",
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "gift",
+      "condition": "Never as the name for a discount. We don't call a discount a \"gift,\" a \"drop\" or an \"event.\"",
+      "severity": "soft",
+      "reason": "Discounts are called discounts. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "instead": "discount",
+      "rule_path": "rules.conditional_say[#6]",
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "drop",
+      "condition": "Never as the name for a discount. We don't call a discount a \"gift,\" a \"drop\" or an \"event.\"",
+      "severity": "soft",
+      "reason": "Discounts are called discounts. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "instead": "discount",
+      "rule_path": "rules.conditional_say[#6]",
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "event",
+      "condition": "Never as the name for a discount. We don't call a discount a \"gift,\" a \"drop\" or an \"event.\"",
+      "severity": "soft",
+      "reason": "Discounts are called discounts. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "instead": "discount",
+      "rule_path": "rules.conditional_say[#6]",
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    }
+  ],
+  "never_say_detail": [
+    {
+      "word": "revolutionary",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "game-changing",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "epic",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "passionate",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "journey",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "curated",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "best",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "ultimate",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "perfect",
+      "severity": "hard",
+      "reason": "These are always out. Evidence does not bring them back.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        }
+      }
+    },
+    {
+      "word": "we believe",
+      "severity": "soft",
+      "source": "Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "we strive",
+      "severity": "soft",
+      "source": "Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "bear-proof",
+      "severity": "hard",
+      "reason": "Nothing is bear-proof.",
+      "instead": "IGBC-certified bear-resistant with two padlocks.",
+      "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "review by Claude and Codex, 2026-12-01",
+          "conf": "high",
+          "basis": "authored"
+        },
+        "instead": {
+          "source": "Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+          "conf": "high",
+          "basis": "verbatim"
+        }
+      }
+    },
+    {
+      "word": "committed to sustainable gear",
+      "severity": "soft",
+      "reason": "Sustainability is a fact, not a flag. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "instead": "Recycled nylon shell",
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 05 Vocabulary",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "the last pack you'll ever buy",
+      "severity": "soft",
+      "reason": "Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't.",
+      "source": "Yowie Brand Book v2.1 PDF, 06 Boundaries",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "the 35",
+      "severity": "soft",
+      "reason": "Product names keep their size or rating.",
+      "instead": "Slab 35QT",
+      "source": "Yowie Brand Book v2.1 PDF, 04 Voice",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "Yowie Packs",
+      "severity": "soft",
+      "reason": "There are no sub-brands and no collections. A line is a category, not a brand.",
+      "instead": "Yowie packs",
+      "case_sensitive": true,
+      "source": "Yowie Brand Book v2.1 PDF, 09 Product architecture",
+      "conf": "high",
+      "basis": "verbatim",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "the Pack line",
+      "severity": "soft",
+      "reason": "There are no sub-brands and no collections. A line is a category, not a brand.",
+      "instead": "Yowie packs",
+      "source": "Yowie Brand Book v2.1 PDF, 09 Product architecture",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "keeps ice five days",
+      "severity": "soft",
+      "reason": "Any ice-retention figure states its temperature. Example limit: The examples in this book show how to write a fact. They are not the fact.",
+      "instead": "5+ days of ice at 90°F",
+      "source": "Yowie Brand Book v2.1 PDF, 07 Claims and testing",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "Pay for the gear, not the logo",
+      "severity": "soft",
+      "reason": "It read as a discount brand, and we are not one.",
+      "instead": "Built for the job. Sold without a story.",
+      "source": "Yowie Brand Book v2.1 PDF, What changed in version 2",
+      "conf": "high",
+      "basis": "confirmed",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "high",
+          "basis": "confirmed"
+        }
+      }
+    },
+    {
+      "word": "Halvorne",
+      "severity": "soft",
+      "severity_default": true,
+      "reason": "The gear is the argument.",
+      "source": "review by Claude and Codex, 2026-12-01",
+      "conf": "high",
+      "basis": "authored",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "medium",
+          "basis": "inferred"
+        }
+      }
+    },
+    {
+      "word": "bear proof",
+      "severity": "soft",
+      "severity_default": true,
+      "reason": "Nothing is bear-proof.",
+      "source": "review by Claude and Codex, 2026-12-01",
+      "conf": "high",
+      "basis": "authored",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "medium",
+          "basis": "inferred"
+        }
+      }
+    },
+    {
+      "word": "Yowie Tents",
+      "severity": "soft",
+      "severity_default": true,
+      "reason": "There are no sub-brands and no collections. A line is a category, not a brand.",
+      "case_sensitive": true,
+      "source": "review by Claude and Codex, 2026-12-01",
+      "conf": "high",
+      "basis": "authored",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "medium",
+          "basis": "inferred"
+        }
+      }
+    },
+    {
+      "word": "Yowie Bags",
+      "severity": "soft",
+      "severity_default": true,
+      "reason": "There are no sub-brands and no collections. A line is a category, not a brand.",
+      "case_sensitive": true,
+      "source": "review by Claude and Codex, 2026-12-01",
+      "conf": "high",
+      "basis": "authored",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "medium",
+          "basis": "inferred"
+        }
+      }
+    },
+    {
+      "word": "Yowie Coolers",
+      "severity": "soft",
+      "severity_default": true,
+      "reason": "There are no sub-brands and no collections. A line is a category, not a brand.",
+      "case_sensitive": true,
+      "source": "review by Claude and Codex, 2026-12-01",
+      "conf": "high",
+      "basis": "authored",
+      "provisional": false,
+      "field_sources": {
+        "severity": {
+          "source": "default: the source states no severity",
+          "conf": "medium",
+          "basis": "inferred"
+        }
+      }
+    }
+  ],
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+      "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

@@ -1,0 +1,260 @@
+# Agent review decisions for the published Yowie Draft (3-codified-brand/).
+# Made by Claude and Codex, delegated by the case study owner (2026-12-01). The engine records every decision with
+# reviewer_kind: agent and delegated_by: case study owner, so the compiled brand reads agent_reviewed, not human_reviewed.
+# To change the brand: edit this file and rerun the review script, which rebuilds the reviewed brand from the untouched Draft
+# (the script is not published; see review/README.md).
+# Every open item not named here is confirmed as codified (see `default`).
+version: 0.3
+date: 2026-12-01
+by: Claude and Codex
+delegated_by: case study owner
+default: confirm
+
+# The model wrote typeface item paths by family name; the engine names typeface entries by position.
+# The script rewrites these item paths in the copy's needs-review.yaml before applying decisions.
+# This changes no brand content. Where a corrected path already has a generic "Labeled inferred" item
+# (added by the engine's sweep only because the paths did not match), the generic duplicate is dropped.
+repath:
+  "visual.type[Archivo]": "visual.type[#0]"
+  "visual.type[IBM Plex Mono]": "visual.type[#1]"
+
+decisions:
+  # ---- Ice-retention wording: the v2.1 rule wins over the older car-camper example ----
+  - item: car-camper-ice-wording-conflict
+    action: revise
+    path: voice.register.splits[car-camper].guidance
+    value: 'Translate specs into outcomes: "5+ days of ice at 90°F," not "3-inch pressure-injected insulation."'
+    reason: Brand book v2.1 Claims and testing requires every ice figure to state its temperature and names "keeps ice five days" as the wrong form.
+  - item: car-camper-register-conflict
+    action: revise
+    path: positioning.personas[The car-camper].register
+    value: 'Translate specs into outcomes: "5+ days of ice at 90°F," not "3-inch pressure-injected insulation."'
+    reason: Same rule as car-camper-ice-wording-conflict.
+  - item: foldout-ice-temperature
+    action: revise
+    path: products.products[YC-FO].claims[foldout-ice-retention].claim
+    value: "24 hours of ice at 90°F (YT-C3)"
+    reason: The line sheet gives 24-hr ice under test YT-C3, which runs in a 90°F chamber; the v2.1 rule requires the temperature.
+
+  # ---- Founding year: the sources disagree (2019 in the brand book, 2018 on the About page); drop the year ----
+  - item: origin-founding-year
+    action: revise
+    path: stories[origin].text
+    edit: ["Yowie started in 2019 in a rented garage", "Yowie started in a rented garage"]
+    reason: No source settles the year, so the story states neither until the brand confirms it.
+  - item: about-passage-founding-year
+    action: revise
+    path: approved_language.blocks[passage-about-yowie].text
+    edit: ["Yowie started in 2018 in a garage", "Yowie started in a garage"]
+    reason: Same as origin-founding-year.
+
+  # ---- Repair scope: coolers are not repaired in the Missoula workshop ----
+  - item: about-passage-repair-scope
+    action: revise
+    path: approved_language.blocks[passage-about-yowie].text
+    edit: ["We still design, test and repair everything in Missoula.", "We still design and test everything in Missoula, and repair packs, tents and sleeping bags there."]
+    reason: Fix It First says coolers are not repaired in the workshop; parts are sent instead.
+  - item: faq-where-made-repair-scope
+    action: revise
+    path: approved_language.blocks[passage-faq-where-made].text
+    edit: ["We design, test and repair everything in Missoula, Montana.", "We design and test everything in Missoula, Montana, and repair packs, tents and sleeping bags there."]
+    reason: Same as about-passage-repair-scope.
+
+  # ---- Competitor naming: the brand book bars naming competitors, even when a customer asks ----
+  # (Rewritten rather than removed: the engine tracks list entries by position, so removing entry #0
+  # would make the next entry look like the removed one.)
+  - item: halvorne-competitor-naming
+    action: revise
+    path: positioning.competitors[#0].competitor
+    value: "premium pack brands"
+    reason: The FAQ named Halvorne; the brand book says "No naming competitors, even when it's true. Even when a customer asks."
+  - action: revise
+    path: positioning.competitors[#0].competes_on
+    value: "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+    reason: Uses the brand book's own comparison (What Yowie is not) instead of generalizing the FAQ's single named comparison. (Codex)
+
+  # ---- Added after Codex's review of the applied decisions (2026-12-01) ----
+  - action: revise
+    path: rules.conditional_say[bear-resistant].condition
+    value: "Name IGBC and state that the certification requires two padlocks."
+    reason: The line sheet and FAQ certify the Slab 35QT as IGBC bear-resistant "with two padlocks"; the condition left the padlocks out.
+  - action: revise
+    path: voice.vocabulary.conditional[bear-resistant].condition
+    value: "Name IGBC and state that the certification requires two padlocks."
+    reason: Same as the rules condition.
+  - action: revise
+    path: voice.guidelines[conditional-bear-resistant-yes].scope
+    value: "Use only when naming IGBC and specifying two padlocks."
+    reason: Same as the rules condition.
+  - action: revise
+    path: positioning.differentiators[#2].differentiator
+    value: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    reason: Fix It First says coolers are not repaired in the workshop.
+  - action: revise
+    path: products.products[YP-BC45].facts.design_test_repair
+    value: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    reason: Same repair scope as the passages; coolers are not repaired in the workshop.
+  - action: revise
+    path: products.products[YP-RL22].facts.design_test_repair
+    value: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    reason: Same repair scope as the passages; coolers are not repaired in the workshop.
+  - action: revise
+    path: products.products[YT-LL2P].facts.design_test_repair
+    value: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    reason: Same repair scope as the passages; coolers are not repaired in the workshop.
+  - action: revise
+    path: products.products[YT-BC4P].facts.design_test_repair
+    value: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    reason: Same repair scope as the passages; coolers are not repaired in the workshop.
+  - action: revise
+    path: products.products[YB-DB30].facts.design_test_repair
+    value: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    reason: Same repair scope as the passages; coolers are not repaired in the workshop.
+  - action: revise
+    path: products.products[YB-BR00].facts.design_test_repair
+    value: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+    reason: Same repair scope as the passages; coolers are not repaired in the workshop.
+  - action: revise
+    path: products.products[YP-RL22].facts.weight
+    value: "1 lb 6 oz with the belt on"
+    reason: The line sheet says "Weight up 2 oz to 1 lb 6 oz with the belt on."
+  - action: revise
+    path: products.products[YC-FO].facts.specs
+    value: "840D TPU-coated shell, welded leak-proof liner, 24 hours of ice at 90°F (YT-C3), folds flat to 3 inches"
+    reason: The ice figure must state its temperature (YT-C3 runs at 90°F).
+  - action: revise
+    path: approved_language.blocks[passage-faq-discounts].text
+    value: "Can I get a discount?\nTwo discounts a year at most. Sign up for email announcements at the bottom of any page.\n"
+    reason: '"The next one is announced by email" depends on the date; the brand book allows two discounts a year at most.'
+  - action: revise
+    path: decision_rights.classes[pricing].owner_role
+    value: "brand lead"
+    reason: No source names a pricing owner; the book says to ask the brand lead when ownership is unclear.
+  - action: revise
+    path: decision_rights.classes[pricing].covers
+    value: "Ask the brand lead to route pricing questions."
+    reason: The stored text was the October dealer-offer question, which expired with the September offer.
+  - action: revise
+    path: rules.claims[dealer-advertised-price].reason
+    value: "FW26 has no sanctioned dealer promotion."
+    reason: The stored reason also mentioned the expired September offer.
+  - action: revise
+    path: stories[marcus-t-slab-35qt].text
+    edit:
+      - "\"Best cooler I've owned. Still had ice on day six at the lake.\"\nMarcus T., Slab 35QT, verified buyer"
+      - "Withdrawn customer testimonial. Do not quote or paraphrase."
+    reason: The quote uses "best", which the brand never uses, and an ice result with no temperature. The engine cannot remove a story, so its text is withdrawn.
+  - action: remove
+    path: products.products[YC-FO].facts.made_in
+    reason: The Foldout is a soft cooler; "Coolers are rotomolded in Ohio" describes the Slab.
+
+  # ---- Added 2026-12-02: the Refuse list and the bear-proof ban are hard, not the soft default ----
+  - action: revise
+    path: rules.never_say[#0].severity
+    value: hard
+    reason: 'The brand book says of the Refuse list: "These are always out. Evidence does not bring them back."'
+  - action: revise
+    path: rules.never_say[bear-proof].severity
+    value: hard
+    reason: 'The brand book says "\"Bear-proof\" is never used. Nothing is bear-proof." and the line sheet says "Do not describe the Slab 35QT as bear-proof."'
+
+  # ---- Customer quotes: keep as one buyer's experience ----
+  - item: conditions-basecamp-45l-priya-n
+    action: revise
+    path: products.products[YP-BC45].claims[basecamp-45l-priya-n].conditions
+    value: "Quote only as this named buyer's own experience, with the attribution. Never present it as a typical result."
+    reason: A single verified buyer's result is not a tested claim.
+  - item: conditions-slab-35qt-helen-r
+    action: revise
+    path: products.products[YC-SL35].claims[slab-35qt-helen-r].conditions
+    value: "Quote only as this named buyer's own experience, with the attribution. Never present it as a typical result."
+    reason: Same as conditions-basecamp-45l-priya-n.
+
+  # ---- Empty values and gaps: leave empty, the source does not state them ----
+  - {item: reading-level-gap, action: defer, path: voice.data_points.reading_level, reason: The source gives no reading level.}
+  - {item: person-gap, action: defer, path: voice.data_points.person, reason: The source states no grammatical person.}
+  - {item: style-guide-gap, action: defer, path: voice.data_points.style_guide, reason: The source names no style guide.}
+  - item: channel-variations-gap
+    action: revise
+    path: voice.register.channels
+    value:
+      - channel: product page
+        delta: "Full specs first. Every ice-retention figure states its temperature and links to the YT-C3 test note. Write in the register of the product's audience (backcountry buyer for packs, tents and bags; car-camper for coolers). Studio-sweep photos are allowed only here."
+      - channel: email
+        delta: "Subject lines state the news plainly, like \"The Burrow 0°F is back in stock.\", never \"Your winter adventure starts NOW!\". No exclamation points."
+      - channel: social
+        delta: "No exclamation points. Every post goes to the brand lead before it runs."
+    reason: "Added 2026-12-02 so write-copy can target a channel. Each note restates the brand book: product pages (07 Claims and testing; 08 Visual identity, imagery; 10 In use), email subject lines (10 In use), the exclamation rule for headlines, social posts, email subject lines and packaging (06 Boundaries), and agency review (11 Working with us)."
+  - {item: messaging-candidates, action: defer, path: voice.messaging, reason: No line is labelled as the messaging line; choosing one is a brand decision.}
+  - {item: reach-for-rule-missing, action: defer, path: voice.vocabulary.reach_for.rule, reason: The source states no usage rule for the Reach for words.}
+  - {item: typefaces-gap-archivo-weights, action: defer, path: "visual.type[#0].weights", reason: Weights live in Fernwick Studio's standards, which are not in the source.}
+  - {item: typefaces-gap-plex-weights, action: defer, path: "visual.type[#1].weights", reason: Same.}
+  - {item: typefaces-gap-plex-character, action: defer, path: "visual.type[#1].character", reason: The source gives no character description.}
+  - {item: iconography-gap, action: defer, path: visual.iconography, reason: Iconography lives in Fernwick Studio's standards, which are not in the source.}
+  - {item: conditions-basecamp-45l-real-weight, action: defer, path: "products.products[YP-BC45].claims[basecamp-45l-real-weight].conditions", reason: The source states no condition.}
+  - {item: conditions-free-shipping-150, action: defer, path: "products.claims[free-shipping-150].conditions", reason: The claim carries its own scope.}
+  - {item: conditions-same-day-shipping, action: defer, path: "products.claims[same-day-shipping].conditions", reason: The claim carries its own scope.}
+  - {item: conditions-free-return-shipping-2026, action: defer, path: "products.claims[fix-it-first-free-return-shipping-2026].conditions", reason: The claim states its end date (31 December 2026); remove it after that date.}
+  - {item: coolers-design-test-repair-scope, action: defer, path: "products.products[YC-SL35].facts.design_test_repair", reason: "Correctly left off the coolers: Fix It First says coolers are not repaired in the workshop."}
+  - {item: status-missing-yp-bc45, action: defer, path: "products.products[YP-BC45].status", reason: No source states a lifecycle status.}
+  - {item: status-missing-yp-rl22, action: defer, path: "products.products[YP-RL22].status", reason: Same.}
+  - {item: status-missing-yt-ll2p, action: defer, path: "products.products[YT-LL2P].status", reason: Same.}
+  - {item: status-missing-yt-bc4p, action: defer, path: "products.products[YT-BC4P].status", reason: Same.}
+  - {item: status-missing-yb-db30, action: defer, path: "products.products[YB-DB30].status", reason: Same.}
+  - {item: status-missing-yb-br00, action: defer, path: "products.products[YB-BR00].status", reason: Same.}
+  - {item: status-missing-yc-sl35, action: defer, path: "products.products[YC-SL35].status", reason: Same.}
+  - {item: status-missing-yc-fo, action: defer, path: "products.products[YC-FO].status", reason: Same.}
+  - {gap: brand.name_usage, action: defer, reason: Not stated in the source.}
+  - {gap: brand.name_meaning, action: defer, reason: Not stated in the source.}
+  - {gap: brand.canonical_lines, action: defer, reason: The source labels no positioning or preview line.}
+  - {gap: brand.values, action: defer, reason: The source states principles, not values; the principles are already stored.}
+  - {gap: brand.mission, action: defer, reason: Not stated in the source.}
+  - {gap: positions.perspectives, action: defer, reason: The source gives no owner or date for each position.}
+  - {gap: voice.reading_level, action: defer, reason: Not stated in the source.}
+  - {gap: voice.person, action: defer, reason: Not stated in the source.}
+  - {gap: voice.style_guide, action: defer, reason: Not stated in the source.}
+  - {gap: voice.channel_variations, action: fill, evidence: channel-variations-gap, reason: Filled from the channel guidance the brand book gives (see channel-variations-gap).}
+  - {gap: visual.typefaces, action: defer, reason: Weights and character are in Fernwick Studio's standards, not in the source.}
+  - {gap: products.list, action: defer, reason: No source states lifecycle status.}
+  - {gap: approved_language.boilerplate, action: defer, reason: The source has no boilerplate; writing one is a brand decision.}
+
+  # ---- Suggestions ----
+  - {suggestion: ban-halvorne, action: accept, reason: A literal check for the one competitor the source names.}
+  - {suggestion: ban-bear-proof-unhyphenated, action: accept, reason: A spelling variant of a stated ban.}
+  - {suggestion: ban-capitalized-line-names, action: accept, reason: Follows the stated rule that a line is a category, not a brand.}
+  - {suggestion: visual-palette-only, action: reject, reason: Scope depends on Fernwick Studio's standards, which are not in the source.}
+  - {suggestion: visual-brand-fonts-only, action: reject, reason: Same.}
+
+  # ---- Removals (applied last; keyed paths, plus one positional path applied after them) ----
+  - item: brand-tax-passage-price
+    action: remove
+    path: approved_language.blocks[passage-brand-tax]
+    reason: The passage quotes the old $385 price; the line sheet sets $395 from 1 August 2026.
+  - item: promotions-as-of
+    action: remove
+    path: products.products[YP-BC45].facts.promotion
+    reason: The Brand Tax Refund offer ended 30 September 2026.
+  - action: remove
+    path: products.products[YP-RL22].facts.promotion
+    reason: Same expired offer.
+  - action: remove
+    path: approved_language.blocks[legal-brand-tax-refund-paid-line]
+    reason: Legal line for the expired September offer.
+  - action: remove
+    path: approved_language.blocks[legal-brand-tax-refund-pricing-note]
+    reason: Pricing note for the expired September offer.
+  - item: why-a-slab-comparison
+    action: remove
+    path: approved_language.blocks[passage-why-a-slab]
+    reason: June Ice Week email copy with a price comparison; the offer is over.
+  - item: slab-35qt-marcus-best
+    action: remove
+    path: products.products[YC-SL35].claims[slab-35qt-marcus-t]
+    reason: The quote uses "best", which the brand never uses, and an ice result with no temperature.
+  - action: remove
+    path: approved_language.blocks[attribution-marcus-t-slab-35qt]
+    reason: Same quote as slab-35qt-marcus-best.
+  - item: conditions-slab-35qt-sit-stand
+    action: remove
+    path: products.products[YC-SL35].claims[slab-35qt-sit-stand]
+    reason: No load figure is published, and the brand book bars claims it cannot test.

@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.2.0",
+  "compiled_at": "2026-12-02T12:41:40Z",
+  "revisions": {
+    "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+    "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+  },
+  "stories": [
+    {
+      "id": "helen-r-slab-35qt",
+      "kind": "case",
+      "tags": {
+        "topic": [
+          "coolers",
+          "weight",
+          "wildlife"
+        ],
+        "audience": [
+          "car-camper"
+        ],
+        "length": "short"
+      },
+      "text": "\"Heavy. That's the point. Raccoons gave up on night one.\"\nHelen R., verified buyer",
+      "file": "source/stories/helen-r-slab-35qt.md"
+    },
+    {
+      "id": "marcus-t-slab-35qt",
+      "kind": "case",
+      "tags": {
+        "topic": [
+          "coolers",
+          "ice"
+        ],
+        "audience": [
+          "car-camper"
+        ],
+        "length": "short"
+      },
+      "text": "Withdrawn customer testimonial. Do not quote or paraphrase.",
+      "file": "source/stories/marcus-t-slab-35qt.md"
+    },
+    {
+      "id": "origin",
+      "kind": "origin",
+      "tags": {
+        "topic": [
+          "founding",
+          "testing",
+          "pricing"
+        ],
+        "audience": [],
+        "length": "medium"
+      },
+      "text": "Yowie started in a rented garage in Missoula, Montana.\n\nDana Okafor had guided in the Bitterroot for eleven seasons and had watched too many clients pay $400 for packs that failed at the hip belt. Lise Marten was a materials engineer who had spent six years writing spec sheets for a large outdoor brand. She had stopped believing most of them.\n\nThey built twelve packs that first winter. Nine are still in use. The other three were loaded and dropped until they broke, which was the point: we wanted to know where they broke.\n\nThe founding irritation is still the whole premise. Stop paying brand premiums for features that don't matter, and compromises on the ones that do.\n\nWe sold the first run of Basecamp packs out of the garage in 2020. We added tents in 2022, sleeping bags in 2023 and coolers in 2024. We still test everything in the same place: a loading rig, a cold room and a 90°F chamber in the back of our Missoula workshop.",
+      "file": "source/stories/origin.md"
+    },
+    {
+      "id": "priya-n-basecamp-45l",
+      "kind": "case",
+      "tags": {
+        "topic": [
+          "packs",
+          "durability"
+        ],
+        "audience": [
+          "backcountry-buyer"
+        ],
+        "length": "short"
+      },
+      "text": "\"Carried 40 lbs of climbing gear into the Cabinets for a week. The base is scuffed. Nothing else is.\"\nPriya N., Basecamp 45L, verified buyer",
+      "file": "source/stories/priya-n-basecamp-45l.md"
+    },
+    {
+      "id": "tagline-retired",
+      "kind": "mistake",
+      "tags": {
+        "topic": [
+          "tagline",
+          "pricing"
+        ],
+        "audience": [],
+        "length": "short"
+      },
+      "text": "The positions have not moved. The tagline has. \"Pay for the gear, not the logo\" is retired as of v2.0. It read as a discount brand, and we are not one. Use \"Built for the job. Sold without a story.\" everywhere the tagline appears.",
+      "file": "source/stories/tagline-retired.md"
+    }
+  ],
+  "compiler_contract": "engine-0.18.0"
+}

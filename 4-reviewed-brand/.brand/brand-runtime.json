@@ -1,0 +1,1681 @@
+{
+  "schema_version": "0.2.0",
+  "source_schema_version": "0.2.0",
+  "client_name": "Yowie Supply Co.",
+  "compiled_at": "2026-12-02T12:41:40Z",
+  "revisions": {
+    "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+    "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+  },
+  "approval": "agent_reviewed",
+  "completeness": {
+    "required": {
+      "filled": 23,
+      "partial": 4,
+      "empty": 7,
+      "n/a": 0
+    },
+    "recommended": {
+      "filled": 8,
+      "partial": 1,
+      "empty": 2,
+      "n/a": 0
+    },
+    "optional": {
+      "filled": 1,
+      "partial": 0,
+      "empty": 0,
+      "n/a": 0
+    }
+  },
+  "uncovered": [],
+  "deferred": [
+    {
+      "path": "voice.data_points.reading_level",
+      "note": "The source gives no reading level.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.person",
+      "note": "The source states no grammatical person.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.style_guide",
+      "note": "The source names no style guide.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.messaging",
+      "note": "No line is labelled as the messaging line; choosing one is a brand decision.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "visual.type[#0].weights",
+      "note": "Weights live in Fernwick Studio's standards",
+      "route_to": "visual",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "visual.type[#1].weights",
+      "note": "Same.",
+      "route_to": "visual",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "visual.type[#1].character",
+      "note": "The source gives no character description.",
+      "route_to": "visual",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "visual.iconography",
+      "slot": "visual.iconography",
+      "note": "Iconography lives in Fernwick Studio's standards",
+      "route_to": "visual",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "products.products[YP-BC45].status",
+      "note": "No source states a lifecycle status.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YP-RL22].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YT-LL2P].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YT-BC4P].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YB-DB30].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YB-BR00].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YC-SL35].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YC-FO].status",
+      "note": "Same.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YC-SL35].facts.design_test_repair",
+      "note": "Correctly left off the coolers: Fix It First says coolers are not repaired in the workshop.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.products[YP-BC45].claims[basecamp-45l-real-weight].conditions",
+      "note": "The source states no condition.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.claims[free-shipping-150].conditions",
+      "note": "The claim carries its own scope.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.claims[same-day-shipping].conditions",
+      "note": "The claim carries its own scope.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "products.claims[fix-it-first-free-return-shipping-2026].conditions",
+      "note": "The claim states its end date (31 December 2026); remove it after that date.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "brand.name.usage",
+      "slot": "brand.name_usage",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "brand.name.meaning",
+      "slot": "brand.name_meaning",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "brand.canonical_lines",
+      "slot": "brand.canonical_lines",
+      "note": "The source labels no positioning or preview line.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "brand.values",
+      "slot": "brand.values",
+      "note": "The source states principles",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "brand.mission",
+      "slot": "brand.mission",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "positions.positions",
+      "slot": "positions.perspectives",
+      "note": "The source gives no owner or date for each position.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "positions"
+    },
+    {
+      "path": "voice.data_points.reading_level",
+      "slot": "voice.reading_level",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.person",
+      "slot": "voice.person",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.style_guide",
+      "slot": "voice.style_guide",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "visual.type",
+      "slot": "visual.typefaces",
+      "note": "Weights and character are in Fernwick Studio's standards",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "identity"
+    },
+    {
+      "path": "products.products",
+      "slot": "products.list",
+      "note": "No source states lifecycle status.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "products"
+    },
+    {
+      "path": "approved_language.blocks",
+      "slot": "approved_language.boilerplate",
+      "note": "The source has no boilerplate; writing one is a brand decision.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "approved_language"
+    },
+    {
+      "path": "voice.vocabulary.reach_for.rule",
+      "note": "The source states no usage rule for the Reach for words.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    }
+  ],
+  "flagged": [],
+  "identity": {
+    "colors": {
+      "Primary. Headers, buttons, the hangtag.": "#5E7050",
+      "Signal. Prices, offer dates, warnings. Never large areas.": "#C2755A",
+      "Accent. Ratings and test badges only.": "#B8A44A",
+      "Neutral. Secondary text, rules and borders.": "#9A7A6A",
+      "Text and the logo.": "#1A1915",
+      "Base. Backgrounds.": "#F5F2EB"
+    },
+    "type": {
+      "display": "Archivo",
+      "body": "Archivo",
+      "spec": "IBM Plex Mono"
+    },
+    "logo": {
+      "type": "wordmark and mark",
+      "has_svg": true
+    },
+    "name": null,
+    "canonical_lines": {
+      "tagline": "Built for the job. Sold without a story."
+    },
+    "values": [],
+    "mission": null,
+    "imagery": {
+      "direction": "Gear in field conditions, or nothing. Real terrain, real weather, real wear. People appear only when they are using the gear, and their faces are not the subject. No sunsets, no posed summits, no studio sweeps except on product pages.",
+      "boundary": "No lifestyle staging. No sunset shots, no influencers. Gear in field conditions, or nothing.",
+      "boundary_ranking": "What Yowie doesn't do. Firmer than the voice notes. When in doubt, don't.",
+      "photography_use": [
+        "Dealers may use our product photography and the copy on yowie.example as written.",
+        "Dealers may use Yowie product photography and the product copy on yowie.example as written."
+      ]
+    },
+    "spacing": [
+      {
+        "id": "logo-clear-space",
+        "rule": "Clear space on every side equals the height of the peak mark."
+      }
+    ],
+    "iconography": null,
+    "logo_usage": [
+      "The wordmark set tight and small; a stamped peak-in-a-square mark for the favicon and hangtag. Small logo, no slogans, per the brand.",
+      "The wordmark appears in Ink on Paper, or Paper on Ink. No other colors.",
+      "Clear space on every side equals the height of the peak mark.",
+      "Minimum width: 18mm in print, 72px on screen.",
+      "Never on a busy photograph. Never stretched, outlined or given a shadow."
+    ],
+    "type_detail": [
+      {
+        "family": "Archivo",
+        "use": "body",
+        "roles": [
+          "display",
+          "body"
+        ],
+        "character": "a functional grotesque",
+        "usage": "Archivo, a functional grotesque, for names, headings and copy. Two weights of Archivo at most on one page."
+      },
+      {
+        "family": "IBM Plex Mono",
+        "use": "spec",
+        "usage": "IBM Plex Mono for specs, so a fact reads as a fact and a program can check it."
+      }
+    ],
+    "logo_detail": {
+      "wordmark": "The wordmark set tight and small",
+      "mark": "a stamped peak-in-a-square mark for the favicon and hangtag",
+      "files": [
+        "logos/yowie-mark.svg",
+        "logos/yowie-wordmark-paper.svg",
+        "logos/yowie-wordmark.svg"
+      ]
+    },
+    "color_detail": [
+      {
+        "name": "Field green",
+        "hex": "#5E7050",
+        "role": "Primary. Headers, buttons, the hangtag."
+      },
+      {
+        "name": "Sienna",
+        "hex": "#C2755A",
+        "role": "Signal. Prices, offer dates, warnings. Never large areas."
+      },
+      {
+        "name": "Gold",
+        "hex": "#B8A44A",
+        "role": "Accent. Ratings and test badges only."
+      },
+      {
+        "name": "Clay",
+        "hex": "#9A7A6A",
+        "role": "Neutral. Secondary text, rules and borders."
+      },
+      {
+        "name": "Ink",
+        "hex": "#1A1915",
+        "role": "Text and the logo."
+      },
+      {
+        "name": "Paper",
+        "hex": "#F5F2EB",
+        "role": "Base. Backgrounds."
+      }
+    ]
+  },
+  "voice": {
+    "attributes": [
+      "plainspoken",
+      "confident",
+      "restrained",
+      "dry"
+    ],
+    "register": "Same voice, different assumed knowledge.",
+    "reach_for": [
+      "built",
+      "engineered",
+      "rated",
+      "tested",
+      "measured",
+      "durable",
+      "handles",
+      "honest",
+      "straightforward"
+    ],
+    "one_line": null,
+    "attribute_detail": [
+      {
+        "name": "Plainspoken",
+        "definition": "Jargon only where the audience uses it (fill power, denier, waterproof rating)."
+      },
+      {
+        "name": "Confident",
+        "definition": "No \"we believe,\" no \"we strive.\" State what the product does."
+      },
+      {
+        "name": "Restrained",
+        "definition": "No exclamation points. No superlatives without evidence. \"Best\" is a word Yowie never uses."
+      },
+      {
+        "name": "Dry",
+        "definition": "Humor lives in the product names (the Dirtbag, the Slab), never the copy."
+      }
+    ],
+    "registers": {
+      "note": null,
+      "splits": [
+        {
+          "name": "backcountry-buyer",
+          "applies_to": "Packs, tents and bags are written for the backcountry buyer.",
+          "guidance": "Talk peer-to-peer, full specs, no translation."
+        },
+        {
+          "name": "car-camper",
+          "applies_to": "Coolers are written for the car-camper.",
+          "guidance": "Translate specs into outcomes: \"5+ days of ice at 90°F,\" not \"3-inch pressure-injected insulation.\""
+        },
+        {
+          "name": "between-the-two",
+          "applies_to": "When a product sits between the two",
+          "guidance": "use judgment, and lean toward the backcountry buyer: it is easier to explain a spec than to win back a reader who feels talked down to."
+        }
+      ],
+      "channels": [
+        {
+          "channel": "product page",
+          "delta": "Full specs first. Every ice-retention figure states its temperature and links to the YT-C3 test note. Write in the register of the product's audience (backcountry buyer for packs, tents and bags; car-camper for coolers). Studio-sweep photos are allowed only here."
+        },
+        {
+          "channel": "email",
+          "delta": "Subject lines state the news plainly, like \"The Burrow 0°F is back in stock.\", never \"Your winter adventure starts NOW!\". No exclamation points."
+        },
+        {
+          "channel": "social",
+          "delta": "No exclamation points. Every post goes to the brand lead before it runs."
+        }
+      ]
+    },
+    "data_points": {
+      "sentence_length": "Short sentences, common words.",
+      "punctuation": [
+        "No exclamation points. The one hard formatting rule. It applies to headlines, social posts, email subject lines and packaging."
+      ],
+      "formatting": [
+        "Numbers as numerals, always: 4 lbs 2 oz, not four pounds two ounces.",
+        "Units: lbs and oz for weight, °F for temperature, L for pack volume, QT for cooler volume, D for denier, mm for waterproof rating.",
+        "Sentence case for headlines. No title case.",
+        "Product names keep their size or rating: Slab 35QT, Dirtbag 30°F. Never \"the 35.\""
+      ]
+    },
+    "reach_for_rule": null,
+    "messaging": {},
+    "refuse": [
+      {
+        "word": "revolutionary",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "game-changing",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "epic",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "passionate",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "journey",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "curated",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "best",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "ultimate",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "perfect",
+        "group": "refuse",
+        "reason": "These are always out. Evidence does not bring them back."
+      },
+      {
+        "word": "bear-proof",
+        "group": "bear_proof",
+        "reason": "\"Bear-proof\" is never used. Nothing is bear-proof."
+      },
+      {
+        "word": "we believe",
+        "group": "confident",
+        "reason": "No \"we believe,\" no \"we strive.\" State what the product does."
+      },
+      {
+        "word": "we strive",
+        "group": "confident",
+        "reason": "No \"we believe,\" no \"we strive.\" State what the product does."
+      }
+    ],
+    "refuse_note": null,
+    "conditional": [
+      {
+        "words": [
+          "sustainable",
+          "eco-friendly"
+        ],
+        "condition": "paired with a specific, checkable fact"
+      },
+      {
+        "word": "lightweight",
+        "condition": "paired with the weight, in the same sentence"
+      },
+      {
+        "word": "waterproof",
+        "condition": "paired with the hydrostatic rating in mm"
+      },
+      {
+        "word": "bear-resistant",
+        "condition": "Name IGBC and state that the certification requires two padlocks."
+      },
+      {
+        "word": "brand tax",
+        "condition": "\"Brand tax\" is our name for the part of a price that pays for the logo, the sponsored athletes and the campaign. We use the phrase in copy. We never put a number on another company's brand tax, because we can't measure it."
+      }
+    ],
+    "exemplars": [
+      {
+        "id": "home-hero",
+        "label": "Home page hero",
+        "published": "yowie.example home page (website/index.html); publication date not stated",
+        "text": "Built for the job.\nSold without a story.\nYowie makes outdoor gear for people who already know what they're doing. Packs, tents, sleeping bags and coolers, designed around the job and tested in our Missoula workshop. If we can't measure it, we don't claim it.\n"
+      },
+      {
+        "id": "about-what-we-wont-do",
+        "label": "About page, What we won't do",
+        "published": "yowie.example About page (website/about.html); publication date not stated",
+        "text": "What we won't do\nWe won't put a slogan on your pack. We won't pay an athlete to say our gear is good. We won't tell you a product does something we haven't tested.\n"
+      },
+      {
+        "id": "packs-basecamp-45l",
+        "label": "Packs page, Basecamp 45L description",
+        "published": "yowie.example Packs page (website/packs.html); publication date not stated",
+        "text": "This is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart.\n"
+      },
+      {
+        "id": "faq-ridgeline-overnight",
+        "label": "FAQ, Ridgeline 22L for a first overnight",
+        "published": "yowie.example FAQ page (website/faq.html); publication date not stated",
+        "text": "Is the Ridgeline 22L a good choice for a first overnight?\nNo. It's a daypack. For an overnight, look at the Basecamp 45L.\n"
+      },
+      {
+        "id": "faq-slab-bear-resistant",
+        "label": "FAQ, Slab 35QT bear resistance (answer)",
+        "published": "yowie.example FAQ page (website/faq.html); publication date not stated",
+        "text": "The Slab 35QT is certified bear-resistant by the Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say it is.\n"
+      }
+    ],
+    "anti_attributes": [
+      {
+        "name": "lifestyle brand",
+        "definition": "We don't sell a way of life. We sell the pack."
+      },
+      {
+        "name": "ultralight brand",
+        "definition": "Some of our gear is light. None of it is light at the cost of the job."
+      },
+      {
+        "name": "discount brand",
+        "definition": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+      }
+    ],
+    "guidelines": [
+      {
+        "id": "state-what-it-does",
+        "kind": "do",
+        "text": "State what the product does; if there's a trade-off, state it too."
+      },
+      {
+        "id": "attributes-dont-bend",
+        "kind": "do",
+        "text": "Four attributes, and they don't bend"
+      },
+      {
+        "id": "on-voice-general",
+        "kind": "do",
+        "text": "500D Cordura body. Rated to 45 lbs. 4 lbs 2 oz.\nThis is not an ultralight pack.\n",
+        "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "off-voice-general",
+        "kind": "avoid",
+        "text": "Conquer the backcountry with our ultimate, game-\nchanging pack.",
+        "scope": "OFF VOICE example."
+      },
+      {
+        "id": "on-voice-plainspoken",
+        "kind": "do",
+        "attribute": "Plainspoken",
+        "text": "650-fill duck down. Comfort rated to 30°F.",
+        "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "off-voice-plainspoken",
+        "kind": "avoid",
+        "attribute": "Plainspoken",
+        "text": "Premium loft technology keeps you cozy all night.",
+        "scope": "OFF VOICE example."
+      },
+      {
+        "id": "on-voice-confident",
+        "kind": "do",
+        "attribute": "Confident",
+        "text": "The fly is rated to 5000mm.",
+        "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "off-voice-confident",
+        "kind": "avoid",
+        "attribute": "Confident",
+        "text": "We believe in keeping you dry when it counts.",
+        "scope": "OFF VOICE example."
+      },
+      {
+        "id": "on-voice-restrained",
+        "kind": "do",
+        "attribute": "Restrained",
+        "text": "Rotomolded. 22 lbs empty. It will outlast the truck.",
+        "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "off-voice-restrained",
+        "kind": "avoid",
+        "attribute": "Restrained",
+        "text": "The best cooler you'll ever own!",
+        "scope": "OFF VOICE example."
+      },
+      {
+        "id": "on-voice-email-subject",
+        "kind": "do",
+        "text": "The Burrow 0°F is back in stock.",
+        "scope": "Email subject lines, ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "off-voice-email-subject",
+        "kind": "avoid",
+        "text": "Your winter adventure starts NOW!",
+        "scope": "Email subject lines, OFF VOICE example."
+      },
+      {
+        "id": "in-use-backcountry-product-page",
+        "kind": "do",
+        "text": "Basecamp 45L · $385\nBody 500D Cordura, reinforced base\nFrame aluminum stays, rated to 45 lbs\nWeight 4 lbs 2 oz\nThis is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart.\n",
+        "scope": "Product page, backcountry register. Example of form only, not current product facts: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "in-use-car-camper-product-page",
+        "kind": "do",
+        "text": "Slab 35QT\nRotomolded walls and a gasketed lid. 5+ days of ice at 90°F. IGBC-certified bear-resistant with two padlocks. It weighs 22 lbs empty, so it stays where you put it.\n",
+        "scope": "Product page, car-camper register. Example of form only, not current product facts: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "not-written-for-first-timers",
+        "kind": "avoid",
+        "text": "First-timers looking for a look. We'll sell to them, and our customer service will help them. We just don't write our copy for them.",
+        "scope": "Who we don't write for"
+      },
+      {
+        "id": "discounts-called-discounts",
+        "kind": "do",
+        "text": "Discounts are called discounts.",
+        "scope": "Boundaries (stated for that section's rules): Firmer than the voice notes. When in doubt, don't."
+      },
+      {
+        "id": "sustainability-fact-not-flag",
+        "kind": "do",
+        "text": "Sustainability is a fact, not a flag. \"Recycled nylon shell,\" never \"committed to sustainable gear.\""
+      },
+      {
+        "id": "tagline-everywhere",
+        "kind": "do",
+        "text": "Use \"Built for the job. Sold without a story.\" everywhere the tagline appears."
+      },
+      {
+        "id": "conditional-sustainable-yes",
+        "kind": "do",
+        "text": "Recycled nylon shell.",
+        "scope": "Only under conditions: sustainable, eco-friendly, YES example (paired with a specific, checkable fact)."
+      },
+      {
+        "id": "conditional-sustainable-no",
+        "kind": "avoid",
+        "text": "Committed to sustainable gear.",
+        "scope": "Only under conditions: sustainable, eco-friendly, NO example."
+      },
+      {
+        "id": "conditional-lightweight-yes",
+        "kind": "do",
+        "text": "Lightweight at 1 lb 6 oz.",
+        "scope": "Only under conditions: lightweight, YES example (paired with the weight, in the same sentence). Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "conditional-lightweight-no",
+        "kind": "avoid",
+        "text": "A lightweight daypack.",
+        "scope": "Only under conditions: lightweight, NO example."
+      },
+      {
+        "id": "conditional-waterproof-yes",
+        "kind": "do",
+        "text": "Waterproof fly, rated to 3000mm.",
+        "scope": "Only under conditions: waterproof, YES example (paired with the hydrostatic rating in mm). Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "id": "conditional-waterproof-no",
+        "kind": "avoid",
+        "text": "Fully waterproof.",
+        "scope": "Only under conditions: waterproof, NO example."
+      },
+      {
+        "id": "conditional-bear-resistant-yes",
+        "kind": "do",
+        "text": "IGBC-certified bear-resistant with two padlocks.",
+        "scope": "Use only when naming IGBC and specifying two padlocks."
+      },
+      {
+        "id": "conditional-bear-resistant-no",
+        "kind": "avoid",
+        "text": "Bear-resistant design.",
+        "scope": "Only under conditions: bear-resistant, NO example."
+      }
+    ]
+  },
+  "positioning": {
+    "what_it_is": "Yowie makes outdoor gear for people who already know what they're doing. Each piece is designed around its job and sold without a story. If Yowie can't measure it, it doesn't claim it.",
+    "personas": [
+      "The backcountry buyer",
+      "The car-camper",
+      "Who we don't write for"
+    ],
+    "persona_detail": [
+      {
+        "name": "The backcountry buyer",
+        "who": "Five-plus years out there. Distrusts marketing-heavy brands and reads the spec table before the headline.",
+        "assumed_knowledge": "Experienced: five-plus years out there, reads the spec table before the headline, and takes full specs without translation.",
+        "register": "Talk peer-to-peer, full specs, no translation.",
+        "buys": "Packs, tents and bags."
+      },
+      {
+        "name": "The car-camper",
+        "who": "Quality-aware, not gear-obsessed. Buys once and expects it to last.",
+        "assumed_knowledge": "Quality-aware, not gear-obsessed: specs need translating into outcomes.",
+        "register": "Translate specs into outcomes: \"5+ days of ice at 90°F,\" not \"3-inch pressure-injected insulation.\"",
+        "buys": "Coolers and some tents."
+      },
+      {
+        "name": "Who we don't write for",
+        "who": "First-timers looking for a look. We'll sell to them, and our customer service will help them.",
+        "assumed_knowledge": "First-timers.",
+        "register": "We just don't write our copy for them."
+      }
+    ],
+    "premise": "The founding irritation is still the whole premise. Stop paying brand premiums for features that don't matter, and compromises on the ones that do.",
+    "principles": [
+      {
+        "name": "Built for the job, not the brand.",
+        "note": "No features for the spec sheet. No materials for the marketing copy."
+      },
+      {
+        "name": "Overbuild where it matters. Strip weight where it doesn't.",
+        "note": "A basecamp tent that sheds wind doesn't need to be three pounds. A summit daypack does."
+      },
+      {
+        "name": "Minimal branding.",
+        "note": "Small logo, no slogans on the product. Yowie customers don't want to be walking billboards."
+      },
+      {
+        "name": "Sells against marketing.",
+        "note": "Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor."
+      }
+    ],
+    "sells_against": {
+      "competes_on": "Sells against marketing. Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor.",
+      "refuses": [
+        {
+          "refusal": "Not a lifestyle brand. We don't sell a way of life. We sell the pack."
+        },
+        {
+          "refusal": "Not an ultralight brand. Some of our gear is light. None of it is light at the cost of the job."
+        },
+        {
+          "refusal": "Not a discount brand. Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+        },
+        {
+          "refusal": "We won't put a slogan on your pack."
+        },
+        {
+          "refusal": "We won't pay an athlete to say our gear is good."
+        },
+        {
+          "refusal": "We won't tell you a product does something we haven't tested."
+        }
+      ]
+    },
+    "category": "Outdoor gear, in four lines: packs, tents, bags and coolers. We sell direct at yowie.example and through specialty dealers. We do not sell through general retailers or marketplaces.",
+    "differentiators": [
+      {
+        "differentiator": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build.",
+        "claim_refs": []
+      },
+      {
+        "differentiator": "Every number in our copy comes from a test we ran or a certification we hold.",
+        "claim_refs": []
+      },
+      {
+        "differentiator": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there.",
+        "claim_refs": []
+      }
+    ],
+    "competitors": [
+      {
+        "competitor": "premium pack brands",
+        "competes_on": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+      },
+      {
+        "competitor": "the big names",
+        "competes_on": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+      },
+      {
+        "competitor": "most outdoor gear",
+        "competes_on": "Part of what you pay for most outdoor gear goes to the logo: the sponsored athletes, the campaign, the flagship store. We skip that part."
+      }
+    ]
+  },
+  "architecture": {
+    "lines": [
+      "Packs",
+      "Tents",
+      "Bags",
+      "Coolers"
+    ],
+    "line_detail": [
+      {
+        "name": "Packs",
+        "for": "Packs, tents and bags are written for the backcountry buyer. Two packs. One for carrying real weight, one for moving fast.",
+        "members": [
+          "Basecamp 45L",
+          "Ridgeline 22L"
+        ]
+      },
+      {
+        "name": "Tents",
+        "for": "Packs, tents and bags are written for the backcountry buyer. The car-camper: \"Coolers and some tents.\" Which tents is not stated.",
+        "members": [
+          "Lowline 2P",
+          "Basecamp 4P"
+        ]
+      },
+      {
+        "name": "Bags",
+        "for": "Packs, tents and bags are written for the backcountry buyer.",
+        "members": [
+          "Dirtbag 30°F",
+          "Burrow 0°F"
+        ]
+      },
+      {
+        "name": "Coolers",
+        "for": "Coolers are written for the car-camper.",
+        "members": [
+          "Slab 35QT",
+          "Foldout Soft Cooler"
+        ]
+      }
+    ],
+    "naming": {
+      "convention": "One plain word, then the size or rating. The word says what the product is like, not what it does. Each name is used once across the range.",
+      "personality_lives_here": "Humor lives in the product names (the Dirtbag, the Slab), never the copy. The dry humor lives here; the copy around it stays straight.",
+      "exact_names": [
+        "Basecamp 45L",
+        "Ridgeline 22L",
+        "Lowline 2P",
+        "Basecamp 4P",
+        "Dirtbag 30°F",
+        "Burrow 0°F",
+        "Slab 35QT",
+        "Foldout Soft Cooler"
+      ],
+      "capitalization": [
+        "A line is a category, not a brand: write \"Yowie packs,\" never \"Yowie Packs\" or \"the Pack line.\""
+      ],
+      "never_abbreviate": [
+        "Product names keep their size or rating: Slab 35QT, Dirtbag 30°F. Never \"the 35.\""
+      ]
+    },
+    "structure": {
+      "type": "single-brand",
+      "note": "One brand, four lines, plain names. There are no sub-brands and no collections. A line is a category, not a brand."
+    }
+  },
+  "products": [
+    {
+      "sku": "YP-BC45",
+      "line": "Packs",
+      "price_usd": 395,
+      "weight": "4 lb 2 oz",
+      "rated_for": "Backcountry, thru-hikers",
+      "specs": "500D Cordura body, HDPE framesheet with single aluminum stay, rated to 45 lb, rolltop closure, recycled nylon shell",
+      "name": "Basecamp 45L",
+      "status": null,
+      "price": {
+        "amount": 395,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "500D Cordura body, HDPE framesheet with single aluminum stay, rated to 45 lb, rolltop closure, recycled nylon shell",
+        "weight": "4 lb 2 oz",
+        "rated_for": "Backcountry, thru-hikers",
+        "body": "500D Cordura, reinforced base, recycled nylon shell",
+        "weight_note": "Weights are minimum trail weight for packs and tents, and empty weight for coolers.",
+        "whats_new_fw26": "MSRP moves from $385 to $395 on 1 August 2026 (Cordura cost increase). Frame updated to an HDPE framesheet with a single aluminum stay; load rating unchanged at 45 lb.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "made_in": "Packs and tents are sewn by two partner factories in Vietnam.",
+        "design_test_repair": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there.",
+        "line_note": "Two packs. One for carrying real weight, one for moving fast. Both built from Cordura where packs wear out first."
+      },
+      "claims": [
+        {
+          "id": "basecamp-45l-load-rating",
+          "claim": "Rated to 45 lbs.",
+          "conditions": "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        },
+        {
+          "id": "basecamp-45l-real-weight",
+          "claim": "This is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart."
+        },
+        {
+          "id": "basecamp-45l-priya-n",
+          "claim": "\"Carried 40 lbs of climbing gear into the Cabinets for a week. The base is scuffed. Nothing else is.\" Priya N., Basecamp 45L, verified buyer",
+          "conditions": "Quote only as this named buyer's own experience, with the attribution. Never present it as a typical result."
+        }
+      ]
+    },
+    {
+      "sku": "YP-RL22",
+      "line": "Packs",
+      "price_usd": 185,
+      "weight": "1 lb 6 oz with the belt on",
+      "rated_for": "Backcountry, thru-hikers",
+      "specs": "210D ripstop body, 500D Cordura base, redesigned removable hip belt, new sternum strap whistle",
+      "name": "Ridgeline 22L",
+      "status": null,
+      "price": {
+        "amount": 185,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "210D ripstop body, 500D Cordura base, redesigned removable hip belt, new sternum strap whistle",
+        "weight": "1 lb 6 oz with the belt on",
+        "rated_for": "Backcountry, thru-hikers",
+        "label": "NEW FW26",
+        "weight_note": "Weights are minimum trail weight for packs and tents, and empty weight for coolers.",
+        "whats_new_fw26": "Redesigned removable hip belt with wider wings, and a sternum strap with a built-in whistle. Weight up 2 oz to 1 lb 6 oz with the belt on. Same MSRP.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "made_in": "Packs and tents are sewn by two partner factories in Vietnam.",
+        "design_test_repair": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there.",
+        "line_note": "Two packs. One for carrying real weight, one for moving fast. Both built from Cordura where packs wear out first.",
+        "hip_belt": "Take the hip belt off when you don't need it.",
+        "first_overnight": "No. It's a daypack. For an overnight, look at the Basecamp 45L."
+      },
+      "claims": []
+    },
+    {
+      "sku": "YT-LL2P",
+      "line": "Tents",
+      "price_usd": 475,
+      "weight": "4 lb 8 oz",
+      "rated_for": "Backcountry, cold-weather",
+      "specs": "Fly rated to 3000mm, DAC Featherlite poles, 40\" peak, two vestibules, freestanding",
+      "name": "Lowline 2P",
+      "status": null,
+      "price": {
+        "amount": 475,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "Fly rated to 3000mm, DAC Featherlite poles, 40\" peak, two vestibules, freestanding",
+        "weight": "4 lb 8 oz",
+        "rated_for": "Backcountry, cold-weather",
+        "weight_note": "Weights are minimum trail weight for packs and tents, and empty weight for coolers.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "made_in": "Packs and tents are sewn by two partner factories in Vietnam.",
+        "design_test_repair": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      },
+      "claims": [
+        {
+          "id": "lowline-2p-fly-rating",
+          "claim": "Fly rated to 3000mm",
+          "conditions": "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        }
+      ]
+    },
+    {
+      "sku": "YT-BC4P",
+      "line": "Tents",
+      "price_usd": 695,
+      "weight": "9 lb 4 oz",
+      "rated_for": "Backcountry, car-camper, cold-weather",
+      "specs": "Fly rated to 5000mm, DAC Pressﬁt poles, near-vertical walls, footprint included",
+      "name": "Basecamp 4P",
+      "status": null,
+      "price": {
+        "amount": 695,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "Fly rated to 5000mm, DAC Pressﬁt poles, near-vertical walls, footprint included",
+        "weight": "9 lb 4 oz",
+        "rated_for": "Backcountry, car-camper, cold-weather",
+        "weight_note": "Weights are minimum trail weight for packs and tents, and empty weight for coolers.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "made_in": "Packs and tents are sewn by two partner factories in Vietnam.",
+        "design_test_repair": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      },
+      "claims": [
+        {
+          "id": "basecamp-4p-fly-rating",
+          "claim": "Fly rated to 5000mm",
+          "conditions": "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        }
+      ]
+    },
+    {
+      "sku": "YB-DB30",
+      "line": "Bags",
+      "price_usd": 295,
+      "weight": "2 lb 4 oz",
+      "rated_for": "Backcountry, thru-hikers",
+      "specs": "650-ﬁll duck down (RDS), 20D recycled shell, comfort 30°F / limit 19°F (ISO 23537), mummy cut",
+      "name": "Dirtbag 30°F",
+      "status": null,
+      "price": {
+        "amount": 295,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "650-ﬁll duck down (RDS), 20D recycled shell, comfort 30°F / limit 19°F (ISO 23537), mummy cut",
+        "weight": "2 lb 4 oz",
+        "rated_for": "Backcountry, thru-hikers",
+        "rating_standard": "Temperature ratings to ISO 23537.",
+        "down": "All down RDS-certiﬁed.",
+        "whats_new_fw26": "Now ship with a cotton storage sack.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "made_in": "Sleeping bags are filled in Vietnam with RDS-certified down.",
+        "design_test_repair": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      },
+      "claims": [
+        {
+          "id": "dirtbag-30f-temperature-rating",
+          "claim": "comfort 30°F / limit 19°F (ISO 23537)",
+          "conditions": "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        }
+      ]
+    },
+    {
+      "sku": "YB-BR00",
+      "line": "Bags",
+      "price_usd": 445,
+      "weight": "3 lb 6 oz",
+      "rated_for": "Backcountry, cold-weather",
+      "specs": "800-ﬁll goose down (RDS), 20D DWR shell, comfort 0°F / limit -15°F (ISO 23537), trapezoidal bafﬂes",
+      "name": "Burrow 0°F",
+      "status": null,
+      "price": {
+        "amount": 445,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "800-ﬁll goose down (RDS), 20D DWR shell, comfort 0°F / limit -15°F (ISO 23537), trapezoidal bafﬂes",
+        "weight": "3 lb 6 oz",
+        "rated_for": "Backcountry, cold-weather",
+        "rating_standard": "Temperature ratings to ISO 23537.",
+        "down": "All down RDS-certiﬁed.",
+        "whats_new_fw26": "Now ship with a cotton storage sack.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "made_in": "Sleeping bags are filled in Vietnam with RDS-certified down.",
+        "design_test_repair": "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      },
+      "claims": [
+        {
+          "id": "burrow-0f-temperature-rating",
+          "claim": "comfort 0°F / limit -15°F (ISO 23537)",
+          "conditions": "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        }
+      ]
+    },
+    {
+      "sku": "YC-SL35",
+      "line": "Coolers",
+      "price_usd": 285,
+      "weight": "22 lb",
+      "rated_for": "Car-camper",
+      "specs": "Rotomolded, 3\" insulation, 5+ day ice at 90°F ambient (YT-C3), IGBC certiﬁed bear-resistant with two padlocks, 35 qt",
+      "name": "Slab 35QT",
+      "status": null,
+      "price": {
+        "amount": 285,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "Rotomolded, 3\" insulation, 5+ day ice at 90°F ambient (YT-C3), IGBC certiﬁed bear-resistant with two padlocks, 35 qt",
+        "weight": "22 lb",
+        "rated_for": "Car-camper",
+        "construction": "Rotomolded polyethylene, 3\" insulation, freezer-grade gasket",
+        "capacity": "35 QT",
+        "certification": "IGBC bear-resistant (with two padlocks, sold separately)",
+        "features": "The lid latches seal flat and the handles fold in, so it packs tight in the back of a car.",
+        "weight_note": "Weights are minimum trail weight for packs and tents, and empty weight for coolers.",
+        "test_note": "Test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "made_in": "Coolers are rotomolded in Ohio.",
+        "repair_note": "Coolers aren't repaired in the workshop.",
+        "parts": "If a Slab 35QT latch or hinge fails, we send you the part."
+      },
+      "claims": [
+        {
+          "id": "slab-35qt-ice-retention",
+          "claim": "5+ days of ice at 90°F.",
+          "conditions": "*Yowie test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone. Your results will vary with how often you open it.\nAny ice-retention figure states its temperature. Write \"5+ days of ice at 90°F,\" not \"keeps ice five days.\"\nOn a product page, link the figure to the YT-C3 test note.\n"
+        },
+        {
+          "id": "slab-35qt-bear-resistant",
+          "claim": "IGBC-certified bear-resistant with two padlocks.",
+          "conditions": "Bear-resistant claims name IGBC and say that the certification requires two padlocks.\nThe Slab 35QT is certified bear-resistant by the Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say it is.\nDo not describe the Slab 35QT as bear-proof. Use \"IGBC certiﬁed bear-resistant with two padlocks.\"\nIGBC bear-resistant (with two padlocks, sold separately)\n"
+        },
+        {
+          "id": "slab-35qt-helen-r",
+          "claim": "\"Heavy. That's the point. Raccoons gave up on night one.\" Helen R., verified buyer",
+          "conditions": "Quote only as this named buyer's own experience, with the attribution. Never present it as a typical result."
+        }
+      ]
+    },
+    {
+      "sku": "YC-FO",
+      "line": "Coolers",
+      "price_usd": 145,
+      "weight": "3 lb 2 oz",
+      "rated_for": "Car-camper",
+      "specs": "840D TPU-coated shell, welded leak-proof liner, 24 hours of ice at 90°F (YT-C3), folds flat to 3 inches",
+      "name": "Foldout Soft Cooler",
+      "status": null,
+      "price": {
+        "amount": 145,
+        "currency": "USD"
+      },
+      "facts": {
+        "specs": "840D TPU-coated shell, welded leak-proof liner, 24 hours of ice at 90°F (YT-C3), folds flat to 3 inches",
+        "weight": "3 lb 2 oz",
+        "rated_for": "Car-camper",
+        "weight_note": "Weights are minimum trail weight for packs and tents, and empty weight for coolers.",
+        "test_note": "Test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone.",
+        "msrp_effective": "MSRP and wholesale effective 1 August 2026 through 31 January 2027",
+        "pricing_policy": "Yowie enforces a minimum advertised price (MAP) at MSRP.",
+        "warranty": "Guaranteed against defects in materials and workmanship for the life of the product.",
+        "repair_note": "Coolers aren't repaired in the workshop."
+      },
+      "claims": [
+        {
+          "id": "foldout-ice-retention",
+          "claim": "24 hours of ice at 90°F (YT-C3)",
+          "conditions": "Test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone.\nAny ice-retention figure states its temperature. Write \"5+ days of ice at 90°F,\" not \"keeps ice five days.\"\nOn a product page, link the figure to the YT-C3 test note.\n"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "warranty-defects-life",
+      "claim": "Guaranteed against defects for the life of the product.",
+      "conditions": "Every Yowie product is guaranteed against defects in materials and workmanship for its life. Damage from use is repaired at cost through Fix It First.\nNever \"lifetime guarantee\" on its own.\nSend warranty claims to Fix It First with proof of purchase; dealers do not need to process returns for defects.\nIf you see Yowie gear on a marketplace, it didn't come from us or from one of our dealers, and our guarantee may not cover it.\n"
+    },
+    {
+      "id": "how-we-test",
+      "claim": "Every pack is loaded to one and a half times its rating and dropped 200 times. Every bag is rated in a cold room to ISO 23537. Every cooler goes into a 90°F chamber until half the ice is gone. The numbers on this site come from those tests.",
+      "conditions": "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+    },
+    {
+      "id": "fix-it-first-repairs",
+      "claim": "We repair packs, tents and bags in our Missoula workshop, and most repairs are back with you in three weeks.",
+      "conditions": "Damage from use (a torn panel, a broken zipper pull, a burn hole) is repaired at cost. We'll quote you before we start.\nCoolers aren't repaired in the workshop. If a Slab 35QT latch or hinge fails, we send you the part.\n"
+    },
+    {
+      "id": "fix-it-first-free-return-shipping-2026",
+      "claim": "Through 31 December 2026, we pay return shipping on every repair in the contiguous US."
+    },
+    {
+      "id": "free-shipping-150",
+      "claim": "Free shipping on orders over $150 in the contiguous US."
+    },
+    {
+      "id": "returns-60-day",
+      "claim": "60-day returns on unused gear.",
+      "conditions": "Return unused gear within 60 days for a full refund. Used gear is covered by our guarantee against defects and by Fix It First."
+    },
+    {
+      "id": "same-day-shipping",
+      "claim": "Orders placed by 1 pm MT ship the same business day from Missoula. Ground shipping takes 2 to 6 business days in the contiguous US."
+    }
+  ],
+  "positions": [
+    {
+      "id": "skip-the-brand-tax",
+      "stance": "Not a discount brand. Our prices are lower than the big names because we skip the brand tax, not because we cut the build.",
+      "disagrees_with": "gear priced for the logo and built for the photo shoot"
+    },
+    {
+      "id": "stop-paying-brand-premiums",
+      "stance": "Stop paying brand premiums for features that don't matter, and compromises on the ones that do."
+    },
+    {
+      "id": "measure-or-dont-claim",
+      "stance": "If Yowie can't measure it, it doesn't claim it."
+    },
+    {
+      "id": "sells-against-marketing",
+      "stance": "Sells against marketing. Not other brands. The gear is the argument. We compare on price and on the brand tax, never by naming a competitor."
+    },
+    {
+      "id": "built-for-the-job",
+      "stance": "Built for the job, not the brand. No features for the spec sheet. No materials for the marketing copy."
+    },
+    {
+      "id": "overbuild-where-it-matters",
+      "stance": "Overbuild where it matters. Strip weight where it doesn't."
+    },
+    {
+      "id": "not-ultralight",
+      "stance": "Not an ultralight brand. Some of our gear is light. None of it is light at the cost of the job."
+    },
+    {
+      "id": "minimal-branding",
+      "stance": "Minimal branding. Small logo, no slogans on the product. Yowie customers don't want to be walking billboards."
+    },
+    {
+      "id": "not-a-lifestyle-brand",
+      "stance": "Not a lifestyle brand. We don't sell a way of life. We sell the pack."
+    },
+    {
+      "id": "no-paid-athletes",
+      "stance": "We won't pay an athlete to say our gear is good."
+    },
+    {
+      "id": "no-slogan-on-pack",
+      "stance": "We won't put a slogan on your pack."
+    }
+  ],
+  "approved_language": [
+    {
+      "id": "legal-warranty",
+      "kind": "legal",
+      "text": "Guaranteed against defects for the life of the product.",
+      "usage": "Write it the way it is: \"Guaranteed against defects for the life of the product.\" Never \"lifetime guarantee\" on its own.",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "legal-site-footer-terms",
+      "kind": "legal",
+      "text": "Free shipping on orders over $150 in the contiguous US. 60-day returns on unused gear. Guaranteed against defects for the life of the product.",
+      "usage": "Footer of every yowie.example page in the source (home, Packs, Slab 35QT, Fix It First, About, FAQ).",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "legal-site-copyright",
+      "kind": "legal",
+      "text": "© 2026 Yowie Supply Co. Yowie is a fictional brand created for a software demonstration; yowie.example is not a real store.",
+      "usage": "Last line of the footer on every yowie.example page in the source.",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "legal-yt-c3-test-note",
+      "kind": "legal",
+      "text": "Yowie test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone. Your results will vary with how often you open it.",
+      "usage": "On a product page, link the figure to the YT-C3 test note.",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "attribution-company-signoff",
+      "kind": "attribution",
+      "text": "Yowie Supply Co. · Missoula, Montana · hello@yowie.example",
+      "usage": "Sign-off line in the footer of every yowie.example page. The Ice Week email signs off \"Yowie Supply Co. · Missoula, Montana\"; the brand book's closing page signs off \"Yowie Supply Co. · Missoula, Montana · yowie.example\".",
+      "may_run_in": [],
+      "remix": false
+    },
+    {
+      "id": "attribution-priya-n-basecamp-45l",
+      "kind": "attribution",
+      "text": "\"Carried 40 lbs of climbing gear into the Cabinets for a week. The base is scuffed. Nothing else is.\"\nPriya N., Basecamp 45L, verified buyer\n",
+      "usage": "Home page, under \"From the field\". Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "attribution-helen-r-slab-35qt",
+      "kind": "attribution",
+      "text": "\"Heavy. That's the point. Raccoons gave up on night one.\"\nHelen R., verified buyer\n",
+      "usage": "Slab 35QT page, under \"Reviews\". Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-home-hero",
+      "kind": "passage",
+      "text": "Built for the job.\nSold without a story.\nYowie makes outdoor gear for people who already know what they're doing. Packs, tents, sleeping bags and coolers, designed around the job and tested in our Missoula workshop. If we can't measure it, we don't claim it.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-how-we-test",
+      "kind": "passage",
+      "text": "Every pack is loaded to one and a half times its rating and dropped 200 times. Every bag is rated in a cold room to ISO 23537. Every cooler goes into a 90°F chamber until half the ice is gone. The numbers on this site come from those tests.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-what-we-wont-do",
+      "kind": "passage",
+      "text": "We won't put a slogan on your pack. We won't pay an athlete to say our gear is good. We won't tell you a product does something we haven't tested.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-about-yowie",
+      "kind": "passage",
+      "text": "Yowie started in a garage in Missoula, Montana, with a guide, an engineer and a sewing machine that came with the lease.\nDana Okafor guided in the Bitterroot for eleven seasons. Lise Marten wrote spec sheets for a big outdoor brand for six years. They both got tired of the same thing: gear priced for the logo and built for the photo shoot. So they built twelve packs, gave nine to guides they trusted and broke the other three on purpose.\nToday we're twenty-two people. We still design and test everything in Missoula, and repair packs, tents and sleeping bags there. Our packs and tents are made by two partner factories in Vietnam that we visit every quarter. Our sleeping bags use RDS-certified down.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-press-contact",
+      "kind": "passage",
+      "text": "For press\nPress contact:\npress@yowie.example\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-fix-it-first",
+      "kind": "passage",
+      "text": "Before you replace a Yowie product, send it to us. We repair packs, tents and bags in our Missoula workshop, and most repairs are back with you in three weeks.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-whats-covered",
+      "kind": "passage",
+      "text": "Every Yowie product is guaranteed against defects in materials and workmanship for the life of the product. If a seam fails or a buckle cracks because of how we made it, we fix it or replace it at no cost.\nDamage from use (a torn panel, a broken zipper pull, a burn hole) is repaired at cost. We'll quote you before we start.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-free-return-shipping",
+      "kind": "passage",
+      "text": "Through 31 December 2026, we pay return shipping on every repair in the contiguous US. Print a label from your order page and drop it off.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-cooler-parts",
+      "kind": "passage",
+      "text": "Coolers aren't repaired in the workshop. If a Slab 35QT latch or hinge fails, we send you the part.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-packs-intro",
+      "kind": "passage",
+      "text": "Two packs. One for carrying real weight, one for moving fast. Both built from Cordura where packs wear out first.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-not-ultralight",
+      "kind": "passage",
+      "text": "This is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-faq-shipping",
+      "kind": "passage",
+      "text": "How fast do you ship?\nOrders placed by 1 pm MT ship the same business day from Missoula. Ground shipping takes 2 to 6 business days in the contiguous US.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-faq-returns",
+      "kind": "passage",
+      "text": "What's your return policy?\nReturn unused gear within 60 days for a full refund. Used gear is covered by our guarantee against defects and by Fix It First.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-faq-bear-resistant",
+      "kind": "passage",
+      "text": "Is the Slab 35QT bear-proof?\nThe Slab 35QT is certified bear-resistant by the Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say it is.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-faq-ridgeline-overnight",
+      "kind": "passage",
+      "text": "Is the Ridgeline 22L a good choice for a first overnight?\nNo. It's a daypack. For an overnight, look at the Basecamp 45L.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-faq-marketplaces",
+      "kind": "passage",
+      "text": "Do you sell on marketplaces?\nNo. If you see Yowie gear on a marketplace, it didn't come from us or from one of our dealers, and our guarantee may not cover it.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-faq-where-made",
+      "kind": "passage",
+      "text": "Where is Yowie gear made?\nWe design and test everything in Missoula, Montana, and repair packs, tents and sleeping bags there. Packs and tents are sewn by two partner factories in Vietnam. Sleeping bags are filled in Vietnam with RDS-certified down. Coolers are rotomolded in Ohio.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    },
+    {
+      "id": "passage-faq-discounts",
+      "kind": "passage",
+      "text": "Can I get a discount?\nTwo discounts a year at most. Sign up for email announcements at the bottom of any page.\n",
+      "usage": "Dealers may use our product photography and the copy on yowie.example as written.",
+      "may_run_in": [
+        "yowie.example",
+        "dealers"
+      ],
+      "remix": false
+    }
+  ],
+  "decision_rights": [
+    {
+      "class": "brand",
+      "owner_role": "brand lead",
+      "owner": "Jo Ferris",
+      "contact": "brand@yowie.example",
+      "covers": "Questions about the brand go to the brand lead. If you are not sure who owns a question, ask the brand lead. Agencies send every piece to the brand lead before it runs, including social posts. If the book and the current line sheet disagree on a fact, the line sheet wins. If the book and a campaign disagree on a rule, the book wins. Tell the brand lead either way."
+    },
+    {
+      "class": "claims",
+      "owner_role": "product",
+      "covers": "Specs and claims are signed off by product."
+    },
+    {
+      "class": "legal",
+      "owner_role": "counsel",
+      "covers": "Anything legal goes to counsel."
+    },
+    {
+      "class": "voice",
+      "owner_role": "brand lead",
+      "covers": "Questions about the brand go to the brand lead. If you are not sure who owns a question, ask the brand lead."
+    },
+    {
+      "class": "visual",
+      "owner_role": "brand lead",
+      "covers": "Full visual standards (grid, iconography, packaging and retail fixtures) are maintained by our design studio, Fernwick Studio. Ask the brand lead for access."
+    },
+    {
+      "class": "pricing",
+      "owner_role": "brand lead",
+      "covers": "Ask the brand lead to route pricing questions."
+    }
+  ],
+  "stories": [
+    {
+      "id": "helen-r-slab-35qt",
+      "kind": "case",
+      "tags": {
+        "topic": [
+          "coolers",
+          "weight",
+          "wildlife"
+        ],
+        "audience": [
+          "car-camper"
+        ],
+        "length": "short"
+      }
+    },
+    {
+      "id": "marcus-t-slab-35qt",
+      "kind": "case",
+      "tags": {
+        "topic": [
+          "coolers",
+          "ice"
+        ],
+        "audience": [
+          "car-camper"
+        ],
+        "length": "short"
+      }
+    },
+    {
+      "id": "origin",
+      "kind": "origin",
+      "tags": {
+        "topic": [
+          "founding",
+          "testing",
+          "pricing"
+        ],
+        "audience": [],
+        "length": "medium"
+      }
+    },
+    {
+      "id": "priya-n-basecamp-45l",
+      "kind": "case",
+      "tags": {
+        "topic": [
+          "packs",
+          "durability"
+        ],
+        "audience": [
+          "backcountry-buyer"
+        ],
+        "length": "short"
+      }
+    },
+    {
+      "id": "tagline-retired",
+      "kind": "mistake",
+      "tags": {
+        "topic": [
+          "tagline",
+          "pricing"
+        ],
+        "audience": [],
+        "length": "short"
+      }
+    }
+  ],
+  "compiler_contract": "engine-0.18.0"
+}

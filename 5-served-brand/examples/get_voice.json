@@ -1,0 +1,457 @@
+{
+  "attributes": [
+    "plainspoken",
+    "confident",
+    "restrained",
+    "dry"
+  ],
+  "register": "Same voice, different assumed knowledge.",
+  "reach_for": [
+    "built",
+    "engineered",
+    "rated",
+    "tested",
+    "measured",
+    "durable",
+    "handles",
+    "honest",
+    "straightforward"
+  ],
+  "one_line": null,
+  "attribute_detail": [
+    {
+      "name": "Plainspoken",
+      "definition": "Jargon only where the audience uses it (fill power, denier, waterproof rating)."
+    },
+    {
+      "name": "Confident",
+      "definition": "No \"we believe,\" no \"we strive.\" State what the product does."
+    },
+    {
+      "name": "Restrained",
+      "definition": "No exclamation points. No superlatives without evidence. \"Best\" is a word Yowie never uses."
+    },
+    {
+      "name": "Dry",
+      "definition": "Humor lives in the product names (the Dirtbag, the Slab), never the copy."
+    }
+  ],
+  "registers": {
+    "note": null,
+    "splits": [
+      {
+        "name": "backcountry-buyer",
+        "applies_to": "Packs, tents and bags are written for the backcountry buyer.",
+        "guidance": "Talk peer-to-peer, full specs, no translation."
+      },
+      {
+        "name": "car-camper",
+        "applies_to": "Coolers are written for the car-camper.",
+        "guidance": "Translate specs into outcomes: \"5+ days of ice at 90°F,\" not \"3-inch pressure-injected insulation.\""
+      },
+      {
+        "name": "between-the-two",
+        "applies_to": "When a product sits between the two",
+        "guidance": "use judgment, and lean toward the backcountry buyer: it is easier to explain a spec than to win back a reader who feels talked down to."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "product page",
+        "delta": "Full specs first. Every ice-retention figure states its temperature and links to the YT-C3 test note. Write in the register of the product's audience (backcountry buyer for packs, tents and bags; car-camper for coolers). Studio-sweep photos are allowed only here."
+      },
+      {
+        "channel": "email",
+        "delta": "Subject lines state the news plainly, like \"The Burrow 0°F is back in stock.\", never \"Your winter adventure starts NOW!\". No exclamation points."
+      },
+      {
+        "channel": "social",
+        "delta": "No exclamation points. Every post goes to the brand lead before it runs."
+      }
+    ]
+  },
+  "data_points": {
+    "sentence_length": "Short sentences, common words.",
+    "punctuation": [
+      "No exclamation points. The one hard formatting rule. It applies to headlines, social posts, email subject lines and packaging."
+    ],
+    "formatting": [
+      "Numbers as numerals, always: 4 lbs 2 oz, not four pounds two ounces.",
+      "Units: lbs and oz for weight, °F for temperature, L for pack volume, QT for cooler volume, D for denier, mm for waterproof rating.",
+      "Sentence case for headlines. No title case.",
+      "Product names keep their size or rating: Slab 35QT, Dirtbag 30°F. Never \"the 35.\""
+    ]
+  },
+  "reach_for_rule": null,
+  "messaging": {},
+  "refuse": [
+    {
+      "word": "revolutionary",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "game-changing",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "epic",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "passionate",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "journey",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "curated",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "best",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "ultimate",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "perfect",
+      "group": "refuse",
+      "reason": "These are always out. Evidence does not bring them back."
+    },
+    {
+      "word": "bear-proof",
+      "group": "bear_proof",
+      "reason": "\"Bear-proof\" is never used. Nothing is bear-proof."
+    },
+    {
+      "word": "we believe",
+      "group": "confident",
+      "reason": "No \"we believe,\" no \"we strive.\" State what the product does."
+    },
+    {
+      "word": "we strive",
+      "group": "confident",
+      "reason": "No \"we believe,\" no \"we strive.\" State what the product does."
+    }
+  ],
+  "refuse_note": null,
+  "conditional": [
+    {
+      "words": [
+        "sustainable",
+        "eco-friendly"
+      ],
+      "condition": "paired with a specific, checkable fact"
+    },
+    {
+      "word": "lightweight",
+      "condition": "paired with the weight, in the same sentence"
+    },
+    {
+      "word": "waterproof",
+      "condition": "paired with the hydrostatic rating in mm"
+    },
+    {
+      "word": "bear-resistant",
+      "condition": "Name IGBC and state that the certification requires two padlocks."
+    },
+    {
+      "word": "brand tax",
+      "condition": "\"Brand tax\" is our name for the part of a price that pays for the logo, the sponsored athletes and the campaign. We use the phrase in copy. We never put a number on another company's brand tax, because we can't measure it."
+    }
+  ],
+  "exemplars": [
+    {
+      "id": "home-hero",
+      "label": "Home page hero",
+      "published": "yowie.example home page (website/index.html); publication date not stated",
+      "text": "Built for the job.\nSold without a story.\nYowie makes outdoor gear for people who already know what they're doing. Packs, tents, sleeping bags and coolers, designed around the job and tested in our Missoula workshop. If we can't measure it, we don't claim it.\n"
+    },
+    {
+      "id": "about-what-we-wont-do",
+      "label": "About page, What we won't do",
+      "published": "yowie.example About page (website/about.html); publication date not stated",
+      "text": "What we won't do\nWe won't put a slogan on your pack. We won't pay an athlete to say our gear is good. We won't tell you a product does something we haven't tested.\n"
+    },
+    {
+      "id": "packs-basecamp-45l",
+      "label": "Packs page, Basecamp 45L description",
+      "published": "yowie.example Packs page (website/packs.html); publication date not stated",
+      "text": "This is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart.\n"
+    },
+    {
+      "id": "faq-ridgeline-overnight",
+      "label": "FAQ, Ridgeline 22L for a first overnight",
+      "published": "yowie.example FAQ page (website/faq.html); publication date not stated",
+      "text": "Is the Ridgeline 22L a good choice for a first overnight?\nNo. It's a daypack. For an overnight, look at the Basecamp 45L.\n"
+    },
+    {
+      "id": "faq-slab-bear-resistant",
+      "label": "FAQ, Slab 35QT bear resistance (answer)",
+      "published": "yowie.example FAQ page (website/faq.html); publication date not stated",
+      "text": "The Slab 35QT is certified bear-resistant by the Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say it is.\n"
+    }
+  ],
+  "anti_attributes": [
+    {
+      "name": "lifestyle brand",
+      "definition": "We don't sell a way of life. We sell the pack."
+    },
+    {
+      "name": "ultralight brand",
+      "definition": "Some of our gear is light. None of it is light at the cost of the job."
+    },
+    {
+      "name": "discount brand",
+      "definition": "Our prices are lower than the big names because we skip the brand tax, not because we cut the build."
+    }
+  ],
+  "guidelines": [
+    {
+      "id": "state-what-it-does",
+      "kind": "do",
+      "text": "State what the product does; if there's a trade-off, state it too."
+    },
+    {
+      "id": "attributes-dont-bend",
+      "kind": "do",
+      "text": "Four attributes, and they don't bend"
+    },
+    {
+      "id": "on-voice-general",
+      "kind": "do",
+      "text": "500D Cordura body. Rated to 45 lbs. 4 lbs 2 oz.\nThis is not an ultralight pack.\n",
+      "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "off-voice-general",
+      "kind": "avoid",
+      "text": "Conquer the backcountry with our ultimate, game-\nchanging pack.",
+      "scope": "OFF VOICE example."
+    },
+    {
+      "id": "on-voice-plainspoken",
+      "kind": "do",
+      "attribute": "Plainspoken",
+      "text": "650-fill duck down. Comfort rated to 30°F.",
+      "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "off-voice-plainspoken",
+      "kind": "avoid",
+      "attribute": "Plainspoken",
+      "text": "Premium loft technology keeps you cozy all night.",
+      "scope": "OFF VOICE example."
+    },
+    {
+      "id": "on-voice-confident",
+      "kind": "do",
+      "attribute": "Confident",
+      "text": "The fly is rated to 5000mm.",
+      "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "off-voice-confident",
+      "kind": "avoid",
+      "attribute": "Confident",
+      "text": "We believe in keeping you dry when it counts.",
+      "scope": "OFF VOICE example."
+    },
+    {
+      "id": "on-voice-restrained",
+      "kind": "do",
+      "attribute": "Restrained",
+      "text": "Rotomolded. 22 lbs empty. It will outlast the truck.",
+      "scope": "ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "off-voice-restrained",
+      "kind": "avoid",
+      "attribute": "Restrained",
+      "text": "The best cooler you'll ever own!",
+      "scope": "OFF VOICE example."
+    },
+    {
+      "id": "on-voice-email-subject",
+      "kind": "do",
+      "text": "The Burrow 0°F is back in stock.",
+      "scope": "Email subject lines, ON VOICE example. Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "off-voice-email-subject",
+      "kind": "avoid",
+      "text": "Your winter adventure starts NOW!",
+      "scope": "Email subject lines, OFF VOICE example."
+    },
+    {
+      "id": "in-use-backcountry-product-page",
+      "kind": "do",
+      "text": "Basecamp 45L · $385\nBody 500D Cordura, reinforced base\nFrame aluminum stays, rated to 45 lbs\nWeight 4 lbs 2 oz\nThis is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart.\n",
+      "scope": "Product page, backcountry register. Example of form only, not current product facts: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "in-use-car-camper-product-page",
+      "kind": "do",
+      "text": "Slab 35QT\nRotomolded walls and a gasketed lid. 5+ days of ice at 90°F. IGBC-certified bear-resistant with two padlocks. It weighs 22 lbs empty, so it stays where you put it.\n",
+      "scope": "Product page, car-camper register. Example of form only, not current product facts: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "not-written-for-first-timers",
+      "kind": "avoid",
+      "text": "First-timers looking for a look. We'll sell to them, and our customer service will help them. We just don't write our copy for them.",
+      "scope": "Who we don't write for"
+    },
+    {
+      "id": "discounts-called-discounts",
+      "kind": "do",
+      "text": "Discounts are called discounts.",
+      "scope": "Boundaries (stated for that section's rules): Firmer than the voice notes. When in doubt, don't."
+    },
+    {
+      "id": "sustainability-fact-not-flag",
+      "kind": "do",
+      "text": "Sustainability is a fact, not a flag. \"Recycled nylon shell,\" never \"committed to sustainable gear.\""
+    },
+    {
+      "id": "tagline-everywhere",
+      "kind": "do",
+      "text": "Use \"Built for the job. Sold without a story.\" everywhere the tagline appears."
+    },
+    {
+      "id": "conditional-sustainable-yes",
+      "kind": "do",
+      "text": "Recycled nylon shell.",
+      "scope": "Only under conditions: sustainable, eco-friendly, YES example (paired with a specific, checkable fact)."
+    },
+    {
+      "id": "conditional-sustainable-no",
+      "kind": "avoid",
+      "text": "Committed to sustainable gear.",
+      "scope": "Only under conditions: sustainable, eco-friendly, NO example."
+    },
+    {
+      "id": "conditional-lightweight-yes",
+      "kind": "do",
+      "text": "Lightweight at 1 lb 6 oz.",
+      "scope": "Only under conditions: lightweight, YES example (paired with the weight, in the same sentence). Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "conditional-lightweight-no",
+      "kind": "avoid",
+      "text": "A lightweight daypack.",
+      "scope": "Only under conditions: lightweight, NO example."
+    },
+    {
+      "id": "conditional-waterproof-yes",
+      "kind": "do",
+      "text": "Waterproof fly, rated to 3000mm.",
+      "scope": "Only under conditions: waterproof, YES example (paired with the hydrostatic rating in mm). Form only: \"The examples in this book show how to write a fact. They are not the fact.\""
+    },
+    {
+      "id": "conditional-waterproof-no",
+      "kind": "avoid",
+      "text": "Fully waterproof.",
+      "scope": "Only under conditions: waterproof, NO example."
+    },
+    {
+      "id": "conditional-bear-resistant-yes",
+      "kind": "do",
+      "text": "IGBC-certified bear-resistant with two padlocks.",
+      "scope": "Use only when naming IGBC and specifying two padlocks."
+    },
+    {
+      "id": "conditional-bear-resistant-no",
+      "kind": "avoid",
+      "text": "Bear-resistant design.",
+      "scope": "Only under conditions: bear-resistant, NO example."
+    }
+  ],
+  "deferred": [
+    {
+      "path": "voice.data_points.reading_level",
+      "note": "The source gives no reading level.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.person",
+      "note": "The source states no grammatical person.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.style_guide",
+      "note": "The source names no style guide.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.messaging",
+      "note": "No line is labelled as the messaging line; choosing one is a brand decision.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.reading_level",
+      "slot": "voice.reading_level",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.person",
+      "slot": "voice.person",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.data_points.style_guide",
+      "slot": "voice.style_guide",
+      "note": "Not stated in the source.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    },
+    {
+      "path": "voice.vocabulary.reach_for.rule",
+      "note": "The source states no usage rule for the Reach for words.",
+      "decided_by": "Claude and Codex",
+      "decided_at": "2026-12-01",
+      "section": "voice"
+    }
+  ],
+  "brand_status": {
+    "approval": "agent_reviewed",
+    "revisions": {
+      "source": "sha256:22f2b1f5b33f2e6f89be93534e9dece9d7e88ae518c7b573e3aa94628eab22be",
+      "review": "sha256:ac260c1503bd0751734523083db0d2efc7063228b55e62d8c8436f777c86cf77"
+    },
+    "notice": "This brand's review includes agent decisions or delegated review. It is not human-reviewed; disclose that when using it.",
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 285,
+      "delegated_by": [
+        "case study owner"
+      ]
+    }
+  }
+}

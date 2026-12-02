@@ -1,0 +1,399 @@
+---
+version: 0.1.0
+last_updated: 2026-11-03
+---
+schema_version: 0.2.0
+prov: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+products:
+  - sku: "YP-BC45"
+    name: "Basecamp 45L"
+    line: "Packs"
+    price:
+      amount: 395
+      currency: USD
+      field_prov:
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+      prov: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: "500D Cordura body, HDPE framesheet with single aluminum stay, rated to 45 lb, rolltop closure, recycled nylon shell"
+      weight: "4 lb 2 oz"
+      rated_for: "Backcountry, thru-hikers"
+      body: "500D Cordura, reinforced base, recycled nylon shell"
+      weight_note: "Weights are minimum trail weight for packs and tents, and empty weight for coolers."
+      whats_new_fw26: "MSRP moves from $385 to $395 on 1 August 2026 (Cordura cost increase). Frame updated to an HDPE framesheet with a single aluminum stay; load rating unchanged at 45 lb."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      made_in: "Packs and tents are sewn by two partner factories in Vietnam."
+      design_test_repair: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      line_note: "Two packs. One for carrying real weight, one for moving fast. Both built from Cordura where packs wear out first."
+      field_prov:
+        specs: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rated_for: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        body: { src: "brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+        weight_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        whats_new_fw26: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        made_in: { src: 'brand-book, Source file: website/faq.html', conf: high, basis: confirmed }
+        design_test_repair: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+        line_note: { src: "brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+    claims:
+      - id: basecamp-45l-load-rating
+        claim: "Rated to 45 lbs."
+        conditions: "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing; brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+        field_prov:
+          conditions: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+      - id: basecamp-45l-real-weight
+        claim: "This is not an ultralight pack. It's a pack that carries real weight over real terrain without falling apart."
+        prov: { src: "brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+      - id: basecamp-45l-priya-n
+        claim: '"Carried 40 lbs of climbing gear into the Cabinets for a week. The base is scuffed. Nothing else is." Priya N., Basecamp 45L, verified buyer'
+        prov: { src: "brand-book, Source file: website/index.html", conf: high, basis: verbatim }
+        conditions: Quote only as this named buyer's own experience, with the attribution. Never present it as a typical result.
+
+        field_prov:
+          conditions: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+  - sku: "YP-RL22"
+    name: "Ridgeline 22L"
+    line: "Packs"
+    price:
+      amount: 185
+      currency: USD
+      field_prov:
+        amount: { src: "brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: "210D ripstop body, 500D Cordura base, redesigned removable hip belt, new sternum strap whistle"
+      weight: "1 lb 6 oz with the belt on"
+      rated_for: "Backcountry, thru-hikers"
+      label: "NEW FW26"
+      weight_note: "Weights are minimum trail weight for packs and tents, and empty weight for coolers."
+      whats_new_fw26: "Redesigned removable hip belt with wider wings, and a sternum strap with a built-in whistle. Weight up 2 oz to 1 lb 6 oz with the belt on. Same MSRP."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      made_in: "Packs and tents are sewn by two partner factories in Vietnam."
+      design_test_repair: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      line_note: "Two packs. One for carrying real weight, one for moving fast. Both built from Cordura where packs wear out first."
+      hip_belt: "Take the hip belt off when you don't need it."
+      first_overnight: "No. It's a daypack. For an overnight, look at the Basecamp 45L."
+      field_prov:
+        specs: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+        rated_for: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        label: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        whats_new_fw26: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        made_in: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+        design_test_repair: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+        line_note: { src: "brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+        hip_belt: { src: "brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+        first_overnight: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+
+  - sku: "YT-LL2P"
+    name: "Lowline 2P"
+    line: "Tents"
+    price:
+      amount: 475
+      currency: USD
+      field_prov:
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: 'Fly rated to 3000mm, DAC Featherlite poles, 40" peak, two vestibules, freestanding'
+      weight: "4 lb 8 oz"
+      rated_for: "Backcountry, cold-weather"
+      weight_note: "Weights are minimum trail weight for packs and tents, and empty weight for coolers."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      made_in: "Packs and tents are sewn by two partner factories in Vietnam."
+      design_test_repair: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      field_prov:
+        specs: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rated_for: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+        weight_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        made_in: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+        design_test_repair: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+    claims:
+      - id: lowline-2p-fly-rating
+        claim: "Fly rated to 3000mm"
+        conditions: "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        prov: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        field_prov:
+          conditions: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+
+  - sku: "YT-BC4P"
+    name: "Basecamp 4P"
+    line: "Tents"
+    price:
+      amount: 695
+      currency: USD
+      field_prov:
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: "Fly rated to 5000mm, DAC Pressﬁt poles, near-vertical walls, footprint included"
+      weight: "9 lb 4 oz"
+      rated_for: "Backcountry, car-camper, cold-weather"
+      weight_note: "Weights are minimum trail weight for packs and tents, and empty weight for coolers."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      made_in: "Packs and tents are sewn by two partner factories in Vietnam."
+      design_test_repair: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      field_prov:
+        specs: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rated_for: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        made_in: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+        design_test_repair: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+    claims:
+      - id: basecamp-4p-fly-rating
+        claim: "Fly rated to 5000mm"
+        conditions: "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        prov: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        field_prov:
+          conditions: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+
+  - sku: "YB-DB30"
+    name: "Dirtbag 30°F"
+    line: "Bags"
+    price:
+      amount: 295
+      currency: USD
+      field_prov:
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: "650-ﬁll duck down (RDS), 20D recycled shell, comfort 30°F / limit 19°F (ISO 23537), mummy cut"
+      weight: "2 lb 4 oz"
+      rated_for: "Backcountry, thru-hikers"
+      rating_standard: "Temperature ratings to ISO 23537."
+      down: "All down RDS-certiﬁed."
+      whats_new_fw26: "Now ship with a cotton storage sack."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      made_in: "Sleeping bags are filled in Vietnam with RDS-certified down."
+      design_test_repair: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      field_prov:
+        specs: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+        weight: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rated_for: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rating_standard: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        down: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        whats_new_fw26: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        made_in: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+        design_test_repair: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+    claims:
+      - id: dirtbag-30f-temperature-rating
+        claim: "comfort 30°F / limit 19°F (ISO 23537)"
+        conditions: "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        prov: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        field_prov:
+          conditions: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+
+  - sku: "YB-BR00"
+    name: "Burrow 0°F"
+    line: "Bags"
+    price:
+      amount: 445
+      currency: USD
+      field_prov:
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: "800-ﬁll goose down (RDS), 20D DWR shell, comfort 0°F / limit -15°F (ISO 23537), trapezoidal bafﬂes"
+      weight: "3 lb 6 oz"
+      rated_for: "Backcountry, cold-weather"
+      rating_standard: "Temperature ratings to ISO 23537."
+      down: "All down RDS-certiﬁed."
+      whats_new_fw26: "Now ship with a cotton storage sack."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      made_in: "Sleeping bags are filled in Vietnam with RDS-certified down."
+      design_test_repair: "We design and test in Missoula, Montana, and repair packs, tents and sleeping bags there."
+      field_prov:
+        specs: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rated_for: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rating_standard: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        down: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        whats_new_fw26: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        made_in: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+        design_test_repair: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+    claims:
+      - id: burrow-0f-temperature-rating
+        claim: "comfort 0°F / limit -15°F (ISO 23537)"
+        conditions: "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+        prov: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        field_prov:
+          conditions: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+
+  - sku: "YC-SL35"
+    name: "Slab 35QT"
+    line: "Coolers"
+    price:
+      amount: 285
+      currency: USD
+      field_prov:
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: 'Rotomolded, 3" insulation, 5+ day ice at 90°F ambient (YT-C3), IGBC certiﬁed bear-resistant with two padlocks, 35 qt'
+      weight: "22 lb"
+      rated_for: "Car-camper"
+      construction: 'Rotomolded polyethylene, 3" insulation, freezer-grade gasket'
+      capacity: "35 QT"
+      certification: "IGBC bear-resistant (with two padlocks, sold separately)"
+      features: "The lid latches seal flat and the handles fold in, so it packs tight in the back of a car."
+      weight_note: "Weights are minimum trail weight for packs and tents, and empty weight for coolers."
+      test_note: "Test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      made_in: "Coolers are rotomolded in Ohio."
+      repair_note: "Coolers aren't repaired in the workshop."
+      parts: "If a Slab 35QT latch or hinge fails, we send you the part."
+      field_prov:
+        specs: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rated_for: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        construction: { src: "brand-book, Source file: website/slab-35qt.html", conf: high, basis: verbatim }
+        capacity: { src: "brand-book, Source file: website/slab-35qt.html", conf: high, basis: verbatim }
+        certification: { src: "brand-book, Source file: website/slab-35qt.html", conf: high, basis: verbatim }
+        features: { src: "brand-book, Source file: website/slab-35qt.html", conf: high, basis: verbatim }
+        weight_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        test_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        made_in: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+        repair_note: { src: "brand-book, Source file: website/fix-it-first.html", conf: high, basis: verbatim }
+        parts: { src: "brand-book, Source file: website/fix-it-first.html", conf: high, basis: verbatim }
+    claims:
+      - id: slab-35qt-ice-retention
+        claim: "5+ days of ice at 90°F."
+        conditions: |
+          *Yowie test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone. Your results will vary with how often you open it.
+          Any ice-retention figure states its temperature. Write "5+ days of ice at 90°F," not "keeps ice five days."
+          On a product page, link the figure to the YT-C3 test note.
+        prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing; brand-book, Source file: website/slab-35qt.html", conf: high, basis: verbatim }
+        field_prov:
+          conditions: { src: 'brand-book, Source file: website/slab-35qt.html; Yowie Brand Book v2.1 PDF, 07 Claims and testing', conf: high, basis: confirmed }
+      - id: slab-35qt-bear-resistant
+        claim: "IGBC-certified bear-resistant with two padlocks."
+        conditions: |
+          Bear-resistant claims name IGBC and say that the certification requires two padlocks.
+          The Slab 35QT is certified bear-resistant by the Interagency Grizzly Bear Committee (IGBC) when it's locked with two padlocks. Nothing is bear-proof, and we don't say it is.
+          Do not describe the Slab 35QT as bear-proof. Use "IGBC certiﬁed bear-resistant with two padlocks."
+          IGBC bear-resistant (with two padlocks, sold separately)
+        prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: high, basis: confirmed }
+        field_prov:
+          conditions: { src: 'Yowie Brand Book v2.1 PDF, 07 Claims and testing; brand-book, Source file: website/faq.html; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf; brand-book, Source file: website/slab-35qt.html', conf: high, basis: confirmed }
+      - id: slab-35qt-helen-r
+        claim: '"Heavy. That''s the point. Raccoons gave up on night one." Helen R., verified buyer'
+        prov: { src: "brand-book, Source file: website/slab-35qt.html", conf: high, basis: verbatim }
+        conditions: Quote only as this named buyer's own experience, with the attribution. Never present it as a typical result.
+
+        field_prov:
+          conditions: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+  - sku: "YC-FO"
+    name: "Foldout Soft Cooler"
+    line: "Coolers"
+    price:
+      amount: 145
+      currency: USD
+      field_prov:
+        currency: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+    facts:
+      specs: '840D TPU-coated shell, welded leak-proof liner, 24 hours of ice at 90°F (YT-C3), folds flat to 3 inches'
+      weight: "3 lb 2 oz"
+      rated_for: "Car-camper"
+      weight_note: "Weights are minimum trail weight for packs and tents, and empty weight for coolers."
+      test_note: "Test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone."
+      msrp_effective: "MSRP and wholesale effective 1 August 2026 through 31 January 2027"
+      pricing_policy: "Yowie enforces a minimum advertised price (MAP) at MSRP."
+      warranty: "Guaranteed against defects in materials and workmanship for the life of the product."
+      repair_note: "Coolers aren't repaired in the workshop."
+      field_prov:
+        specs: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+        weight: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        rated_for: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        weight_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        test_note: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        msrp_effective: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        pricing_policy: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        warranty: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+        repair_note: { src: "brand-book, Source file: website/fix-it-first.html", conf: high, basis: verbatim }
+    claims:
+      - id: foldout-ice-retention
+        claim: "24 hours of ice at 90°F (YT-C3)"
+        conditions: |
+          Test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone.
+          Any ice-retention figure states its temperature. Write "5+ days of ice at 90°F," not "keeps ice five days."
+          On a product page, link the figure to the YT-C3 test note.
+        prov: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: confirmed }
+        field_prov:
+          conditions: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf; Yowie Brand Book v2.1 PDF, 07 Claims and testing', conf: high, basis: confirmed }
+          claim: { src: 'review by Claude and Codex, 2026-12-01', conf: high, basis: authored }
+
+claims:
+  - id: warranty-defects-life
+    claim: "Guaranteed against defects for the life of the product."
+    conditions: |
+      Every Yowie product is guaranteed against defects in materials and workmanship for its life. Damage from use is repaired at cost through Fix It First.
+      Never "lifetime guarantee" on its own.
+      Send warranty claims to Fix It First with proof of purchase; dealers do not need to process returns for defects.
+      If you see Yowie gear on a marketplace, it didn't come from us or from one of our dealers, and our guarantee may not cover it.
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing; brand-book, Source file: website/index.html", conf: high, basis: confirmed }
+    field_prov:
+      conditions: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf; brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+  - id: how-we-test
+    claim: "Every pack is loaded to one and a half times its rating and dropped 200 times. Every bag is rated in a cold room to ISO 23537. Every cooler goes into a 90°F chamber until half the ice is gone. The numbers on this site come from those tests."
+    conditions: "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+    prov: { src: "brand-book, Source file: website/index.html", conf: high, basis: verbatim }
+    field_prov:
+      conditions: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+  - id: fix-it-first-repairs
+    claim: "We repair packs, tents and bags in our Missoula workshop, and most repairs are back with you in three weeks."
+    conditions: |
+      Damage from use (a torn panel, a broken zipper pull, a burn hole) is repaired at cost. We'll quote you before we start.
+      Coolers aren't repaired in the workshop. If a Slab 35QT latch or hinge fails, we send you the part.
+    prov: { src: "brand-book, Source file: website/fix-it-first.html", conf: high, basis: confirmed }
+  - id: fix-it-first-free-return-shipping-2026
+    claim: "Through 31 December 2026, we pay return shipping on every repair in the contiguous US."
+    prov: { src: "brand-book, Source file: website/fix-it-first.html", conf: high, basis: verbatim }
+  - id: free-shipping-150
+    claim: "Free shipping on orders over $150 in the contiguous US."
+    prov: { src: "brand-book, Source file: website/index.html", conf: high, basis: verbatim }
+  - id: returns-60-day
+    claim: "60-day returns on unused gear."
+    conditions: "Return unused gear within 60 days for a full refund. Used gear is covered by our guarantee against defects and by Fix It First."
+    prov: { src: "brand-book, Source file: website/index.html", conf: high, basis: verbatim }
+    field_prov:
+      conditions: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+  - id: same-day-shipping
+    claim: "Orders placed by 1 pm MT ship the same business day from Missoula. Ground shipping takes 2 to 6 business days in the contiguous US."
+    prov: { src: "brand-book, Source file: website/faq.html", conf: high, basis: verbatim }
+field_prov:
+  claims: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }
+  products: { src: 'brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf', conf: high, basis: confirmed }

@@ -1,26 +1,29 @@
 ---
 title: Brand codify case study
-description: One fictional brand's source material, the text a model read, and the machine-readable brand it produced, scored against a hidden answer key.
-version: 1.0
-date: 2026-12-01
-status: part 1 of 2 (source material to machine Draft); human Review, compile and serving to follow
+description: One fictional brand's source material, the text a model read, the machine-readable brand it produced (scored against a hidden answer key), and the reviewed brand served to AI tools over MCP.
+version: 2.0
+date: 2026-12-02
+status: complete; the hosted server address is pending
 ---
 
 # Brand codify case study
 
-This repo shows one run of a brand codification pipeline from start to finish. The pipeline takes a company's brand material and turns it into a machine-readable brand that AI tools can follow. AI tools would read it through MCP (Model Context Protocol), a standard way for tools such as Claude or Cursor to ask a server for context. It is published to be read, not run.
+This repo shows one run of a brand codification pipeline from start to finish. The pipeline takes a company's brand material and turns it into a machine-readable brand that AI tools can follow. AI tools would read it through MCP (Model Context Protocol), a standard way for tools such as Claude or Cursor to ask a server for context. The reviewed brand is served that way: [`5-served-brand/`](5-served-brand/) shows real answers from the server. Public connection instructions will follow when the server is live.
 
 The brand is **Yowie Supply Co.**, a fictional outdoor gear company (packs, tents, coolers) written for this test. It has no connection to any real company or product that uses the name Yowie. Every person, company, product, price and promotion in it is invented, and its web address `yowie.example` cannot resolve. Real materials, standards and places (such as Cordura and the IGBC bear-resistance standard) are named for realism only. No product was made or tested, and the certifications and test results in the material are fictional.
 
 The source material was written to look the way real brand material arrives: a brand book that contradicts its own website, prices that changed between documents, expired promotions, owners named in one place and not another. Those problems were planted on purpose and listed in an answer key the model never saw.
 
-## The three layers
+## The layers
 
 | Folder | What it is |
 |---|---|
 | [`1-source-material/`](1-source-material/) | What a company would hand over: a 14-page brand book (PDF), a dealer line sheet (PDF), an agency campaign brief (Word), a sent email, six web pages and three logo files. |
 | [`2-combined-input/`](2-combined-input/) | The text of all of that, extracted into one document. This is exactly what the model read. |
 | [`3-codified-brand/.brand/`](3-codified-brand/.brand/) | What came out: the **Draft**. Unedited machine output. |
+| [`review/`](review/) | Every Review decision, with its reason. |
+| [`4-reviewed-brand/.brand/`](4-reviewed-brand/.brand/) | The Draft after Review, compiled into the files the server reads. |
+| [`5-served-brand/`](5-served-brand/) | What the server gives an AI tool, and real answers from it. |
 
 The Draft has two parts:
 
@@ -40,15 +43,12 @@ flowchart TD
     G -->|findings| R["Repair<br/>2 rounds"]
     R --> G
     G -->|"repair limit reached;<br/>strict check still failing"| D["3. Draft .brand/<br/>255 open review items<br/>provisional_extracted"]
-    D -.->|"not done yet"| H["Human Review"]
-    H -.-> C["Compile"]
-    C -.-> M["Serve to AI tools over MCP"]
-
-    classDef todo stroke-dasharray: 5 5
-    class H,C,M todo
+    D --> H["Review<br/>by AI agents, delegated by<br/>the case study owner"]
+    H --> C["4. Reviewed brand<br/>0 open items, compiled<br/>agent_reviewed"]
+    C --> M["5. Served over MCP<br/>17 tools, 4 prompts"]
 ```
 
-**The run stopped at the Draft,** after its limit of two repair rounds, with the strict check still failing. The structure check passed and `brandos verify` reported 0 findings, but the strict check fails on one claim condition that needs a person to confirm or rewrite it (see [`methods.md`](methods.md)). The Draft is marked `provisional_extracted`: nobody has reviewed or approved it.
+**The run stopped at the Draft,** after its limit of two repair rounds, with the strict check still failing. The structure check passed and `brandos verify` reported 0 findings, but the strict check fails on one claim condition that needs a person to confirm or rewrite it (see [`methods.md`](methods.md)). The Draft is marked `provisional_extracted` and stays exactly as the machine wrote it. The reviewed copy is in [`4-reviewed-brand/`](4-reviewed-brand/).
 
 - 11 model calls, $11.39, no API errors.
 - The steps are described in [`methods.md`](methods.md). The prompts and the pipeline code are not published.
@@ -70,9 +70,27 @@ The answer key lists 35 evaluation cases: 28 planted while the source material w
 
 [`evaluation/review-checks.md`](evaluation/review-checks.md) tests what the engine does with this Draft on a scratch copy. It shows that compiling does not remove an unresolved claim, and that the original Draft has to be kept, because the Review record cannot reconstruct it.
 
-## What comes next
+## Review
 
-Part 2 will add the human Review of this Draft, the compiled brand, and a test of serving it to AI tools over MCP. They will go into new folders beside these. The Draft in `3-codified-brand/` will stay exactly as the machine wrote it.
+The Draft had 255 open items. This is a proof of concept, so the case study owner delegated the Review to two AI agents, Claude and Codex, who agreed on every decision. The engine records that: every decision is marked as an agent decision, so the brand compiles as `agent_reviewed`, never `human_reviewed`, and any AI using it is told so.
+
+Highlights of what the Review changed: ice figures without a temperature, a named competitor, an expired offer still on sale, an old price, a founding year the sources disagree on, a repair promise that coolers do not get, and a banned superlative in a customer quote. [`review/README.md`](review/README.md) highlights changes and explains why. Every decision lives in one file, [`review/decisions.yaml`](review/decisions.yaml). An unpublished script rebuilt the reviewed copy from the untouched Draft, so changing the brand means editing that file and rerunning it.
+
+## The served brand
+
+Captured answers from the server are in [`5-served-brand/`](5-served-brand/). Public connection instructions will follow when the server is live. Start here:
+
+- [The same request with and without the brand](5-served-brand/with-and-without.md)
+- [A bad draft, checked, and two decisions changing the result](5-served-brand/check-copy.md)
+- [One claim traced back to the page it came from](5-served-brand/traceability.md)
+- [Every tool, with a real answer](5-served-brand/tools.md)
+
+## Limits
+
+- The brand and everything in it is fictional.
+- It was reviewed by AI agents, not by a person.
+- `check_copy` checks banned and conditional words, recognized formatting rules and, in HTML or CSS, colors and fonts. It lists the rules it could not check, such as numerals and headline case, and those still need judgment.
+- Some slots are empty on purpose, such as the mission and the reading level, because the source material does not state them.
 
 ## Files
 
@@ -85,6 +103,17 @@ evaluation/
   scoring.md            each case scored against the Draft
   review-checks.md      what the engine does with the Draft
 methods.md              how the Draft was produced
+review/
+  README.md             how the Review was done, and what changed
+  decisions.yaml        every Review decision, with its reason
+4-reviewed-brand/       the reviewed brand: source, review record and compiled files
+5-served-brand/
+  README.md             what the server gives an AI tool
+  with-and-without.md   the same request with and without the brand
+  check-copy.md         checking a draft; two decisions changing the result
+  traceability.md       one claim traced to its source
+  tools.md              the 17 tools, with real answers
+  examples/             the full answers
 ```
 
 No license is granted. You are welcome to read and inspect everything here.

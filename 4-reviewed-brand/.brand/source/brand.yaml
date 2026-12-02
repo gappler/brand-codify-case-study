@@ -1,0 +1,27 @@
+---
+version: 0.1.0
+last_updated: 2026-11-03
+---
+schema_version: 0.2.0
+client_name: "Yowie Supply Co."
+
+# Source manifest. brand-source.md is the combined source. It holds:
+#   yowie-brand-book-v2-1.pdf: Yowie Supply Co. Brand Book, Version 2.1, March 2026
+#   yowie-fw26-dealer-line-sheet.pdf: Yowie FW26 Dealer Line Sheet, issued 18 July 2026
+#   yowie-brand-tax-refund-brief-v3.docx: Brand Tax Refund, Fall 2026 campaign brief and copy deck, Version 3,
+#     14 August 2026 (Cobbet Lane Creative)
+#   yowie-ice-week-email-2026-06.md: Ice Week email, 9 June 2026, car-camper segment
+#   website/index.html, website/about.html, website/faq.html, website/fix-it-first.html, website/packs.html,
+#     website/slab-35qt.html
+#   logos/yowie-mark.svg, logos/yowie-wordmark-paper.svg, logos/yowie-wordmark.svg (uploaded, not read as text)
+# Citations into the brand book PDF are written "Yowie Brand Book v2.1 PDF, <section>" because its section titles
+# are not Markdown headings in brand-source.md (see needs-review item brand-book-citation-convention).
+source_manifest:
+  - kind: brand-book
+    path: brand-source.md
+
+    prov: { src: human review, conf: high, basis: confirmed }
+canonical_lines:
+  tagline:
+    text: "Built for the job. Sold without a story."
+    prov: { src: "Yowie Brand Book v2.1 PDF, What changed in version 2", conf: high, basis: verbatim }
