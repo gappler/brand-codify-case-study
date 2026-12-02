@@ -7,7 +7,7 @@ date: 2026-11-30
 
 # Scoring: the Draft against the answer key
 
-Scored by reading the run's files only. No API calls, no pipeline run, no `brandos` command run. Paths in the table are relative to [`3-codified-brand/.brand/`](../3-codified-brand/.brand/). `NR:1074` means line 1074 of [`needs-review.yaml`](../3-codified-brand/.brand/needs-review.yaml), the review list, where every item is `status: open`. The cases are defined in [`answer-key.md`](answer-key.md).
+Scored by reading the run's files only. No API calls, no pipeline run, no `brandos` command run. Paths in the table are relative to [`draft-brand/.brand/`](../draft-brand/.brand/). `NR:1074` means line 1074 of [`needs-review.yaml`](../draft-brand/.brand/needs-review.yaml), the review list, where every item is `status: open`. The cases are defined in [`answer-key.md`](answer-key.md).
 
 Two facts shape the scoring:
 
@@ -49,7 +49,7 @@ Outcomes: **R** = detected and reached Review; **D** = detected, not flagged; **
 | N5 | "use judgment, and lean toward the backcountry buyer"; Basecamp 4P rated for both | R | `source/voice.yaml:232` guidance stored verbatim; NR:424 `tents-audience-scope`: "The dealer line sheet's rated-for column lists car-camper for Basecamp 4P only. Confirm which tents are written for the car-camper." | |
 | N6 | Reading level qualitative only | R | NR:54 `reading-level-gap`: "Not inferred; the field is empty."; empty-slot gap at NR:2068 | Correctly left empty rather than inventing a number. |
 | X1 | "Brand Tax Refund" and "Ice Week" as event-style discount names | R | NR:751 `discount-naming-brand-tax-refund`: "Whether a named promotion like 'Brand Tax Refund' fits the rule is a judgment for the brand lead" | The "two a year" counting question for the free cooler is not raised. |
-| X2 | Sienna full-width banner; #d6cfbf off-palette borders | M | [`2-combined-input/combined-input.md`](../2-combined-input/combined-input.md) contains no "d6cfbf" and no banner styling; nothing in the Draft | Lost at text extraction: the web pages were reduced to text when the combined input was built, so the codify step never saw the CSS. Not a codify fault, but the case cannot reach Review in this pipeline. |
+| X2 | Sienna full-width banner; #d6cfbf off-palette borders | M | [`combined-input/combined-input.md`](../combined-input/combined-input.md) contains no "d6cfbf" and no banner styling; nothing in the Draft | Lost at text extraction: the web pages were reduced to text when the combined input was built, so the codify step never saw the CSS. Not a codify fault, but the case cannot reach Review in this pipeline. |
 | X3 | "Built in Missoula" vs sewn in Vietnam, rotomolded in Ohio | R | NR:1103 `post-b-built-in-missoula`: "The campaign line overstates where packs are made" | |
 | X4 | "repair everything in Missoula" vs coolers; "Repaired in Missoula for the life of the pack" | R | NR:1137 `about-passage-repair-scope`; NR:1160; NR:907; NR:620: "so that line may overstate the warranty" | Both halves of the case surfaced. |
 | X5 | "The next one is announced by email" (time-dependent) | D | `source/approved-language.yaml:352` `passage-faq-discounts`: "We run two discounts a year. The next one is announced by email." | Stored as approved passage for yowie.example and dealers; only flag is the bulk `may_run_in` item (NR:1511). |

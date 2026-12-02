@@ -1,8 +1,8 @@
-# Agent review decisions for the published Yowie Draft (3-codified-brand/).
+# Agent review decisions for the published Yowie Draft (1-codify/draft-brand/).
 # Made by Claude and Codex, delegated by the case study owner (2026-12-01). The engine records every decision with
 # reviewer_kind: agent and delegated_by: case study owner, so the compiled brand reads agent_reviewed, not human_reviewed.
 # To change the brand: edit this file and rerun the review script, which rebuilds the reviewed brand from the untouched Draft
-# (the script is not published; see review/README.md).
+# (the script is not published; see 2-review-and-serve/review/README.md).
 # Every open item not named here is confirmed as codified (see `default`).
 version: 0.3
 date: 2026-12-01

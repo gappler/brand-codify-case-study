@@ -7,7 +7,7 @@ date: 2026-12-02
 
 # The tools
 
-Each answer below is the start of what the server actually returned for the reviewed brand in [`4-reviewed-brand/`](../4-reviewed-brand/). The full answers are in [`examples/`](examples/). Every answer carries the brand's status (`agent_reviewed`) and the revision it came from.
+Each answer below is the start of what the server actually returned for the reviewed brand in [`reviewed-brand/`](../reviewed-brand/). The full answers are in [`examples/`](examples/). Every answer carries the brand's status (`agent_reviewed`) and the revision it came from.
 
 ## Load the brand before writing
 

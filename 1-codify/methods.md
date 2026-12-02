@@ -11,7 +11,7 @@ The run took one document in and produced one Draft. It made 11 model calls (Cla
 
 ## The run, step by step
 
-1. **Combined input.** A script extracted the text of the ten text sources (two PDFs, the Word brief, the email and six web pages) into [`2-combined-input/combined-input.md`](2-combined-input/combined-input.md). Each file starts with a `## Source file:` heading. Two things did not make it into the text. Styling was dropped, which is why one evaluation case could never be detected (X2: in the web pages' CSS, a full-width banner in an accent color the brand book limits to small areas, and table borders in an off-palette color). The three logo files were not included either, so the review list asks which logo file is which (case X7).
+1. **Combined input.** A script extracted the text of the ten text sources (two PDFs, the Word brief, the email and six web pages) into [`combined-input/combined-input.md`](combined-input/combined-input.md). Each file starts with a `## Source file:` heading. Two things did not make it into the text. Styling was dropped, which is why one evaluation case could never be detected (X2: in the web pages' CSS, a full-width banner in an accent color the brand book limits to small areas, and table borders in an off-palette color). The three logo files were not included either, so the review list asks which logo file is which (case X7).
 2. **Cache warm-up (1 call).** The shared instructions and the combined input were sent once and cached, so every later call could read them at a lower price. This call produces no output by design.
 3. **Seven lens calls (7 calls, run in parallel).** Each call read the whole combined input but wrote only its own part of the brand: voice, visual, positioning, architecture, rules, products, library (approved language, stories, decision rights). Each returned its files plus a report of what it inferred, what conflicted and what was missing.
 4. **Synthesis (1 call).** One call read the seven drafts and their reports, settled overlaps between them, and wrote the first review list from the inferences, conflicts and gaps the lenses reported. Steps 5 and 6 added to it.
@@ -35,7 +35,7 @@ The run took one document in and produced one Draft. It made 11 model calls (Cla
 | Recommended | 7 | 1 | 3 |
 | Optional | 1 | 0 | 0 |
 
-Empty slots are not errors. Some things the source material never states, such as a reading level, are left empty instead of invented. See [`3-codified-brand/.brand/completeness.json`](3-codified-brand/.brand/completeness.json).
+Empty slots are not errors. Some things the source material never states, such as a reading level, are left empty instead of invented. See [`draft-brand/.brand/completeness.json`](draft-brand/.brand/completeness.json).
 
 ## The engine around the run
 

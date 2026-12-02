@@ -7,7 +7,7 @@ date: 2026-12-02
 
 # The served brand
 
-The reviewed Yowie brand ([`4-reviewed-brand/`](../4-reviewed-brand/)) is served over MCP (Model Context Protocol), a standard way for AI tools such as Claude or Cursor to ask a server for context. Connect a tool, and it can read the brand's voice, rules, product facts and approved claims, and check a draft against the rules before handing it to you.
+The reviewed Yowie brand ([`reviewed-brand/`](../reviewed-brand/)) is served over MCP (Model Context Protocol), a standard way for AI tools such as Claude or Cursor to ask a server for context. Connect a tool, and it can read the brand's voice, rules, product facts and approved claims, and check a draft against the rules before handing it to you.
 
 The brand is fictional, and it is `agent_reviewed`: two AI agents reviewed it on the case study owner's behalf, not a person.
 

@@ -7,7 +7,7 @@ date: 2026-12-02
 
 # Review
 
-The machine Draft ([`3-codified-brand/`](../3-codified-brand/)) had 255 open review items. A brand is only served as reviewed once every item has a decision.
+The machine Draft ([`1-codify/draft-brand/`](../../1-codify/draft-brand/)) had 255 open review items. A brand is only served as reviewed once every item has a decision.
 
 ## Who reviewed it
 
@@ -17,9 +17,9 @@ The engine records who decided. Every decision carries `reviewer_kind: agent` an
 
 ## How decisions are recorded
 
-Every decision is in [`decisions.yaml`](decisions.yaml), with its reason. Any open item the file does not name is confirmed as the machine wrote it. An unpublished script copied the untouched Draft, applied every decision through the engine, then ran the checks and compiled. The result is [`4-reviewed-brand/`](../4-reviewed-brand/).
+Every decision is in [`decisions.yaml`](decisions.yaml), with its reason. Any open item the file does not name is confirmed as the machine wrote it. An unpublished script copied the untouched Draft, applied every decision through the engine, then ran the checks and compiled. The result is [`reviewed-brand/`](../reviewed-brand/).
 
-To change the brand, edit `decisions.yaml` and rerun the script. The Draft never changes. [`5-served-brand/check-copy.md`](../5-served-brand/check-copy.md) shows how two severity decisions changed the served answer.
+To change the brand, edit `decisions.yaml` and rerun the script. The Draft never changes. [`served-brand/check-copy.md`](../served-brand/check-copy.md) shows how two severity decisions changed the served answer.
 
 Final checks: 0 open items, 0 lapsed decisions, `brandos verify` 0 findings, `brandos check --strict` passes.
 

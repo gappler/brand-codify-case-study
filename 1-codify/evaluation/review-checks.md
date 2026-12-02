@@ -11,7 +11,7 @@ The published Draft was not modified. Every engine command that writes ran again
 
 ## 1. Review count: 137 against 255
 
-Both are correct at different moments. After repair round 2 the ledger held 137 open items. The pipeline then ran the final sweep, which added 105 items for inferred, low-confidence or unsourced values, and the gap pass, which added 13 items for required or recommended slots that are empty (9) or partly filled (4): 137 + 105 + 13 = 255. (Those counts come from gate output, not published.) The final ledger, [`needs-review.yaml`](../3-codified-brand/.brand/needs-review.yaml), has 255 items, all open: 231 inference, 11 conflict, 13 gap.
+Both are correct at different moments. After repair round 2 the ledger held 137 open items. The pipeline then ran the final sweep, which added 105 items for inferred, low-confidence or unsourced values, and the gap pass, which added 13 items for required or recommended slots that are empty (9) or partly filled (4): 137 + 105 + 13 = 255. (Those counts come from gate output, not published.) The final ledger, [`needs-review.yaml`](../draft-brand/.brand/needs-review.yaml), has 255 items, all open: 231 inference, 11 conflict, 13 gap.
 
 The ledger alone is not the Review workload. `brandos review status` on the untouched Draft reports two blockers: 255 open items and 521 values with no review evidence. A bulk review of every file covers 374 of those 521 values, leaving 147 that need individual decisions. A progress count should therefore count decisions still needed (open items plus values without evidence), not the ledger's 255 or the strict check's 137.
 
