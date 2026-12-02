@@ -1,0 +1,710 @@
+{
+  "schema_version": "0.2.0",
+  "baseline_version": "1.1",
+  "compiled_at": "2026-12-01T01:44:33Z",
+  "summary": {
+    "required": {
+      "filled": 23,
+      "partial": 4,
+      "empty": 7,
+      "n/a": 0
+    },
+    "recommended": {
+      "filled": 7,
+      "partial": 1,
+      "empty": 3,
+      "n/a": 0
+    },
+    "optional": {
+      "filled": 1,
+      "partial": 0,
+      "empty": 0,
+      "n/a": 0
+    }
+  },
+  "slots": [
+    {
+      "slot": "brand.name_usage",
+      "tier": "R",
+      "path": "brand.name.usage",
+      "status": "empty"
+    },
+    {
+      "slot": "brand.name_meaning",
+      "tier": "R",
+      "path": "brand.name.meaning",
+      "status": "empty"
+    },
+    {
+      "slot": "brand.canonical_lines",
+      "tier": "R",
+      "path": "brand.canonical_lines",
+      "status": "partial",
+      "reasons": [
+        "1 entry without positioning_line",
+        "1 entry without preview_line"
+      ]
+    },
+    {
+      "slot": "brand.values",
+      "tier": "REC",
+      "path": "brand.values",
+      "status": "empty"
+    },
+    {
+      "slot": "brand.mission",
+      "tier": "REC",
+      "path": "brand.mission",
+      "status": "empty"
+    },
+    {
+      "slot": "architecture.naming_structure",
+      "tier": "REC",
+      "path": "architecture.lines",
+      "status": "filled"
+    },
+    {
+      "slot": "architecture.capitalization",
+      "tier": "REC",
+      "path": "architecture.naming.capitalization",
+      "status": "filled"
+    },
+    {
+      "slot": "architecture.never_abbreviate",
+      "tier": "REC",
+      "path": "architecture.naming.never_abbreviate",
+      "status": "filled"
+    },
+    {
+      "slot": "positioning.statement",
+      "tier": "R",
+      "path": "positioning.what_it_is",
+      "status": "filled"
+    },
+    {
+      "slot": "positioning.audience",
+      "tier": "R",
+      "path": "positioning.personas",
+      "status": "filled"
+    },
+    {
+      "slot": "positioning.category",
+      "tier": "R",
+      "path": "positioning.category",
+      "status": "filled"
+    },
+    {
+      "slot": "positioning.differentiators",
+      "tier": "R",
+      "path": "positioning.differentiators",
+      "status": "filled"
+    },
+    {
+      "slot": "positioning.competitors",
+      "tier": "OPT",
+      "path": "positioning.competitors",
+      "status": "filled"
+    },
+    {
+      "slot": "positions.perspectives",
+      "tier": "REC",
+      "path": "positions.positions",
+      "status": "partial",
+      "reasons": [
+        "11 entries without owner",
+        "11 entries without date"
+      ]
+    },
+    {
+      "slot": "voice.preferred_words",
+      "tier": "R",
+      "path": "voice.vocabulary.reach_for",
+      "status": "filled"
+    },
+    {
+      "slot": "voice.banned_words",
+      "tier": "R",
+      "path": "voice.vocabulary.refuse",
+      "status": "filled"
+    },
+    {
+      "slot": "voice.sentence_length",
+      "tier": "R",
+      "path": "voice.data_points.sentence_length",
+      "status": "filled"
+    },
+    {
+      "slot": "voice.reading_level",
+      "tier": "R",
+      "path": "voice.data_points.reading_level",
+      "status": "empty"
+    },
+    {
+      "slot": "voice.person",
+      "tier": "R",
+      "path": "voice.data_points.person",
+      "status": "empty"
+    },
+    {
+      "slot": "voice.punctuation",
+      "tier": "R",
+      "path": "voice.data_points.punctuation",
+      "status": "filled"
+    },
+    {
+      "slot": "voice.formatting",
+      "tier": "R",
+      "path": "voice.data_points.formatting",
+      "status": "filled"
+    },
+    {
+      "slot": "voice.style_guide",
+      "tier": "R",
+      "path": "voice.data_points.style_guide",
+      "status": "empty"
+    },
+    {
+      "slot": "voice.exemplars",
+      "tier": "R",
+      "path": "voice.exemplars",
+      "status": "filled"
+    },
+    {
+      "slot": "voice.register_splits",
+      "tier": "REC",
+      "path": "voice.register.splits",
+      "status": "filled"
+    },
+    {
+      "slot": "voice.channel_variations",
+      "tier": "REC",
+      "path": "voice.register.channels",
+      "status": "empty"
+    },
+    {
+      "slot": "visual.palette",
+      "tier": "R",
+      "path": "visual.colors",
+      "status": "filled"
+    },
+    {
+      "slot": "visual.typefaces",
+      "tier": "R",
+      "path": "visual.type",
+      "status": "partial",
+      "reasons": [
+        "2 entries without weights",
+        "1 entry without character"
+      ]
+    },
+    {
+      "slot": "visual.logo_usage",
+      "tier": "R",
+      "path": "visual.logo",
+      "status": "filled"
+    },
+    {
+      "slot": "visual.spacing",
+      "tier": "R",
+      "path": "visual.spacing",
+      "status": "filled"
+    },
+    {
+      "slot": "visual.imagery",
+      "tier": "R",
+      "path": "visual.imagery",
+      "status": "filled"
+    },
+    {
+      "slot": "visual.iconography",
+      "tier": "R",
+      "path": "visual.iconography",
+      "status": "empty"
+    },
+    {
+      "slot": "products.list",
+      "tier": "R",
+      "path": "products.products",
+      "status": "partial",
+      "reasons": [
+        "8 entries without status"
+      ]
+    },
+    {
+      "slot": "products.facts",
+      "tier": "R",
+      "path": "products.products",
+      "status": "filled"
+    },
+    {
+      "slot": "products.prices",
+      "tier": "R",
+      "path": "products.products",
+      "status": "filled"
+    },
+    {
+      "slot": "products.claims",
+      "tier": "R",
+      "path": [
+        "products.claims",
+        "products.products[*].claims"
+      ],
+      "status": "partial",
+      "reasons": [
+        "8 entries without conditions"
+      ]
+    },
+    {
+      "slot": "approved_language.boilerplate",
+      "tier": "R",
+      "path": "approved_language.blocks",
+      "status": "empty"
+    },
+    {
+      "slot": "approved_language.legal",
+      "tier": "R",
+      "path": "approved_language.blocks",
+      "status": "filled"
+    },
+    {
+      "slot": "approved_language.attributions",
+      "tier": "R",
+      "path": "approved_language.blocks",
+      "status": "filled"
+    },
+    {
+      "slot": "approved_language.passages",
+      "tier": "REC",
+      "path": "approved_language.blocks",
+      "status": "filled"
+    },
+    {
+      "slot": "stories.library",
+      "tier": "REC",
+      "path": "stories",
+      "status": "filled"
+    },
+    {
+      "slot": "rules.never_say",
+      "tier": "R",
+      "path": "rules.never_say",
+      "status": "filled"
+    },
+    {
+      "slot": "rules.claim_conditions",
+      "tier": "R",
+      "path": "rules.claims",
+      "status": "filled"
+    },
+    {
+      "slot": "rules.formatting",
+      "tier": "R",
+      "path": "rules.formatting",
+      "status": "filled"
+    },
+    {
+      "slot": "rules.conditional",
+      "tier": "REC",
+      "path": "rules.conditional_say",
+      "status": "filled"
+    },
+    {
+      "slot": "decision_rights.owners",
+      "tier": "R",
+      "path": "decision_rights.classes",
+      "status": "filled"
+    },
+    {
+      "slot": "needs_review.ledger",
+      "tier": "R",
+      "path": "needs_review",
+      "status": "filled"
+    }
+  ],
+  "coverage_gaps": [],
+  "revisions": {
+    "source": "sha256:062f1d31f31b5f4380de2f88399eb23a1c4511f00eee68842c30b3b73f0af49b",
+    "review": "sha256:f9a232349f5afa42a2c2525ad3a1b53f315239f39d6c79d791def92d180519cc"
+  },
+  "unknown_fields": [],
+  "ledger": {
+    "valid": true,
+    "findings": [],
+    "lapsed": [],
+    "open_items": 255,
+    "open_item_ids": [
+      "brand-book-citation-convention",
+      "car-camper-ice-wording-conflict",
+      "exemplars-selection",
+      "reading-level-gap",
+      "person-gap",
+      "style-guide-gap",
+      "channel-variations-gap",
+      "messaging-candidates",
+      "reach-for-rule-missing",
+      "refuse-grouping",
+      "brand-tax-conditional-placement",
+      "guideline-example-limit-scope",
+      "off-voice-general-line-break",
+      "units-lb-vs-lbs",
+      "archivo-roles",
+      "plex-mono-use",
+      "archivo-usage-joined",
+      "typefaces-gap-archivo-weights",
+      "typefaces-gap-plex-weights",
+      "typefaces-gap-plex-character",
+      "iconography-gap",
+      "spacing-scope",
+      "imagery-studio-exception-scope",
+      "logo-files-unread",
+      "color-usage-field",
+      "packaging-retail-standards-missing",
+      "car-camper-register-conflict",
+      "backcountry-assumed-knowledge",
+      "car-camper-assumed-knowledge",
+      "non-audience-persona-entry",
+      "differentiators-selected",
+      "halvorne-competitor-naming",
+      "category-channels-unplaced",
+      "campaign-audience-not-merged",
+      "naming-basecamp-reuse",
+      "short-form-product-names",
+      "foldout-name-shape",
+      "tents-audience-scope",
+      "line-for-basis",
+      "structure-type-label",
+      "program-names-scope",
+      "rules-severity-default-never-say",
+      "rules-severity-default-conditional",
+      "rules-severity-default-formatting",
+      "rules-severity-default-claims",
+      "rules-severity-default-visual",
+      "keeps-ice-five-days-conflict",
+      "last-pack-headline",
+      "bear-proof-live-copy",
+      "retired-tagline-live",
+      "exclamation-findings",
+      "halvorne-faq",
+      "brand-tax-number-faq",
+      "eco-friendly-email",
+      "lightweight-live",
+      "gift-drop-event-false-positives",
+      "best-false-positives",
+      "the-35-matching",
+      "pack-line-case",
+      "fake-urgency-findings",
+      "warranty-open-question",
+      "units-line-sheet",
+      "route-discounts",
+      "route-dealer-map",
+      "route-lifestyle-staging",
+      "route-imagery-people",
+      "route-sienna",
+      "route-logo-busy-photo",
+      "wording-sienna",
+      "wording-gold",
+      "wording-type-roles",
+      "wording-logo-busy-photo",
+      "wording-logo-distortion",
+      "wording-warranty",
+      "wording-brand-tax",
+      "wording-test-claim-forms",
+      "wording-gift-drop-event",
+      "discount-naming-brand-tax-refund",
+      "ice-retention-rule-conflict",
+      "status-missing-yp-bc45",
+      "status-missing-yp-rl22",
+      "status-missing-yt-ll2p",
+      "status-missing-yt-bc4p",
+      "status-missing-yb-db30",
+      "status-missing-yb-br00",
+      "status-missing-yc-sl35",
+      "status-missing-yc-fo",
+      "basecamp-45l-price-conflict",
+      "ridgeline-22l-weight-conflict",
+      "slab-35qt-bear-proof-conflict",
+      "slab-bear-resistant-conditions-joined",
+      "slab-35qt-marcus-best",
+      "foldout-ice-temperature",
+      "coolers-design-test-repair-scope",
+      "currency-yp-bc45",
+      "currency-yp-rl22",
+      "currency-yt-ll2p",
+      "currency-yt-bc4p",
+      "currency-yb-db30",
+      "currency-yb-br00",
+      "currency-yc-sl35",
+      "currency-yc-fo",
+      "conditions-basecamp-45l-real-weight",
+      "conditions-basecamp-45l-priya-n",
+      "conditions-slab-35qt-sit-stand",
+      "conditions-slab-35qt-helen-r",
+      "conditions-free-shipping-150",
+      "conditions-same-day-shipping",
+      "conditions-free-return-shipping-2026",
+      "warranty-guaranteed-for-life",
+      "dealer-only-data",
+      "repair-cost-table",
+      "line-sheet-ligatures",
+      "line-sheet-pdf-line-breaks",
+      "product-copy-not-kept-as-claims",
+      "promotions-as-of",
+      "slab-ice-claim-conditions-conflict",
+      "foldout-ice-conditions-conflict",
+      "post-b-built-in-missoula",
+      "origin-founding-year",
+      "about-passage-founding-year",
+      "about-passage-repair-scope",
+      "brand-tax-passage-price",
+      "faq-where-made-repair-scope",
+      "warranty-wording-open-question",
+      "dealer-permission-vs-rule-breaking-copy",
+      "positions-selection",
+      "decision-rights-voice-visual-gap",
+      "brand-contact-scope",
+      "claims-owner-name",
+      "boilerplate-gap",
+      "origin-tags",
+      "tagline-story-classification",
+      "priya-case-tags",
+      "marcus-case-tags",
+      "helen-case-tags",
+      "why-a-slab-comparison",
+      "approved-language-blocks-legal-site-footer-terms-1",
+      "approved-language-blocks-legal-site-footer-terms-2",
+      "approved-language-blocks-legal-site-copyright-us-1",
+      "approved-language-blocks-legal-brand-tax-refund--1",
+      "approved-language-blocks-legal-brand-tax-refund--2",
+      "approved-language-blocks-attribution-company-sig-1",
+      "approved-language-blocks-attribution-priya-n-bas-1",
+      "approved-language-blocks-attribution-priya-n-bas-2",
+      "approved-language-blocks-attribution-marcus-t-sl-1",
+      "approved-language-blocks-attribution-marcus-t-sl-2",
+      "approved-language-blocks-attribution-helen-r-sla-1",
+      "approved-language-blocks-attribution-helen-r-sla-2",
+      "approved-language-blocks-passage-home-hero-may-r-1",
+      "approved-language-blocks-passage-how-we-test-may-1",
+      "approved-language-blocks-passage-brand-tax-may-r-1",
+      "approved-language-blocks-passage-what-we-wont-do-1",
+      "approved-language-blocks-passage-about-yowie-may-1",
+      "approved-language-blocks-passage-press-contact-m-1",
+      "approved-language-blocks-passage-fix-it-first-ma-1",
+      "approved-language-blocks-passage-whats-covered-m-1",
+      "approved-language-blocks-passage-free-return-shi-1",
+      "approved-language-blocks-passage-cooler-parts-ma-1",
+      "approved-language-blocks-passage-packs-intro-may-1",
+      "approved-language-blocks-passage-not-ultralight--1",
+      "approved-language-blocks-passage-faq-shipping-ma-1",
+      "approved-language-blocks-passage-faq-returns-may-1",
+      "approved-language-blocks-passage-faq-bear-resist-1",
+      "approved-language-blocks-passage-faq-ridgeline-o-1",
+      "approved-language-blocks-passage-faq-marketplace-1",
+      "approved-language-blocks-passage-faq-where-made--1",
+      "approved-language-blocks-passage-faq-discounts-m-1",
+      "approved-language-blocks-passage-why-a-slab-usag-1",
+      "positioning-personas-who-we-don-t-write-for-assu-1",
+      "rules-never-say-0-severity-1",
+      "rules-never-say-1-severity-1",
+      "rules-never-say-bear-proof-severity-1",
+      "rules-never-say-committed-to-sustainable-gear-se-1",
+      "rules-never-say-the-last-pack-you-ll-ever-buy-se-1",
+      "rules-never-say-the-35-severity-1",
+      "rules-never-say-yowie-packs-severity-1",
+      "rules-never-say-the-pack-line-severity-1",
+      "rules-never-say-keeps-ice-five-days-severity-1",
+      "rules-never-say-pay-for-the-gear-not-the-logo-se-1",
+      "rules-conditional-say-0-severity-1",
+      "rules-conditional-say-lightweight-severity-1",
+      "rules-conditional-say-waterproof-severity-1",
+      "rules-conditional-say-bear-resistant-severity-1",
+      "rules-conditional-say-lifetime-guarantee-severit-1",
+      "rules-conditional-say-only-a-few-left-severity-1",
+      "rules-conditional-say-6-severity-1",
+      "rules-formatting-numerals-severity-1",
+      "rules-formatting-units-severity-1",
+      "rules-formatting-sentence-case-headlines-severit-1",
+      "rules-formatting-product-names-keep-size-severit-1",
+      "rules-claims-every-number-tested-severity-1",
+      "rules-claims-no-untestable-claim-severity-1",
+      "rules-claims-test-claim-forms-severity-1",
+      "rules-claims-no-superlatives-without-evidence-se-1",
+      "rules-claims-no-naming-competitors-severity-1",
+      "rules-claims-brand-tax-no-number-severity-1",
+      "rules-claims-ice-retention-temperature-severity-1",
+      "rules-claims-ice-retention-test-link-severity-1",
+      "rules-claims-bear-resistant-igbc-severity-1",
+      "rules-claims-warranty-wording-severity-1",
+      "rules-claims-no-fake-urgency-severity-1",
+      "rules-claims-discounts-called-discounts-severity-1",
+      "rules-claims-no-paid-athletes-severity-1",
+      "rules-claims-dealer-no-own-claims-severity-1",
+      "rules-claims-dealer-advertised-price-severity-1",
+      "rules-visual-rules-no-lifestyle-staging-severity-1",
+      "rules-visual-rules-imagery-people-and-settings-s-1",
+      "rules-visual-rules-sienna-never-large-areas-seve-1",
+      "rules-visual-rules-gold-ratings-only-severity-1",
+      "rules-visual-rules-type-roles-severity-1",
+      "rules-visual-rules-archivo-two-weights-severity-1",
+      "rules-visual-rules-wordmark-colors-severity-1",
+      "rules-visual-rules-logo-clear-space-severity-1",
+      "rules-visual-rules-logo-min-width-severity-1",
+      "rules-visual-rules-logo-never-busy-photo-severit-1",
+      "rules-visual-rules-logo-no-distortion-severity-1",
+      "rules-visual-rules-no-slogans-on-product-severit-1",
+      "visual-type-0-use-1",
+      "visual-type-0-roles-1",
+      "visual-type-1-use-1",
+      "voice-guidelines-on-voice-general-scope-1",
+      "voice-guidelines-off-voice-general-scope-1",
+      "voice-guidelines-on-voice-plainspoken-scope-1",
+      "voice-guidelines-off-voice-plainspoken-scope-1",
+      "voice-guidelines-on-voice-confident-scope-1",
+      "voice-guidelines-off-voice-confident-scope-1",
+      "voice-guidelines-on-voice-restrained-scope-1",
+      "voice-guidelines-off-voice-restrained-scope-1",
+      "voice-guidelines-on-voice-email-subject-scope-1",
+      "voice-guidelines-off-voice-email-subject-scope-1",
+      "voice-guidelines-in-use-backcountry-product-page-1",
+      "voice-guidelines-in-use-car-camper-product-page--1",
+      "voice-guidelines-discounts-called-discounts-scop-1",
+      "voice-guidelines-conditional-sustainable-yes-sco-1",
+      "voice-guidelines-conditional-sustainable-no-scop-1",
+      "voice-guidelines-conditional-lightweight-yes-sco-1",
+      "voice-guidelines-conditional-lightweight-no-scop-1",
+      "voice-guidelines-conditional-waterproof-yes-scop-1",
+      "voice-guidelines-conditional-waterproof-no-scope-1",
+      "voice-guidelines-conditional-bear-resistant-yes--1",
+      "voice-guidelines-conditional-bear-resistant-no-s-1",
+      "brand-name-usage-1",
+      "brand-name-meaning-1",
+      "brand-canonical-lines-1",
+      "brand-values-1",
+      "brand-mission-1",
+      "positions-perspectives-1",
+      "voice-reading-level-1",
+      "voice-person-1",
+      "voice-style-guide-1",
+      "voice-channel-variations-1",
+      "visual-typefaces-1",
+      "products-list-1",
+      "approved-language-boilerplate-1"
+    ],
+    "current_items": 255,
+    "backed_paths": [],
+    "bulk_reviewed": {},
+    "deferred": [],
+    "flagged": [
+      {
+        "path": "voice.register.splits[car-camper].guidance",
+        "item": "car-camper-ice-wording-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "Brand book 'Who it's for' tells car-camper copy to write \"keeps ice five days,\" not \"3-inch pressure-injected insulation.\" Brand book 'Claims and testing' (Cooler claims, new in v2.1) says: Any ice-retention figure states its temperature. Write \"5+ days of ice at 90°F,\" not \"keeps ice five days.\" Both are in v2.1 and both govern cooler copy, so they cannot both hold for the phrase \"keeps ice five days.\" The v2.1 claim rule is newer and more specific. The register guidance is kept verbatim. Published copy uses the disputed form (Slab 35QT page: \"Keeps ice five days\"; Ice Week email: \"The Slab keeps ice five days.\"). Decide whether the register example should be read as \"5+ days of ice at 90°F.\" The same conflict is flagged at positioning.personas[The car-camper].register, rules.never_say[keeps ice five days], rules.claims[ice-retention-temperature] and the two cooler claim conditions."
+      },
+      {
+        "path": "positioning.personas[The car-camper].register",
+        "item": "car-camper-register-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "The car-camper register example says to write \"keeps ice five days\". Claims and testing, Cooler claims (new in v2.1), says: \"Any ice-retention figure states its temperature. Write '5+ days of ice at 90°F,' not 'keeps ice five days.'\" Both are in brand book v2.1 and cannot both guide the same cooler copy. The register is kept verbatim. Drafting guidance until a person decides: translate specs into outcomes, but any ice-retention figure must state its temperature (\"5+ days of ice at 90°F\"). The book also limits its own examples: \"The examples in this book show how to write a fact. They are not the fact.\""
+      },
+      {
+        "path": "positioning.competitors[#0]",
+        "item": "halvorne-competitor-naming",
+        "kind": "inference",
+        "priority": "high",
+        "issue": "Halvorne is named only in the website FAQ answer 'How does Yowie compare with Halvorne?'. That answer names a competitor in customer-facing copy and attributes 'most of that difference' (about $120) to brand tax. Brand book Boundaries says 'No naming competitors, even when it's true. Even when a customer asks.' The Four principles say 'never by naming a competitor', and The brand tax says 'We never put a number on another company's brand tax, because we can't measure it.' Kept as a factual competitor entry; do not reuse the comparison or the name in copy. The '$120 more' figure also depends on which Basecamp 45L price applies ($385 on the site, $395 MSRP from 1 August 2026 on the FW26 line sheet)."
+      },
+      {
+        "path": "rules.never_say[keeps ice five days]",
+        "item": "keeps-ice-five-days-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "Two parts of the brand book disagree. Claims and testing (cooler claims, new in v2.1) says: Write '5+ days of ice at 90°F,' not 'keeps ice five days.' Who it's for (car-camper) gives 'keeps ice five days' as the model way to translate specs into outcomes. The live Slab 35QT page ('Keeps ice five days') and the June 2026 Ice Week email ('The Slab keeps ice five days') use the banned form. The ban is kept as the newer v2.1 rule. The car-camper example needs correcting or the ban needs scoping."
+      },
+      {
+        "path": "rules.claims[ice-retention-temperature]",
+        "item": "ice-retention-rule-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "This rule ('Write \"5+ days of ice at 90°F,\" not \"keeps ice five days.\"', Claims and testing, v2.1) and the car-camper register in Who it's for ('Translate specs into outcomes: \"keeps ice five days,\"') give opposite instructions for the same cooler copy in the same book version. See car-camper-ice-wording-conflict. Published copy (Slab 35QT page, Ice Week email) uses the form this rule bans."
+      },
+      {
+        "path": "products.products[YP-BC45].price",
+        "item": "basecamp-45l-price-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "The line sheet sets Basecamp 45L MSRP at $395 from 1 August 2026 ('MSRP moves from $385 to $395 on 1 August 2026 (Cordura cost increase)'). The Packs page and homepage, which run the September 2026 Brand Tax Refund, still show $385 ('The Basecamp 45L is $385 because that's what it costs to build it well'). The 14 August brief uses $385 and a sale price of $308. The brand book 'In use' example shows $385, but the book says its examples are not the fact. Stored $395 because the line sheet is the stated current source ('if a spec here differs from older material, use this sheet'; 'If the book and the current line sheet disagree on a fact, the line sheet wins'). Confirm whether the direct price differs from MSRP or whether the site is out of date. The September sale price follows from whichever is correct."
+      },
+      {
+        "path": "products.products[YP-RL22].facts.weight",
+        "item": "ridgeline-22l-weight-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "The line sheet gives '1 lb 6 oz' and says 'Weight up 2 oz to 1 lb 6 oz with the belt on.' The Packs page, which runs the September promotion, gives 'Weight 1 lb 4 oz'. Kept the line sheet value. Confirm the page shows the pre-FW26 weight and needs an update."
+      },
+      {
+        "path": "products.products[YC-SL35].claims[slab-35qt-marcus-t]",
+        "item": "slab-35qt-marcus-best",
+        "kind": "inference",
+        "priority": "high",
+        "issue": "This customer quote ('Best cooler I've owned. Still had ice on day six at the lake.') is published on the homepage and the Slab page. It contains 'best', which the brand book refuses: '\"Best\" is a word Yowie never uses' and 'These are always out. Evidence does not bring them back.' It also gives an ice result ('day six') with no temperature, against 'Any ice-retention figure states its temperature.' Kept as a customer result attributed to one verified buyer. No condition is stated. Decide whether this quote stays approved and under what condition."
+      },
+      {
+        "path": "products.products[YC-FO].claims[foldout-ice-retention]",
+        "item": "foldout-ice-temperature",
+        "kind": "inference",
+        "priority": "high",
+        "issue": "The source states the Foldout figure as '24-hr ice (YT-C3)' (line sheet) and '24-hour ice' (Slab page, Ice Week email), with no temperature. The brand book requires 'Any ice-retention figure states its temperature.' YT-C3 runs at 90°F, so '24 hours of ice at 90°F' may be the compliant form, but no source writes it that way. Confirm the approved wording."
+      },
+      {
+        "path": "products.products[YC-SL35].claims[slab-35qt-ice-retention].conditions",
+        "item": "slab-ice-claim-conditions-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "These conditions carry the v2.1 cooler rule 'Write \"5+ days of ice at 90°F,\" not \"keeps ice five days.\"', which the car-camper register in Who it's for contradicts ('Translate specs into outcomes: \"keeps ice five days,\"'). The Slab page itself says 'Keeps ice five days'. See car-camper-ice-wording-conflict."
+      },
+      {
+        "path": "products.products[YC-FO].claims[foldout-ice-retention].conditions",
+        "item": "foldout-ice-conditions-conflict",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "These conditions carry the same v2.1 cooler rule ('not \"keeps ice five days.\"') that the car-camper register example contradicts. See car-camper-ice-wording-conflict. Synthesis also copied 'On a product page, link the figure to the YT-C3 test note.' onto this claim, reading 'the figure' as any ice-retention figure; confirm."
+      },
+      {
+        "path": "stories[origin]",
+        "item": "origin-founding-year",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "Founding year. Brand book \"Where Yowie comes from\": \"Yowie started in 2019 in a rented garage in Missoula, Montana.\" About page: \"Yowie started in 2018 in a garage in Missoula, Montana\". Both sources are current. The brand book version is kept in the story. Which year is correct?"
+      },
+      {
+        "path": "approved_language.blocks[passage-about-yowie].text",
+        "item": "about-passage-founding-year",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "Founding year. The About page passage says \"Yowie started in 2018\"; the brand book says \"Yowie started in 2019 in a rented garage\". Kept verbatim pending a decision."
+      },
+      {
+        "path": "approved_language.blocks[passage-brand-tax].text",
+        "item": "brand-tax-passage-price",
+        "kind": "conflict",
+        "priority": "high",
+        "issue": "The home page passage says \"The Basecamp 45L is $385\". The page runs during the September 2026 Brand Tax Refund banner. The FW26 dealer line sheet says \"MSRP moves from $385 to $395 on 1 August 2026 (Cordura cost increase).\" The brand book: \"If the book and the current line sheet disagree on a fact, the line sheet wins.\" The passage is kept verbatim. Should the passage be updated on the site, or removed from approved language?"
+      },
+      {
+        "path": "decision_rights.classes",
+        "item": "decision-rights-voice-visual-gap",
+        "kind": "inference",
+        "priority": "high",
+        "issue": "The source names owners only for the brand lead, product (specs and claims) and counsel (legal). Three classes are now added as inferences so existing routes resolve: (1) voice, owner_role brand lead, from \"Questions about the brand go to the brand lead\" and \"If you are not sure who owns a question, ask the brand lead\" (the brief also shows J. Ferris rejecting H5 as \"off voice\"); (2) visual, owner_role brand lead, from \"Full visual standards ... are maintained by our design studio, Fernwick Studio. Ask the brand lead for access.\"; (3) pricing, owner_role product, from the brief's \"Do we extend the offer to dealers in October? Product to decide.\" Each class's `covers` text is verbatim; the class and owner_role are inferred. Routes that depend on them: rules.visual_rules (no-lifestyle-staging, imagery-people-and-settings, sienna-never-large-areas, logo-never-busy-photo), rules.claims (discounts-called-discounts, dealer-advertised-price), and review items routed to voice, visual and pricing. Confirm or correct each owner."
+      }
+    ],
+    "attribution": {
+      "human_decisions": 0,
+      "agent_decisions": 0,
+      "agent_record_ids": [],
+      "delegated_by": []
+    }
+  }
+}

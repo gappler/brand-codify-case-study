@@ -1,0 +1,46 @@
+---
+version: "0.1"
+last_updated: 2026-11-03
+---
+schema_version: 0.2.0
+classes:
+  - class: brand
+    owner_role: "brand lead"
+    owner: "Jo Ferris"
+    contact: "brand@yowie.example"
+    covers: "Questions about the brand go to the brand lead. If you are not sure who owns a question, ask the brand lead. Agencies send every piece to the brand lead before it runs, including social posts. If the book and the current line sheet disagree on a fact, the line sheet wins. If the book and a campaign disagree on a rule, the book wins. Tell the brand lead either way."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+    field_prov:
+      owner: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf; brand-book, Source file: yowie-brand-tax-refund-brief-v3.docx", conf: high, basis: verbatim }
+      contact: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: medium, basis: inferred }
+
+  - class: claims
+    owner_role: "product"
+    covers: "Specs and claims are signed off by product."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+
+  - class: legal
+    owner_role: "counsel"
+    covers: "Anything legal goes to counsel."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+
+  - class: voice
+    owner_role: "brand lead"
+    covers: "Questions about the brand go to the brand lead. If you are not sure who owns a question, ask the brand lead."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: medium, basis: inferred }
+    field_prov:
+      covers: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+
+  - class: visual
+    owner_role: "brand lead"
+    covers: "Full visual standards (grid, iconography, packaging and retail fixtures) are maintained by our design studio, Fernwick Studio. Ask the brand lead for access."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity", conf: medium, basis: inferred }
+    field_prov:
+      covers: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity", conf: high, basis: verbatim }
+
+  - class: pricing
+    owner_role: "product"
+    covers: "Do we extend the offer to dealers in October? Product to decide."
+    prov: { src: "brand-book, Source file: yowie-brand-tax-refund-brief-v3.docx", conf: medium, basis: inferred }
+    field_prov:
+      covers: { src: "brand-book, Source file: yowie-brand-tax-refund-brief-v3.docx", conf: high, basis: verbatim }

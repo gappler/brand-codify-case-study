@@ -1,0 +1,437 @@
+---
+version: 0.1.0
+last_updated: 2026-11-03
+---
+schema_version: 0.2.0
+
+never_say:
+  - words: [revolutionary, game-changing, epic, passionate, journey, curated, best, ultimate, perfect]
+    kind: refuse
+    severity: soft
+    reason: "These are always out. Evidence does not bring them back."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary; Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - words: [we believe, we strive]
+    kind: voice
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: bear-proof
+    kind: claim
+    severity: soft
+    reason: "Nothing is bear-proof."
+    instead: "IGBC-certified bear-resistant with two padlocks."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+    field_prov:
+      instead: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: committed to sustainable gear
+    kind: claim
+    severity: soft
+    reason: "Sustainability is a fact, not a flag. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    instead: "Recycled nylon shell"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: "the last pack you'll ever buy"
+    kind: claim
+    severity: soft
+    reason: "Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: the 35
+    kind: naming
+    severity: soft
+    reason: "Product names keep their size or rating."
+    instead: "Slab 35QT"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: Yowie Packs
+    kind: naming
+    severity: soft
+    case_sensitive: true
+    reason: "There are no sub-brands and no collections. A line is a category, not a brand."
+    instead: "Yowie packs"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: the Pack line
+    kind: naming
+    severity: soft
+    reason: "There are no sub-brands and no collections. A line is a category, not a brand."
+    instead: "Yowie packs"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: keeps ice five days
+    kind: claim
+    severity: soft
+    reason: "Any ice-retention figure states its temperature. Example limit: The examples in this book show how to write a fact. They are not the fact."
+    instead: "5+ days of ice at 90°F"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: "Pay for the gear, not the logo"
+    kind: retired tagline
+    severity: soft
+    reason: "It read as a discount brand, and we are not one."
+    instead: "Built for the job. Sold without a story."
+    prov: { src: "Yowie Brand Book v2.1 PDF, What changed in version 2", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+conditional_say:
+  - words: [sustainable, eco-friendly]
+    condition: "paired with a specific, checkable fact"
+    severity: soft
+    reason: "Sustainability is a fact, not a flag. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    instead: "Recycled nylon shell."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: high, basis: verbatim }
+    field_prov:
+      reason: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: lightweight
+    condition: "paired with the weight, in the same sentence"
+    severity: soft
+    reason: "Example limit: The examples in this book show how to write a fact. They are not the fact."
+    instead: "Lightweight at 1 lb 6 oz."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: high, basis: verbatim }
+    field_prov:
+      reason: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: waterproof
+    condition: "paired with the hydrostatic rating in mm"
+    severity: soft
+    reason: "Example limit: The examples in this book show how to write a fact. They are not the fact."
+    instead: "Waterproof fly, rated to 3000mm."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: high, basis: verbatim }
+    field_prov:
+      reason: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: bear-resistant
+    condition: "the certification is named (IGBC)"
+    severity: soft
+    instead: "IGBC-certified bear-resistant with two padlocks."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 05 Vocabulary", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: lifetime guarantee
+    condition: 'Never "lifetime guarantee" on its own.'
+    severity: soft
+    reason: "Every Yowie product is guaranteed against defects in materials and workmanship for its life. Damage from use is repaired at cost through Fix It First."
+    instead: "Guaranteed against defects for the life of the product."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - word: only a few left
+    condition: "the stock count is real and shown"
+    severity: soft
+    reason: "No fake urgency. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - words: [gift, drop, event]
+    condition: 'Never as the name for a discount. We don''t call a discount a "gift," a "drop" or an "event."'
+    severity: soft
+    reason: "Discounts are called discounts. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    instead: "discount"
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+    field_prov:
+      condition: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+formatting:
+  - id: no-exclamation-points
+    rule: "No exclamation points."
+    severity: hard
+    reason: "Scope: It applies to headlines, social posts, email subject lines and packaging. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+
+  - id: numerals
+    rule: "Numbers as numerals, always: 4 lbs 2 oz, not four pounds two ounces."
+    severity: soft
+    reason: "Example limit: The examples in this book show how to write a fact. They are not the fact."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      reason: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: units
+    rule: "Units: lbs and oz for weight, °F for temperature, L for pack volume, QT for cooler volume, D for denier, mm for waterproof rating."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: sentence-case-headlines
+    rule: "Sentence case for headlines. No title case."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: product-names-keep-size
+    rule: 'Product names keep their size or rating: Slab 35QT, Dirtbag 30°F. Never "the 35."'
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+claims:
+  - id: every-number-tested
+    rule: "Every number in our copy comes from a test we ran or a certification we hold. If a number isn't in the current product data, it doesn't go in the copy."
+    severity: soft
+    reason: "Scope: Product facts (prices, specs, weights, ratings) live in the current dealer line sheet and the product data behind yowie.example, not in this book. The examples in this book show how to write a fact. They are not the fact. If the book and the current line sheet disagree on a fact, the line sheet wins. Line sheet: Specs on this sheet are the current source; if a spec here differs from older material, use this sheet."
+    route_to: claims
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+    field_prov:
+      reason: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing; Yowie Brand Book v2.1 PDF, 11 Working with us; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: no-untestable-claim
+    rule: 'No claim it can''t test. "Rated to 45 lbs" ships. "The last pack you''ll ever buy" doesn''t.'
+    severity: soft
+    reason: "Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't. Example limit: The examples in this book show how to write a fact. They are not the fact."
+    route_to: claims
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 02 Positioning; brand-book, Source file: website/about.html", conf: high, basis: verbatim }
+    field_prov:
+      reason: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: test-claim-forms
+    rule: 'Write tested figures the way the How we test table shows: pack load rating (Loaded to 1.5x the rating, 200 drop cycles on the Missoula rig) "Rated to 45 lbs."; bag temperature (Comfort and limit ratings to ISO 23537) "Comfort 30°F / limit 19°F."; fly waterproofing (Hydrostatic head, in mm) "Fly rated to 3000mm."; cooler ice retention (Test YT-C3: 90°F chamber, 2:1 ice to contents by weight, lid closed, measured until 50% of the ice is gone) "5+ days of ice at 90°F."'
+    severity: soft
+    reason: "Example limit: The examples in this book show how to write a fact. They are not the fact."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: no-superlatives-without-evidence
+    rule: "No superlatives without evidence."
+    severity: soft
+    route_to: claims
+    prov: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+    field_prov:
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: no-naming-competitors
+    rule: "No naming competitors, even when it's true. Even when a customer asks."
+    severity: soft
+    reason: "The gear is the argument. We compare on price and on the brand tax, never by naming a competitor. Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 02 Positioning, Four principles", conf: high, basis: verbatim }
+    field_prov:
+      reason: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, Four principles; Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: brand-tax-no-number
+    rule: "We never put a number on another company's brand tax."
+    severity: soft
+    reason: 'Because we can''t measure it. Scope: "Brand tax" is our name for the part of a price that pays for the logo, the sponsored athletes and the campaign. We use the phrase in copy.'
+    route_to: claims
+    prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, The brand tax", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, The brand tax", conf: high, basis: inferred }
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: ice-retention-temperature
+    rule: 'Any ice-retention figure states its temperature. Write "5+ days of ice at 90°F," not "keeps ice five days."'
+    severity: soft
+    reason: "Example limit: The examples in this book show how to write a fact. They are not the fact."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: ice-retention-test-link
+    rule: "On a product page, link the figure to the YT-C3 test note."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: bear-resistant-igbc
+    rule: "Bear-resistant claims name IGBC and say that the certification requires two padlocks."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: warranty-wording
+    rule: 'Write the warranty the way it is: "Guaranteed against defects for the life of the product." Never "lifetime guarantee" on its own.'
+    severity: soft
+    reason: "Every Yowie product is guaranteed against defects in materials and workmanship for its life. Damage from use is repaired at cost through Fix It First."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 07 Claims and testing", conf: high, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: no-fake-urgency
+    rule: 'No fake urgency. An offer ends when we say it ends, and we always say the date. No countdown clocks, no "only a few left" unless the stock count is real and shown.'
+    severity: soft
+    reason: "Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: discounts-called-discounts
+    rule: 'Discounts are called discounts. Two a year at most. We don''t call a discount a "gift," a "drop" or an "event."'
+    severity: soft
+    reason: "Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    route_to: pricing
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+    field_prov:
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: medium, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: no-paid-athletes
+    rule: "We won't pay an athlete to say our gear is good."
+    severity: soft
+    prov: { src: "brand-book, Source file: website/about.html", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: dealer-no-own-claims
+    rule: "Dealers may not write their own claims about our gear. Do not write new claims about Yowie gear."
+    severity: soft
+    reason: "Scope: Dealers may use our product photography and the copy on yowie.example as written."
+    route_to: claims
+    prov: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us, Agencies and dealers; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+    field_prov:
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: high, basis: verbatim }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: dealer-advertised-price
+    rule: "Yowie enforces a minimum advertised price (MAP) at MSRP. Dealers may not advertise below MSRP except during Yowie's two sanctioned promotions each year."
+    severity: soft
+    reason: "Scope: FW26 sanctioned promotion: none for dealers. The September Brand Tax Refund runs on yowie.example only."
+    route_to: pricing
+    prov: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
+    field_prov:
+      route_to: { src: "brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: medium, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+visual_rules:
+  - id: no-lifestyle-staging
+    rule: "No lifestyle staging. No sunset shots, no influencers. Gear in field conditions, or nothing."
+    severity: soft
+    reason: "Ranking of the Boundaries rules: Firmer than the voice notes. When in doubt, don't."
+    route_to: visual
+    prov: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries; Yowie Brand Book v2.1 PDF, 08 Visual identity, Imagery", conf: high, basis: verbatim }
+    field_prov:
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: medium, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: imagery-people-and-settings
+    rule: "People appear only when they are using the gear, and their faces are not the subject. No sunsets, no posed summits, no studio sweeps except on product pages."
+    severity: soft
+    route_to: visual
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Imagery", conf: high, basis: verbatim }
+    field_prov:
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: medium, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: sienna-never-large-areas
+    rule: "Sienna (#C2755A): Signal. Prices, offer dates, warnings. Never large areas."
+    severity: soft
+    route_to: visual
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: inferred }
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: medium, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: gold-ratings-only
+    rule: "Gold (#B8A44A): Accent. Ratings and test badges only."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: type-roles
+    rule: "Archivo for names, headings and copy. IBM Plex Mono for specs."
+    severity: soft
+    reason: "IBM Plex Mono for specs, so a fact reads as a fact and a program can check it."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: high, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: archivo-two-weights
+    rule: "Two weights of Archivo at most on one page."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: wordmark-colors
+    rule: "The wordmark appears in Ink on Paper, or Paper on Ink. No other colors."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: logo-clear-space
+    rule: "Clear space on every side equals the height of the peak mark."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: logo-min-width
+    rule: "Minimum width: 18mm in print, 72px on screen."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: logo-never-busy-photo
+    rule: "The logo: never on a busy photograph."
+    severity: soft
+    route_to: visual
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: inferred }
+      route_to: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us", conf: medium, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: logo-no-distortion
+    rule: "The logo: never stretched, outlined or given a shadow."
+    severity: soft
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: verbatim }
+    field_prov:
+      rule: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: inferred }
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }
+
+  - id: no-slogans-on-product
+    rule: "Minimal branding. Small logo, no slogans on the product."
+    severity: soft
+    reason: "Yowie customers don't want to be walking billboards."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 02 Positioning, Four principles; Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo; brand-book, Source file: website/about.html", conf: high, basis: verbatim }
+    field_prov:
+      severity: { src: "default: the source states no severity", conf: medium, basis: inferred }

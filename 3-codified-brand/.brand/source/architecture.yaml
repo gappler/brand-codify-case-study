@@ -1,0 +1,68 @@
+---
+version: 0.1.0
+last_updated: 2026-11-03
+---
+schema_version: 0.2.0
+
+lines:
+  prov: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+  items:
+    - name: Packs
+      for: "Packs, tents and bags are written for the backcountry buyer. Two packs. One for carrying real weight, one for moving fast."
+      members:
+        - Basecamp 45L
+        - Ridgeline 22L
+      field_prov:
+        for: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for; brand-book, Source file: website/packs.html", conf: high, basis: verbatim }
+    - name: Tents
+      for: 'Packs, tents and bags are written for the backcountry buyer. The car-camper: "Coolers and some tents." Which tents is not stated.'
+      members:
+        - Lowline 2P
+        - Basecamp 4P
+      field_prov:
+        for: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for", conf: medium, basis: inferred }
+    - name: Bags
+      for: "Packs, tents and bags are written for the backcountry buyer."
+      members:
+        - Dirtbag 30°F
+        - Burrow 0°F
+      field_prov:
+        for: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for", conf: high, basis: verbatim }
+    - name: Coolers
+      for: "Coolers are written for the car-camper."
+      members:
+        - Slab 35QT
+        - Foldout Soft Cooler
+      field_prov:
+        for: { src: "Yowie Brand Book v2.1 PDF, 03 Who it's for", conf: high, basis: verbatim }
+
+naming:
+  prov: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+  convention: "One plain word, then the size or rating. The word says what the product is like, not what it does. Each name is used once across the range."
+  personality_lives_here: "Humor lives in the product names (the Dirtbag, the Slab), never the copy. The dry humor lives here; the copy around it stays straight."
+  exact_names:
+    - Basecamp 45L
+    - Ridgeline 22L
+    - Lowline 2P
+    - Basecamp 4P
+    - Dirtbag 30°F
+    - Burrow 0°F
+    - Slab 35QT
+    - Foldout Soft Cooler
+  capitalization:
+    - 'A line is a category, not a brand: write "Yowie packs," never "Yowie Packs" or "the Pack line."'
+  never_abbreviate:
+    - 'Product names keep their size or rating: Slab 35QT, Dirtbag 30°F. Never "the 35."'
+  field_prov:
+    convention: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+    personality_lives_here: { src: "Yowie Brand Book v2.1 PDF, 04 Voice; Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+    exact_names: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+    capitalization: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+    never_abbreviate: { src: "Yowie Brand Book v2.1 PDF, 04 Voice", conf: high, basis: verbatim }
+
+structure:
+  type: single-brand
+  note: "One brand, four lines, plain names. There are no sub-brands and no collections. A line is a category, not a brand."
+  prov: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: verbatim }
+  field_prov:
+    type: { src: "Yowie Brand Book v2.1 PDF, 09 Product architecture", conf: high, basis: inferred }

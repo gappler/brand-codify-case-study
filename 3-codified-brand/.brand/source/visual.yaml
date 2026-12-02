@@ -1,0 +1,83 @@
+---
+version: 0.1
+last_updated: 2026-11-03
+---
+schema_version: 0.2.0
+
+colors:
+  - name: Field green
+    hex: "#5E7050"
+    role: "Primary. Headers, buttons, the hangtag."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+  - name: Sienna
+    hex: "#C2755A"
+    role: "Signal. Prices, offer dates, warnings. Never large areas."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+  - name: Gold
+    hex: "#B8A44A"
+    role: "Accent. Ratings and test badges only."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+  - name: Clay
+    hex: "#9A7A6A"
+    role: "Neutral. Secondary text, rules and borders."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+  - name: Ink
+    hex: "#1A1915"
+    role: "Text and the logo."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+  - name: Paper
+    hex: "#F5F2EB"
+    role: "Base. Backgrounds."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Palette", conf: high, basis: verbatim }
+
+type:
+  - family: Archivo
+    use: body
+    roles: [display, body]
+    character: "a functional grotesque"
+    usage: "Archivo, a functional grotesque, for names, headings and copy. Two weights of Archivo at most on one page."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: high, basis: verbatim }
+    field_prov:
+      use: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: medium, basis: inferred }
+      roles: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: medium, basis: inferred }
+  - family: IBM Plex Mono
+    use: spec
+    usage: "IBM Plex Mono for specs, so a fact reads as a fact and a program can check it."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: high, basis: verbatim }
+    field_prov:
+      use: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Type", conf: high, basis: inferred }
+
+logo:
+  wordmark: "The wordmark set tight and small"
+  mark: "a stamped peak-in-a-square mark for the favicon and hangtag"
+  files:
+    - logos/yowie-mark.svg
+    - logos/yowie-wordmark-paper.svg
+    - logos/yowie-wordmark.svg
+  usage:
+    - "The wordmark set tight and small; a stamped peak-in-a-square mark for the favicon and hangtag. Small logo, no slogans, per the brand."
+    - "The wordmark appears in Ink on Paper, or Paper on Ink. No other colors."
+    - "Clear space on every side equals the height of the peak mark."
+    - "Minimum width: 18mm in print, 72px on screen."
+    - "Never on a busy photograph. Never stretched, outlined or given a shadow."
+  prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: verbatim }
+  field_prov:
+    files: { src: "brand-book, Visual files uploaded (not read as text)", conf: high, basis: verbatim }
+
+spacing:
+  - id: logo-clear-space
+    rule: "Clear space on every side equals the height of the peak mark."
+    prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Logo", conf: high, basis: verbatim }
+
+imagery:
+  direction: "Gear in field conditions, or nothing. Real terrain, real weather, real wear. People appear only when they are using the gear, and their faces are not the subject. No sunsets, no posed summits, no studio sweeps except on product pages."
+  boundary: "No lifestyle staging. No sunset shots, no influencers. Gear in field conditions, or nothing."
+  boundary_ranking: "What Yowie doesn't do. Firmer than the voice notes. When in doubt, don't."
+  photography_use:
+    - "Dealers may use our product photography and the copy on yowie.example as written."
+    - "Dealers may use Yowie product photography and the product copy on yowie.example as written."
+  prov: { src: "Yowie Brand Book v2.1 PDF, 08 Visual identity, Imagery", conf: high, basis: verbatim }
+  field_prov:
+    boundary: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+    boundary_ranking: { src: "Yowie Brand Book v2.1 PDF, 06 Boundaries", conf: high, basis: verbatim }
+    photography_use: { src: "Yowie Brand Book v2.1 PDF, 11 Working with us, Agencies and dealers; brand-book, Source file: yowie-fw26-dealer-line-sheet.pdf", conf: high, basis: verbatim }
