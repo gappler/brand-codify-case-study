@@ -1,9 +1,9 @@
 ---
 title: Brand codify case study
 description: A fictional brand's material turned into a machine-readable brand, reviewed, and served to AI tools over MCP. Start here.
-version: 3.0
+version: 3.1
 date: 2026-12-02
-status: complete; the hosted server address is pending
+status: complete; the server is live
 ---
 
 # Brand codify case study
@@ -12,7 +12,7 @@ status: complete; the hosted server address is pending
 
 ## See it working
 
-These are captured answers from the server. Public connection instructions will follow when the server is live.
+The server is live at `https://yowie-brand-mcp.up.railway.app/mcp`. [How to connect](2-review-and-serve/served-brand/README.md#connect). These two pages show captured answers from it:
 
 1. [The same request, with and without the brand](2-review-and-serve/served-brand/with-and-without.md): a product description written blind, then written with the brand.
 2. [A bad draft, checked against the brand rules](2-review-and-serve/served-brand/check-copy.md): what the check catches, and how two review decisions changed its answer.

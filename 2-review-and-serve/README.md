@@ -1,7 +1,7 @@
 ---
 title: Part 2, Review and serve
 description: How the machine Draft was reviewed, compiled into the files the server reads, and served to AI tools over MCP, with captured answers.
-version: 1.0
+version: 1.1
 date: 2026-12-02
 ---
 
@@ -34,7 +34,7 @@ Highlights of what the Review changed: ice figures without a temperature, a name
 
 ## The served brand
 
-[`served-brand/README.md`](served-brand/README.md) explains what the server gives an AI tool. Public connection instructions will follow when the server is live. The pages:
+[`served-brand/README.md`](served-brand/README.md) explains what the server gives an AI tool and how to connect to it at `https://yowie-brand-mcp.up.railway.app/mcp`. The pages:
 
 - [The same request with and without the brand](served-brand/with-and-without.md)
 - [A bad draft, checked, and two decisions changing the result](served-brand/check-copy.md)

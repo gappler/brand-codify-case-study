@@ -1,7 +1,7 @@
 ---
 title: The served brand
-description: What the Yowie MCP server gives an AI tool, what to ask it, and real answers from it. Public connection instructions will follow when the server is live.
-version: 1.0
+description: How to connect to the live Yowie MCP server, what it gives an AI tool, what to ask it, and real answers from it.
+version: 1.1
 date: 2026-12-02
 ---
 
@@ -13,7 +13,23 @@ The brand is fictional, and it is `agent_reviewed`: two AI agents reviewed it on
 
 ## Connect
 
-Public connection instructions will follow when the server is live. Until then, the pages below show captured answers from the server.
+The server is live at:
+
+```
+https://yowie-brand-mcp.up.railway.app/mcp
+```
+
+It needs no account or key, and it only reads: a connected tool cannot change the brand.
+
+- **Claude Code:** run `claude mcp add --transport http yowie https://yowie-brand-mcp.up.railway.app/mcp`, then start a session.
+- **Claude (web or desktop):** Customize, Connectors, Add, Custom, Web. Enter `Yowie` and the address, then choose **No sign in**. On Team and Enterprise plans, an Owner adds it under Organization settings, Connectors.
+- **Cursor and other MCP clients:** add a remote server with that address, for example in `mcp.json`:
+
+  ```json
+  {"mcpServers": {"yowie": {"url": "https://yowie-brand-mcp.up.railway.app/mcp"}}}
+  ```
+
+At startup, the server loads [`reviewed-brand/`](../reviewed-brand/) from this repository's `main` branch. Changes pushed to `main` take effect after the server restarts. It is a demo server and may be taken down later. The pages below show captured answers, so they still work if it is.
 
 ## Things to try, once connected
 
